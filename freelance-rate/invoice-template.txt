@@ -1,0 +1,24 @@
+FREELANCE INVOICE TEMPLATE (plain text)
+Template to adapt; not legal or tax advice.
+
+From: [Your name / business]
+Contact: [email / phone]
+Tax ID (if applicable): [ ]
+
+Bill to: [Client]
+Invoice #: [INV-0001]    Invoice date: [YYYY-MM-DD]    Due date: [YYYY-MM-DD]
+Project: [description]
+
+Item                      Hours/Qty     Rate        Amount
+----------------------------------------------------------
+[Service 1]               [ ]           $[ ]        $[ ]
+[Service 2]               [ ]           $[ ]        $[ ]
+----------------------------------------------------------
+Subtotal:                                           $[ ]
+Tax ([ ]%):                                         $[ ]
+TOTAL DUE:                                          $[ ]
+
+Terms: Net [14/30] days. Late fee: [ ]% per month on overdue balance (adjust to your contract and local law).
+Payment: [bank transfer / payment link]
+
+Thank you for your business.
