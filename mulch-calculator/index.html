@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mulch & Soil Calculator: Cubic Yards and Bags</title>
+<meta name="description" content="Free mulch and soil calculator. Enter bed length, width and depth to get cubic yards and number of 2 cu ft or 3 cu ft bags, with a waste allowance.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box;margin-top:.25rem}
+button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}
+.result{margin-top:1.5rem;padding:1rem;background:#f3f7f1;border-radius:8px}
+.small{font-size:.85rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Mulch & Soil Calculator</h1>
+<p>Work out how much mulch, topsoil or compost you need for a bed, and how many bags to buy.</p>
+
+<label>Bed length (feet)<input id="len" type="number" min="0" step="0.1" value="10"></label>
+<label>Bed width (feet)<input id="wid" type="number" min="0" step="0.1" value="4"></label>
+<label>Depth (inches)<input id="dep" type="number" min="0" step="0.5" value="3"></label>
+<label>Number of beds (same size)<input id="qty" type="number" min="1" step="1" value="1"></label>
+<label>Waste / settling allowance (%)<input id="waste" type="number" min="0" step="1" value="10"></label>
+<label>Bag size
+<select id="bag">
+<option value="2">2 cubic feet</option>
+<option value="3" selected>3 cubic feet</option>
+<option value="1.5">1.5 cubic feet</option>
+</select></label>
+<button onclick="calc()">Calculate</button>
+
+<div class="result" id="out" hidden></div>
+
+<p class="small">Estimates only. Settling, compaction and bag fill weights vary by product, so check the bag label. Add the waste allowance for settling and uneven ground.</p>
+
+<script>
+function calc(){
+  const L=parseFloat(len.value)||0, W=parseFloat(wid.value)||0, D=parseFloat(dep.value)||0;
+  const Q=parseInt(qty.value)||1, P=parseFloat(waste.value)||0, B=parseFloat(bag.value);
+  const cuFt = L*W*(D/12)*Q;
+  const withWaste = cuFt*(1+P/100);
+  const cuYd = withWaste/27;
+  const bags = Math.ceil(withWaste/B);
+  out.hidden=false;
+  out.innerHTML =
+    `<p><strong>Volume needed:</strong> ${cuFt.toFixed(1)} cubic feet (${(cuFt/27).toFixed(2)} cubic yards) before waste</p>`+
+    `<p><strong>With ${P}% allowance:</strong> ${withWaste.toFixed(1)} cubic feet (${cuYd.toFixed(2)} cubic yards)</p>`+
+    `<p><strong>Bags needed (${B} cu ft):</strong> ${bags}</p>`;
+}
+calc();
+</script>
+</body>
+</html>
