@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trxpzacx.github.io/earner-sites/sitemap.xml
