@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Project Price Calculator (hourly rate to quote)</title>
+<meta name="description" content="Free freelance calculator: turn your target income and billable hours into an hourly rate and a project quote, with tax and late-fee estimates.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+.out{background:#f3f6fa;padding:1rem;margin-top:1.5rem;border-radius:6px}
+.note{font-size:.85rem;color:#666}
+.cta{display:inline-block;margin-top:1rem;padding:.6rem 1rem;background:#1f6feb;color:#fff;text-decoration:none;border-radius:6px}
+</style></head>
+<body>
+<h1>Freelance Project Price Calculator</h1>
+<p>Enter your numbers. This estimates the hourly rate and quote you need. It is a planning tool, not financial or tax advice.</p>
+
+<label>Target take-home income per year (USD)<input id="income" type="number" value="60000"></label>
+<label>Tax & overhead reserve (%)<input id="tax" type="number" value="30"></label>
+<label>Billable hours per week<input id="hours" type="number" value="25"></label>
+<label>Paid weeks per year (after holidays/sick time)<input id="weeks" type="number" value="46"></label>
+<label>Project estimated hours<input id="phours" type="number" value="40"></label>
+<label>Monthly late-fee you charge on overdue invoices (%)<input id="late" type="number" value="1.5"></label>
+
+<div class="out" id="out"></div>
+<p class="note">Assumes 1 hour of work = 1 billable hour. Check your local tax rules; the reserve % is an input you choose.</p>
+
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function calc(){
+  const gross = v('income') / (1 - v('tax')/100);
+  const billable = v('hours') * v('weeks');
+  const rate = billable > 0 ? gross / billable : 0;
+  const quote = rate * v('phours');
+  const late = quote * v('late')/100;
+  const f = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  document.getElementById('out').innerHTML =
+    '<p><b>Required gross income:</b> ' + f(gross) + ' / year</p>' +
+    '<p><b>Minimum hourly rate:</b> ' + f(rate) + ' / hour</p>' +
+    '<p><b>Quote for this project:</b> ' + f(quote) + '</p>' +
+    '<p><b>Late-fee per month on this invoice:</b> ' + f(late) + '</p>' +
+    '<a class="cta" href="#">Get the invoice template (coming soon)</a>';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+calc();
+</script>
+</body></html>
