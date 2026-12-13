@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium Water Change Log (Printable PDF-ready Template) | $3</title>
+<meta name="description" content="Printable freshwater aquarium water change and dosing log. Track water changes, test results (ammonia, nitrite, nitrate, pH), dosing and equipment care. $3 instant download. Free water change calculator included.">
+<link rel="canonical" href="https://trxpzacx.github.io/earner-sites/aquarium/">
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#1d2b36;line-height:1.55}
+h1{font-size:1.9em;margin-bottom:.2em}
+.btn{display:inline-block;background:#0b6e99;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:bold}
+.box{background:#f0f7fa;border:1px solid #cde3ee;border-radius:8px;padding:16px;margin:20px 0}
+input{padding:6px;width:120px}
+small,.note{color:#55656f;font-size:.92em}
+</style>
+</head>
+<body>
+<p><a href="../">&larr; Clearpath Templates</a></p>
+<h1>Aquarium Water Change &amp; Dosing Log</h1>
+<p>A simple printable log for home freshwater aquarium keepers. It has sections for tank setup, water changes, test results (ammonia, nitrite, nitrate, pH, GH, KH), dosing and treatments, equipment maintenance, and a monthly summary. Print it, or keep it as a PDF on your phone.</p>
+
+<p><a class="btn" href="https://buy.stripe.com/bJe6oH7LQfR3dM72dK2400q">Buy the log for $3</a> <small>Instant download after secure checkout via Stripe.</small></p>
+
+<div class="box">
+<h3 style="margin-top:0">Free: water change volume calculator</h3>
+<p>Enter your tank size and the percentage you plan to change. This is simple arithmetic, not a care target.</p>
+<label>Tank size (gallons): <input id="g" type="number" value="20" min="0"></label>
+<label>Percent to change: <input id="p" type="number" value="25" min="0" max="100"></label>
+<p><button onclick="calc()">Calculate</button></p>
+<p id="out" class="note"></p>
+<script>
+function calc(){
+  var g=parseFloat(document.getElementById('g').value)||0;
+  var p=parseFloat(document.getElementById('p').value)||0;
+  var gal=g*p/100;
+  document.getElementById('out').textContent =
+    'Remove and replace about ' + gal.toFixed(2) + ' gal (' + (gal*3.785).toFixed(1) + ' L). Check your own species and test-kit guidance before choosing a percentage.';
+}
+</script>
+</div>
+
+<h2>What is in the log</h2>
+<ul>
+<li>Tank setup sheet: size, filter, heater, substrate, livestock</li>
+<li>Water-change log table: volume out and in, temperature, dechlorinator and dose</li>
+<li>Test-parameter log: ammonia, nitrite, nitrate, pH, GH, KH and which kit you used</li>
+<li>Dosing and treatment log with the reason and what you observed</li>
+<li>Equipment maintenance (filter media, pump, heater, light)</li>
+<li>Monthly summary page</li>
+</ul>
+<p class="note">This is a record-keeping template, not advice. Use the labels on your products and reliable species-care sources for dosing and target ranges.</p>
+
+<p><a class="btn" href="https://buy.stripe.com/bJe6oH7LQfR3dM72dK2400q">Get the printable log: $3</a></p>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="how-often-water-change.html">How often should you do a water change in a freshwater tank?</a></li>
+<li><a href="keep-a-tank-log.html">Why keep an aquarium log, and what to record</a></li>
+</ul>
+<p><small>&copy; 2026 Clearpath Templates</small></p>
+</body>
+</html>
