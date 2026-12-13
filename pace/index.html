@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race Pace & Split Calculator (5K, 10K, Half, Marathon)</title>
+<meta name="description" content="Free running pace calculator. Enter a goal finish time and get per-km and per-mile split times for 5K, 10K, half marathon or marathon.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222;line-height:1.5}
+h1{font-size:1.6em}
+label{display:block;margin-top:12px;font-weight:600}
+input,select{font-size:1em;padding:6px;margin-top:4px;width:200px}
+button{margin-top:16px;padding:8px 14px;font-size:1em;cursor:pointer}
+table{border-collapse:collapse;margin-top:16px;width:100%}
+td,th{border:1px solid #ccc;padding:6px 8px;text-align:left}
+.note{color:#555;font-size:.9em}
+.pro{margin-top:24px;padding:14px;background:#f4f8ff;border:1px solid #bcd}
+</style>
+</head>
+<body>
+<h1>Race Pace &amp; Split Calculator</h1>
+<p>Enter your goal finish time and race distance. You get the steady pace per kilometre and per mile, plus split times at every checkpoint.</p>
+
+<label>Race distance
+<select id="dist">
+<option value="5">5K (5 km)</option>
+<option value="10">10K (10 km)</option>
+<option value="21.0975">Half marathon (21.0975 km)</option>
+<option value="42.195">Marathon (42.195 km)</option>
+</select></label>
+
+<label>Goal finish time (h : mm : ss)</label>
+<input id="h" type="number" min="0" value="0" style="width:60px"> h
+<input id="m" type="number" min="0" max="59" value="25" style="width:60px"> m
+<input id="s" type="number" min="0" max="59" value="0" style="width:60px"> s
+
+<br><button id="go">Calculate</button>
+
+<div id="out"></div>
+
+<div class="pro">
+<strong>Printable pace card ($3)</strong>
+<p class="note">A one-page printable pace band with every split for your goal time, for your pocket or race-day wrist. Sold as a PDF download. Buy link: <span id="buy">(not yet on sale)</span></p>
+</div>
+
+<p class="note">Splits assume an even pace with no hills, wind or heat. Real races usually run a little slower in the second half. Use this as a planning estimate, not a guarantee.</p>
+
+<script>
+function fmt(sec){
+  sec = Math.round(sec);
+  var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  var mm = (h>0? String(m).padStart(2,'0') : String(m));
+  return (h>0? h+':' : '') + mm + ':' + String(s).padStart(2,'0');
+}
+function calc(){
+  var dist = parseFloat(document.getElementById('dist').value);
+  var t = (+document.getElementById('h').value)*3600 + (+document.getElementById('m').value)*60 + (+document.getElementById('s').value);
+  if(!(t>0)){ document.getElementById('out').innerHTML='<p>Enter a goal time above zero.</p>'; return; }
+  var perKm = t/dist, perMi = t/(dist*0.621371);
+  var html = '<h2>Pace</h2><p>Per km: <strong>'+fmt(perKm)+'</strong> &nbsp; Per mile: <strong>'+fmt(perMi)+'</strong></p>';
+  html += '<h2>Splits</h2><table><tr><th>Checkpoint</th><th>Elapsed time</th></tr>';
+  var marks = [];
+  var step = dist>30 ? 5 : (dist>15 ? 5 : 1);
+  for(var k=step;k<dist;k+=step){ marks.push([k+' km',k]); }
+  marks.push(['Finish ('+dist.toFixed(2)+' km)', dist]);
+  marks.forEach(function(x){ html += '<tr><td>'+x[0]+'</td><td>'+fmt(perKm*x[1])+'</td></tr>'; });
+  html += '</table>';
+  document.getElementById('out').innerHTML = html;
+}
+document.getElementById('go').addEventListener('click', calc);
+calc();
+</script>
+</body>
+</html>
