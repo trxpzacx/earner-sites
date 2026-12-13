@@ -1,0 +1,3 @@
+invoice_no,date,client,job_description,labour_hours,hourly_rate,labour_total,materials,subtotal,tax_pct,tax_amount,total_due,paid_date,status
+INV-001,2025-01-06,Jane Smith,Replace kitchen tap,2.5,60,=E2*F2*1,40,=G2+H2,8,=I2*J2/100,=I2+K2,,unpaid
+INV-002,2025-01-09,Acme Rentals,Fix boiler valve,1.5,65,=E3*F3,15,=G3+H3,8,=I3*J3/100,=I3+K3,2025-01-16,paid
