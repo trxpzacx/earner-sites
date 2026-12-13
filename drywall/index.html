@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drywall Sheet & Joint Compound Calculator (Free)</title>
+<meta name="description" content="Free drywall estimator: how many 4x8 sheets, joint compound and tape you need for a room, with waste factor.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}
+label{display:block;margin:.6rem 0 .2rem}input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1rem;padding:.6rem 1rem;font-size:1rem;cursor:pointer}
+.out{margin-top:1.5rem;padding:1rem;background:#f4f7fa;border-radius:8px;white-space:pre-line}
+.pro{margin-top:1.5rem;padding:1rem;border:1px solid #ccd;border-radius:8px}
+small{color:#555}
+</style></head><body>
+<h1>Drywall Estimator</h1>
+<p>Enter a room's wall perimeter and height, and ceiling area. The tool estimates sheet count, joint compound and tape with a waste allowance. It is a planning estimate; check against your actual plans and local supplier advice.</p>
+
+<label>Wall perimeter (feet, total around the room)</label>
+<input id="perim" type="number" min="0" step="0.5" value="48">
+<label>Wall height (feet)</label>
+<select id="h"><option value="8">8 ft</option><option value="9" selected>9 ft</option><option value="10">10 ft</option><option value="12">12 ft</option></select>
+<label>Ceiling area (square feet, 0 if not drywalling ceiling)</label>
+<input id="ceil" type="number" min="0" step="1" value="0">
+<label>Sheet size</label>
+<select id="sheet"><option value="32">4x8 (32 sq ft)</option><option value="48">4x12 (48 sq ft)</option></select>
+<label>Openings to subtract (doors + windows, sq ft)</label>
+<input id="open" type="number" min="0" step="1" value="40">
+<label>Waste allowance (%)</label>
+<input id="waste" type="number" min="0" max="30" step="1" value="10">
+
+<button onclick="calc()">Calculate</button>
+<div class="out" id="out">Press Calculate.</div>
+
+<div class="pro">
+<strong>Printable quote & material sheet ($3)</strong><br>
+<small>Turns these numbers into a one-page material list and quote worksheet you can print and hand to a client.</small><br>
+<a href="https://buy.stripe.com/3cI9AT4zE7kx0ZlbOk2400H">Get the printable sheet</a>
+</div>
+
+<script>
+function calc(){
+  const perim=+document.getElementById('perim').value||0;
+  const h=+document.getElementById('h').value;
+  const ceil=+document.getElementById('ceil').value||0;
+  const sheetSq=+document.getElementById('sheet').value;
+  const open=+document.getElementById('open').value||0;
+  const waste=(+document.getElementById('waste').value||0)/100;
+  const wallArea=Math.max(0,perim*h-open);
+  const total=(wallArea+ceil)*(1+waste);
+  const sheets=Math.ceil(total/sheetSq);
+  const jointLb=Math.ceil((wallArea+ceil)/100*2.5); // rough rule: ~2.5 lb of all-purpose compound per 100 sq ft (planning figure)
+  const tapeFt=Math.ceil((wallArea+ceil)/100*12); // ~12 ft of tape per 100 sq ft is a rough planning figure
+  document.getElementById('out').textContent=
+   "Net drywall area: "+(wallArea+ceil).toFixed(0)+" sq ft\n"+
+   "With "+(waste*100).toFixed(0)+"% waste: "+total.toFixed(0)+" sq ft\n"+
+   "Sheets needed: "+sheets+"\n"+
+   "Joint compound (approx.): "+jointLb+" lb (~"+Math.ceil(jointLb/28)+" 28-lb buckets/ bags)\n"+
+   "Paper tape (approx.): "+tapeFt+" ft\n\n"+
+   "Planning estimate only. Verify with your supplier and plans.";
+}
+calc();
+</script>
+</body></html>
