@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet Sitter Pricing Calculator - Nightly Rate, Occupancy and Break-even</title>
+<meta name="description" content="Free pricing calculator for home-based pet sitters and dog boarders: monthly revenue, occupancy, costs and break-even nightly rate.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1.2rem;padding:.7rem 1.2rem;font-size:1rem;cursor:pointer}
+.out{margin-top:1.5rem;padding:1rem;background:#f4f7fb;border-radius:8px}
+.note{font-size:.85rem;color:#666}
+.pro{margin-top:2rem;padding:1rem;border:2px solid #2a6;border-radius:8px}
+</style></head><body>
+<h1>Pet Sitter Pricing Calculator</h1>
+<p>Work out what your overnight boarding or drop-in visits really earn each month, and the lowest nightly rate that covers your costs. All math runs in your browser; nothing is stored or sent anywhere.</p>
+
+<label>Nightly boarding rate ($)<input id="rate" type="number" value="45" min="0" step="1"></label>
+<label>Drop-in visit rate ($ per visit)<input id="visit" type="number" value="20" min="0" step="1"></label>
+<label>Nights you can take per month (capacity)<input id="cap" type="number" value="25" min="0"></label>
+<label>Expected occupancy (% of capacity you actually fill)<input id="occ" type="number" value="70" min="0" max="100"></label>
+<label>Drop-in visits per month<input id="visits" type="number" value="30" min="0"></label>
+<label>Monthly costs: food, supplies, insurance, transport, software ($)<input id="costs" type="number" value="350" min="0"></label>
+<label>Hours you want to earn per month (for hourly view)<input id="hours" type="number" value="120" min="1"></label>
+
+<button onclick="calc()">Calculate</button>
+
+<div class="out" id="out" hidden></div>
+
+<div class="pro">
+<strong>Printable Pricing Pack ($5)</strong>
+<p>Printable pricing sheet, client rate card template, booking-cancellation policy template and a monthly income tracker, as a one-time download. Templates to adapt to your own business and local rules, not legal or tax advice.</p>
+<p class="note">Payment link: coming soon.</p>
+</div>
+
+<p class="note">Estimates only. Not financial, tax or legal advice. Real occupancy varies by season.</p>
+
+<script>
+function calc(){
+  const v=id=>parseFloat(document.getElementById(id).value)||0;
+  const rate=v('rate'), visit=v('visit'), cap=v('cap'), occ=v('occ')/100, visits=v('visits'), costs=v('costs'), hours=v('hours');
+  const nights=cap*occ;
+  const boardingRev=nights*rate;
+  const dropRev=visits*visit;
+  const revenue=boardingRev+dropRev;
+  const profit=revenue-costs;
+  const hourly=hours>0?profit/hours:0;
+  // break-even nightly rate for boarding only, given drop-in revenue and costs
+  const needed=nights>0?Math.max(0,(costs-dropRev))/nights:0;
+  const f=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:0});
+  document.getElementById('out').hidden=false;
+  document.getElementById('out').innerHTML=
+    '<p>Booked nights per month: <strong>'+nights.toFixed(1)+'</strong></p>'+
+    '<p>Boarding revenue: <strong>'+f(boardingRev)+'</strong><br>Drop-in revenue: <strong>'+f(dropRev)+'</strong></p>'+
+    '<p>Total monthly revenue: <strong>'+f(revenue)+'</strong></p>'+
+    '<p>Profit after costs: <strong>'+f(profit)+'</strong></p>'+
+    '<p>Profit per hour worked: <strong>'+f(hourly)+'</strong></p>'+
+    '<p>Break-even boarding rate (covers costs after drop-ins): <strong>'+f(needed)+' per night</strong></p>';
+}
+calc();
+</script>
+</body></html>
