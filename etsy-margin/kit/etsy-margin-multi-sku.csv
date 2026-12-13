@@ -1,0 +1,2 @@
+SKU,Item,Unit cost,Sale price,Shipping you pay,Buyer-paid shipping,Listing fee,Transaction fee rate,Processing rate,Processing fixed fee,Ads/offsite rate,Net profit per sale,Margin %
+EXAMPLE-01,Example mug,6.00,20.00,4.00,0.00,0.20,0.065,0.03,0.25,0.00,"=(D2+F2)-(C2+E2+G2)-(D2+F2)*(H2+I2+K2)-J2","=L2/D2"
