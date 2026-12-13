@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gutter Length, Downspout &amp; Hanger Calculator (free)</title>
+<meta name="description" content="Free gutter estimator: enter eave length, runs, corners and wall height to get gutter sections, downspouts, hangers, end caps and elbows. Rough estimate, check with your supplier.">
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#222;line-height:1.5}
+h1{font-size:1.6em}
+label{display:block;margin-top:12px;font-weight:600}
+input,select{width:100%;padding:8px;font-size:1em;box-sizing:border-box;margin-top:4px}
+button{margin-top:18px;padding:10px 18px;font-size:1em;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:18px}
+td,th{border:1px solid #ccc;padding:8px;text-align:left}
+.note{font-size:.9em;color:#555}
+.pro{margin-top:24px;padding:14px;border:1px solid #9bb;background:#f3fbfb}
+</style>
+</head>
+<body>
+<h1>Gutter Length, Downspout &amp; Hanger Calculator</h1>
+<p>Free rough estimator for a gutter job. Enter your measurements below. Results are estimates only; confirm against your supplier's part list and local code before ordering.</p>
+
+<label>Total eave length (feet, all gutter runs added together)
+<input id="eave" type="number" min="0" step="0.5" value="120"></label>
+
+<label>Number of separate gutter runs
+<input id="runs" type="number" min="1" step="1" value="4"></label>
+
+<label>Outside corners (miters/elbows at corners)
+<input id="corners" type="number" min="0" step="1" value="4"></label>
+
+<label>Average wall height from gutter to ground (feet), for downspout length
+<input id="height" type="number" min="4" step="0.5" value="10"></label>
+
+<label>Hanger spacing (inches)
+<select id="spacing">
+<option value="24">24 in (heavy snow / long runs)</option>
+<option value="30" selected>30 in (typical)</option>
+<option value="36">36 in (light duty)</option>
+</select></label>
+
+<label>Downspout coverage per downspout (feet of gutter, typical 35 ft)
+<input id="cover" type="number" min="20" step="1" value="35"></label>
+
+<button onclick="calc()">Calculate</button>
+
+<div id="out"></div>
+
+<p class="note">Method: gutter length = eave length + 10% waste, rounded up to 10 ft sections. Downspouts = ceiling of eave length / coverage per downspout, at least one per run. Downspout pipe = wall height x downspouts, rounded up to 10 ft sections, plus 2 elbows and 1 bottom extension per downspout. Hangers = (gutter length / spacing) + 1 per run. End caps = 2 per run. Outside corners and inside corners are entered as counts. Not professional advice.</p>
+
+<div class="pro">
+<strong>Want a printable install checklist?</strong> A one-page cut-and-order sheet with the same numbers, plus a pre-install inspection list, is available for $3 via the link below.
+<br><em>Payment link goes here once live.</em>
+</div>
+
+<script>
+function calc(){
+  const v=id=>parseFloat(document.getElementById(id).value)||0;
+  const eave=v('eave'), runs=Math.max(1,Math.round(v('runs'))), corners=Math.max(0,Math.round(v('corners')));
+  const h=v('height'), sp=v('spacing'), cover=Math.max(20,v('cover'));
+  const gutterFt=eave*1.10;
+  const gutterSections=Math.ceil(gutterFt/10);
+  const downspouts=Math.max(runs,Math.ceil(eave/cover));
+  const dsFt=h*downspouts;
+  const dsSections=Math.ceil((h+1)/10)*downspouts;
+  const elbows=downspouts*2;
+  const hangers=Math.ceil((gutterFt*12)/sp)+runs;
+  const endCaps=runs*2;
+  const out=`<table>
+<tr><th>Item</th><th>Qty</th></tr>
+<tr><td>Gutter, 10 ft sections (includes 10% waste)</td><td>${gutterSections}</td></tr>
+<tr><td>Downspouts (count)</td><td>${downspouts}</td></tr>
+<tr><td>Downspout pipe, 10 ft sections (estimate)</td><td>${dsSections}</td></tr>
+<tr><td>Downspout elbows</td><td>${elbows}</td></tr>
+<tr><td>Hangers</td><td>${hangers}</td></tr>
+<tr><td>End caps</td><td>${endCaps}</td></tr>
+<tr><td>Outside corner pieces (enter count)</td><td>${corners}</td></tr>
+</table>
+<p class="note">Estimate: ${gutterFt.toFixed(0)} ft of gutter needed before cutting. Verify against your supplier and local code.</p>`;
+  document.getElementById('out').innerHTML=out;
+}
+calc();
+</script>
+</body>
+</html>
