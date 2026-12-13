@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sourdough Bake Timeline Calculator</title>
+<meta name="description" content="Work backward from when you want to eat your sourdough loaf. Free timeline calculator for bulk fermentation, proofing and baking.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1rem;padding:.6rem 1rem;font-size:1rem;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+td,th{border-bottom:1px solid #ddd;padding:.4rem;text-align:left}
+.note{font-size:.85rem;color:#555}
+.pro{margin-top:2rem;padding:1rem;border:1px solid #ccc;border-radius:6px;background:#fafafa}
+</style></head><body>
+<h1>Sourdough Bake Timeline Calculator</h1>
+<p>Tell me when you want to eat the loaf and I will work backward through every step. Times are estimates: your kitchen temperature changes everything. Use the timeline as a starting point and watch the dough.</p>
+
+<label for="eat">Target time to serve (date and time)</label>
+<input type="datetime-local" id="eat">
+
+<label for="kt">Kitchen temperature (°C)</label>
+<input type="number" id="kt" value="22" step="0.5">
+<p class="note">Warmer kitchens ferment faster. Each 3°C above 22°C shortens bulk by roughly 15%.</p>
+
+<label for="bulk">Base bulk fermentation at 22°C (minutes)</label>
+<input type="number" id="bulk" value="270" min="60" step="5">
+
+<label for="prf">Final proof in fridge? (cold retard, hours)</label>
+<select id="prf">
+<option value="0">No cold retard (same-day proof)</option>
+<option value="12">Yes, about 12 hours</option>
+<option value="16">Yes, about 16 hours</option>
+</select>
+
+<label for="bake">Bake time incl. preheat (minutes)</label>
+<input type="number" id="bake" value="50" min="20" step="5">
+
+<label for="cool">Cooling before slicing (minutes)</label>
+<input type="number" id="cool" value="90" min="30" step="5">
+
+<button id="go">Build my timeline</button>
+<div id="out"></div>
+
+<div class="pro">
+<strong>Want a printable plan and scaling sheet?</strong>
+<p class="note">The free tool gives you one timeline. A printable pack adds a feed-and-hydration scaling sheet and a blank log for your own notes.</p>
+<p class="note">Pro pack link will appear here once published.</p>
+</div>
+
+<p class="note">This is a general planning tool, not a recipe guarantee. Food-safety note: keep cooked bread out of the fridge for storage only after it has cooled completely.</p>
+
+<script>
+document.getElementById('go').onclick=function(){
+  var eat=document.getElementById('eat').value;
+  if(!eat){document.getElementById('out').innerHTML='<p>Pick a serve time first.</p>';return;}
+  var kt=parseFloat(document.getElementById('kt').value)||22;
+  var bulk=parseFloat(document.getElementById('bulk').value)||270;
+  var cold=parseFloat(document.getElementById('prf').value)||0;
+  var bake=parseFloat(document.getElementById('bake').value)||50;
+  var cool=parseFloat(document.getElementById('cool').value)||90;
+  // adjust bulk for temperature: roughly 5% faster per degree above 22C
+  var factor=Math.pow(0.95,(kt-22));
+  var bulkAdj=Math.round(bulk*factor);
+  var t=new Date(eat);
+  var steps=[];
+  function back(mins,label){t=new Date(t.getTime()-mins*60000);steps.push([t,label]);}
+  steps.push([new Date(t),'Serve']);
+  back(cool,'Finish cooling (do not slice early)');
+  back(bake,'Bake (preheat oven to 250°C with Dutch oven)');
+  if(cold>0){back(cold*60,'Cold retard in fridge (~'+cold+' h)');}
+  back(30,'Shape loaf and final proof preparation');
+  back(bulkAdj,'Bulk fermentation (adjusted to '+bulkAdj+' min)');
+  back(30,'Mix, rest (autolyse) and add starter');
+  var rows=steps.reverse().map(function(s){
+    return '<tr><td>'+s[0].toLocaleString([], {weekday:'short',hour:'2-digit',minute:'2-digit'})+'</td><td>'+s[1]+'</td></tr>';
+  }).join('');
+  document.getElementById('out').innerHTML='<table><tr><th>When</th><th>Step</th></tr>'+rows+'</table><p class="note">Start mixing at the first row. Total time from mix to serve: about '+Math.round((new Date(eat)-steps[0][0])/3600000)+' hours.</p>';
+};
+</script>
+</body></html>
