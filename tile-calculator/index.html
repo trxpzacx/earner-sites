@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile Quantity Calculator (with waste factor)</title>
+<meta name="description" content="Free tile calculator: enter room size, tile size and grout joint to get tiles and boxes needed, with waste allowance for straight or diagonal layouts.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box;margin-top:.25rem}
+button{margin-top:1.2rem;padding:.7rem 1.2rem;font-size:1rem;background:#1f6feb;color:#fff;border:0;border-radius:6px;cursor:pointer}
+#result{margin-top:1.5rem;padding:1rem;background:#f4f7fb;border-radius:8px;display:none}
+.note{font-size:.9rem;color:#555}
+.pro{margin-top:2rem;padding:1rem;border:1px solid #ddd;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>Tile Quantity Calculator</h1>
+<p class="note">Estimates how many tiles to order, including a waste allowance. Plan figures are estimates; always confirm with your tile supplier and measure on site.</p>
+
+<label>Room length (ft) <input id="len" type="number" min="0" step="0.01" value="12"></label>
+<label>Room width (ft) <input id="wid" type="number" min="0" step="0.01" value="10"></label>
+<label>Tile width (in) <input id="tw" type="number" min="0" step="0.125" value="12"></label>
+<label>Tile length (in) <input id="tl" type="number" min="0" step="0.125" value="12"></label>
+<label>Grout joint (in) <input id="gj" type="number" min="0" step="0.0625" value="0.125"></label>
+<label>Layout
+  <select id="lay">
+    <option value="0.10">Straight (10% waste)</option>
+    <option value="0.15" selected>Offset / brick (15% waste)</option>
+    <option value="0.20">Diagonal (20% waste)</option>
+  </select>
+</label>
+<label>Tiles per box (optional) <input id="tpb" type="number" min="0" step="1" value="10"></label>
+
+<button onclick="calc()">Calculate</button>
+
+<div id="result"></div>
+
+<div class="pro">
+<h3>Want a printable job quote sheet?</h3>
+<p class="note">Get a one-page printable tile quote and material checklist ($3) for your jobs.</p>
+<p><em>Link coming soon.</em></p>
+</div>
+
+<script>
+function calc(){
+  const L=parseFloat(document.getElementById('len').value)||0;
+  const W=parseFloat(document.getElementById('wid').value)||0;
+  const tw=parseFloat(document.getElementById('tw').value)||0;
+  const tl=parseFloat(document.getElementById('tl').value)||0;
+  const gj=parseFloat(document.getElementById('gj').value)||0;
+  const waste=parseFloat(document.getElementById('lay').value);
+  const tpb=parseInt(document.getElementById('tpb').value)||0;
+  const r=document.getElementById('result');
+  if(L<=0||W<=0||tw<=0||tl<=0){r.style.display='block';r.innerHTML='<b>Enter room size and tile size greater than zero.</b>';return;}
+  const areaSqFt=L*W;
+  // one tile occupies (tile + grout) in each direction
+  const tileSqIn=(tw+gj)*(tl+gj);
+  const tileSqFt=tileSqIn/144;
+  const base=Math.ceil(areaSqFt/((tw*tl)/144) * 1); // reference count without grout spacing
+  const gridCount=Math.ceil(areaSqFt/tileSqFt);
+  const withWaste=Math.ceil(gridCount*(1+waste));
+  const boxes=tpb>0?Math.ceil(withWaste/tpb):null;
+  r.style.display='block';
+  r.innerHTML='<p>Room area: <b>'+areaSqFt.toFixed(2)+' sq ft</b></p>'+
+   '<p>Tiles before waste (incl. grout joints): <b>'+gridCount+'</b></p>'+
+   '<p>Tiles to order with '+Math.round(waste*100)+'% waste: <b>'+withWaste+'</b></p>'+
+   (boxes!==null?'<p>Boxes to buy ('+tpb+' per box): <b>'+boxes+'</b></p>':'')+
+   '<p class="note">Tile coverage per tile: '+(tileSqFt*144/144).toFixed(3)+' sq ft. Check that dye lots match and buy a spare box for future repairs.</p>';
+}
+calc();
+</script>
+</body>
+</html>
