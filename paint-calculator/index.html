@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paint Calculator - how many gallons of paint do I need?</title>
+<meta name="description" content="Free paint calculator. Enter room size, doors, windows and coats to estimate gallons of paint needed. Planning estimate.">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:block;margin-top:.8rem;font-weight:600}input{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}#out{margin-top:1.5rem;padding:1rem;background:#f3f6fa;border-radius:8px}.note{font-size:.85rem;color:#555}</style></head>
+<body>
+<h1>Paint Calculator</h1>
+<p>Estimate how many gallons of paint your room needs. Typical coverage is about 350 sq ft per gallon for one coat on smooth walls; rough or porous surfaces need more. Always check the coverage on your paint can.</p>
+<label>Room length (ft)<input id="len" type="number" min="0" value="14"></label>
+<label>Room width (ft)<input id="wid" type="number" min="0" value="12"></label>
+<label>Ceiling height (ft)<input id="h" type="number" min="0" value="8"></label>
+<label>Number of doors (each about 21 sq ft per side)<input id="doors" type="number" min="0" value="1"></label>
+<label>Number of windows (each about 15 sq ft)<input id="win" type="number" min="0" value="2"></label>
+<label>Coats of paint<input id="coats" type="number" min="1" max="4" value="2"></label>
+<label>Coverage per gallon (sq ft, from the can)<input id="cov" type="number" min="50" value="350"></label>
+<button id="go">Calculate</button>
+<div id="out" hidden></div>
+<p class="note">Method: wall area = 2 x (length + width) x height, minus doors and windows. Gallons = area x coats / coverage, rounded up. Add about 10% for waste and touch-ups.</p>
+<hr><h3>Need a shopping list too?</h3>
+<p>A printable paint-and-supplies checklist for multi-room projects is available for $5: <a id="buy" href="#">Get the Paint Project Checklist ($5)</a>.</p>
+<script>
+document.getElementById('go').onclick=function(){
+const v=id=>parseFloat(document.getElementById(id).value)||0;
+let wall=2*(v('len')+v('wid'))*v('h');
+wall-= v('doors')*21 + v('win')*15;
+if(wall<=0){alert('Check your room size.');return;}
+const total=wall*v('coats');
+const gal=Math.ceil(total/v('cov')*1.1*4)/4;
+const o=document.getElementById('out');o.hidden=false;
+o.innerHTML='<p><b>Paintable wall area: '+Math.round(wall)+' sq ft</b></p><p><b>Paint needed: about '+gal.toFixed(2)+' gallons</b> (includes 10% waste, rounded up to the quarter gallon)</p><p class="note">Buy one gallon more for big projects so you can match the color later.</p>';
+};
+</script></body></html>
