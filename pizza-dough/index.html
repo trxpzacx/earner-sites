@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza Dough Calculator - Hydration, Salt & Yeast in Grams</title>
+<meta name="description" content="Free pizza dough calculator. Enter ball count, weight, hydration, salt and yeast to get exact flour, water, salt and yeast grams.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box;margin-top:.25rem}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+td,th{border-bottom:1px solid #ddd;padding:.5rem;text-align:left}
+.btn{display:inline-block;margin-top:1.2rem;padding:.7rem 1rem;background:#c0392b;color:#fff;text-decoration:none;border-radius:6px;font-weight:600}
+small{color:#666}
+</style></head><body>
+<h1>Pizza Dough Calculator</h1>
+<p>Work out exact ingredient weights in grams for your pizza dough. Total dough = number of balls × ball weight. Baker's percentages are calculated on total flour weight.</p>
+<label>Number of dough balls<input id="n" type="number" value="4" min="1"></label>
+<label>Dough ball weight (g)<input id="w" type="number" value="250" min="1"></label>
+<label>Hydration (% water to flour)<input id="h" type="number" value="65" min="40" max="100"></label>
+<label>Salt (% of flour)<input id="s" type="number" value="2.5" step="0.1" min="0"></label>
+<label>Instant dry yeast (% of flour)<input id="y" type="number" value="0.2" step="0.01" min="0"></label>
+<label>Olive oil (% of flour, optional)<input id="o" type="number" value="0" step="0.5" min="0"></label>
+<table id="out"></table>
+<p><small>Yeast guide: for a same-day dough use about 0.3%; for a 24-72 hour cold ferment use 0.05-0.1%. Adjust to your flour and room temperature.</small></p>
+<h2>Want a printable baking schedule?</h2>
+<p>The Pro Baker's Schedule (PDF) adds a fermentation timeline that works backward from your bake time, and a multi-batch planner for parties. <a class="btn" href="#" id="buy">Get the Pro schedule - $3</a></p>
+<script>
+function calc(){
+  const n=+n_().value, w=+document.getElementById('w').value, h=+document.getElementById('h').value/100,
+    s=+document.getElementById('s').value/100, y=+document.getElementById('y').value/100, o=+document.getElementById('o').value/100;
+  const total=n*w;
+  const flour=total/(1+h+s+y+o);
+  const rows=[
+    ['Flour (bread flour / 00)',flour],
+    ['Water',flour*h],
+    ['Salt',flour*s],
+    ['Instant dry yeast',flour*y],
+    ['Olive oil',flour*o]
+  ];
+  let html='<tr><th>Ingredient</th><th>Grams</th></tr>';
+  rows.forEach(r=>html+='<tr><td>'+r[0]+'</td><td>'+r[1].toFixed(1)+' g</td></tr>');
+  html+='<tr><td><b>Total dough</b></td><td><b>'+(flour*(1+h+s+y+o)).toFixed(1)+' g</b></td></tr>';
+  document.getElementById('out').innerHTML=html;
+}
+function n_(){return document.getElementById('n');}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+calc();
+</script>
+</body></html>
