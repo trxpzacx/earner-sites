@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sourdough Baker's Percentage Calculator – free dough formula in grams</title>
+<meta name="description" content="Free sourdough calculator: enter total flour, hydration, starter, salt and get every ingredient in grams using baker's percentages.">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}label{display:block;margin-top:.8rem;font-weight:600}input{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}table{width:100%;border-collapse:collapse;margin-top:1rem}td,th{border-bottom:1px solid #ddd;padding:.4rem;text-align:left}.pro{background:#fff8e1;border:1px solid #f0c36d;padding:1rem;margin-top:1.5rem;border-radius:6px}a.btn{display:inline-block;background:#2a6;color:#fff;padding:.6rem 1rem;border-radius:4px;text-decoration:none}</style>
+</head><body>
+<h1>Sourdough Baker's Percentage Calculator</h1>
+<p>Enter your target flour weight and percentages (baker's math: flour = 100%). Free, runs in your browser, nothing is stored.</p>
+<label>Total flour (g)<input id="flour" type="number" value="500" min="0"></label>
+<label>Hydration (%)<input id="hyd" type="number" value="75" min="0"></label>
+<label>Starter (% of flour)<input id="starter" type="number" value="20" min="0"></label>
+<label>Salt (% of flour)<input id="salt" type="number" value="2" min="0" step="0.1"></label>
+<label>Starter hydration (%)<input id="shyd" type="number" value="100" min="0"></label>
+<table id="out"><thead><tr><th>Ingredient</th><th>Grams</th><th>Baker's %</th></tr></thead><tbody></tbody></table>
+<p><small id="note"></small></p>
+<script>
+const $=id=>parseFloat(document.getElementById(id).value)||0;
+function calc(){
+  const F=$('flour'),H=$('hyd'),S=$('starter'),T=$('salt'),SH=$('shyd');
+  const starter=F*S/100, starterFlour=starter/(1+SH/100), starterWater=starter-starterFlour;
+  const flour=F-starterFlour, water=F*H/100-starterWater, salt=F*T/100;
+  const rows=[["Bread flour",flour,flour/F*100],["Water",water,water/F*100],["Starter (total)",starter,S],["Salt",salt,T]];
+  const tb=document.querySelector('#out tbody'); tb.innerHTML='';
+  rows.forEach(r=>{tb.insertAdjacentHTML('beforeend',`<tr><td>${r[0]}</td><td>${r[1].toFixed(1)}</td><td>${r[2].toFixed(1)}%</td></tr>`)});
+  const total=F+water+starter+salt;
+  document.getElementById('note').textContent=`Total dough weight: ${total.toFixed(0)} g. Hydration counts water in the starter too.`;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script>
+<div class="pro"><h3>Printable Sourdough Formula Pack ($4)</h3>
+<p>A one-page printable baker's formula sheet with a feeding log, bulk-fermentation timing grid and a scaling table for 1x, 2x and 4x batches. Template for your own recipes; it is not a guarantee of results.</p>
+<a class="btn" href="https://buy.stripe.com/9B614n0jo48l37t19G24002">Buy the formula pack</a></div>
+</body></html>
