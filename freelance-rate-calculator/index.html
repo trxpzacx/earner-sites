@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Hourly Rate Calculator – Target Income to Rate</title>
+<meta name="description" content="Free freelance hourly rate calculator. Enter your target income, billable hours, weeks off and expenses to get the hourly and day rate you need to charge.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1.2rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}
+.result{margin-top:1.5rem;padding:1rem;background:#f3f6fb;border-radius:8px}
+.note{font-size:.85rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Freelance Hourly Rate Calculator</h1>
+<p>Work out the rate you need to charge to hit a target income. This is a planning estimate, not financial, tax or legal advice.</p>
+
+<label for="income">Target take-home income per year (before tax, your own figure)</label>
+<input id="income" type="number" min="0" value="60000">
+
+<label for="expenses">Business expenses per year (software, insurance, equipment, etc.)</label>
+<input id="expenses" type="number" min="0" value="3000">
+
+<label for="hours">Billable hours per week</label>
+<input id="hours" type="number" min="1" max="80" value="25">
+
+<label for="weeks">Weeks off per year (holidays, sick days)</label>
+<input id="weeks" type="number" min="0" max="52" value="6">
+
+<label for="admin">Unpaid admin hours per week (emails, invoicing, marketing)</label>
+<input id="admin" type="number" min="0" max="60" value="8">
+
+<button id="calc">Calculate</button>
+
+<div id="out" class="result" hidden></div>
+
+<p class="note">How it works: available weeks = 52 − weeks off. Billable hours per year = billable hours per week × available weeks. Required revenue = target income + expenses. Hourly rate = required revenue ÷ billable hours per year. Admin hours are shown for context; they are not billed unless you choose to build them into your rate.</p>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmt(n){return n.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:0});}
+$('calc').addEventListener('click',()=>{
+  const income=+$('income').value||0, exp=+$('expenses').value||0;
+  const hrs=+$('hours').value||0, weeks=Math.min(52,+$('weeks').value||0), admin=+$('admin').value||0;
+  const avail=Math.max(0,52-weeks);
+  const billable=hrs*avail;
+  if(billable<=0){$('out').hidden=false;$('out').textContent='Enter billable hours and weeks worked.';return;}
+  const revenue=income+exp;
+  const rate=revenue/billable;
+  const totalHrs=(hrs+admin)*avail;
+  const effective=revenue/totalHrs;
+  $('out').hidden=false;
+  $('out').innerHTML=
+   '<p><strong>Required revenue:</strong> '+fmt(revenue)+' per year</p>'+
+   '<p><strong>Billable hours per year:</strong> '+billable.toLocaleString()+'</p>'+
+   '<p><strong>Hourly rate needed:</strong> '+fmt(rate)+'/hr</p>'+
+   '<p><strong>Day rate (8 billable hrs):</strong> '+fmt(rate*8)+'/day</p>'+
+   '<p><strong>Effective rate if admin time is unpaid:</strong> '+fmt(effective)+'/hr across '+totalHrs.toLocaleString()+' total hours</p>';
+});
+</script>
+</body>
+</html>
