@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pool Shock &amp; Chlorine Dose Calculator</title>
+<meta name="description" content="Free pool shock calculator: enter pool size and current free chlorine to get the exact dose of chlorine shock (oz or lb) needed to reach your target level.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#222;line-height:1.5}
+label{display:block;margin-top:12px;font-weight:600}
+input,select{width:100%;padding:8px;font-size:16px;box-sizing:border-box;margin-top:4px}
+button{margin-top:18px;padding:10px 18px;font-size:16px;background:#0077b6;color:#fff;border:0;border-radius:6px;cursor:pointer}
+.result{margin-top:20px;padding:14px;background:#eef7fb;border-radius:8px;display:none}
+.note{font-size:13px;color:#555;margin-top:24px}
+</style></head><body>
+<h1>Pool Shock &amp; Chlorine Dose Calculator</h1>
+<p>Estimate how much chlorine shock to add to raise free chlorine (FC) to your target. Math: 1 ppm in 10,000 gallons needs about 1.33 oz of pure available chlorine; the calculator divides by your product's strength (check your label).</p>
+
+<label>Pool shape
+<select id="shape"><option value="rect">Rectangular / Kidney (average)</option><option value="round">Round</option></select></label>
+<label>Length (ft) or Diameter (ft for round)<input id="len" type="number" min="0" step="0.1" value="16"></label>
+<label>Width (ft, rectangular only)<input id="wid" type="number" min="0" step="0.1" value="32"></label>
+<label>Average depth (ft)<input id="dep" type="number" min="0" step="0.1" value="5"></label>
+<label>Current free chlorine (ppm)<input id="cur" type="number" min="0" step="0.1" value="0"></label>
+<label>Target free chlorine (ppm)<select id="tgt"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label>
+<label>Shock product strength (% available chlorine)<select id="str"><option value="0.70">Cal-hypo ~65–70%</option><option value="0.73" selected>Cal-hypo ~73%</option><option value="0.78">Cal-hypo ~78%</option><option value="0.56">Dichlor ~56%</option></select></label>
+
+<button onclick="calc()">Calculate dose</button>
+<div class="result" id="out"></div>
+
+<p class="note">Estimate only, not a substitute for your product label or a pool professional. Test water with a reliable kit before and after dosing. Never mix chemicals together. Keep chemicals away from children and pets.</p>
+
+<script>
+function calc(){
+  const shape=document.getElementById('shape').value;
+  const L=+document.getElementById('len').value, W=+document.getElementById('wid').value, D=+document.getElementById('dep').value;
+  const cur=+document.getElementById('cur').value, tgt=+document.getElementById('tgt').value;
+  const strength=+document.getElementById('str').value;
+  let gal;
+  if(shape==='round'){ gal = Math.PI*Math.pow(L/2,2)*D*7.48; }
+  else { gal = L*W*D*7.5; }
+  const raise = tgt - cur;
+  const out=document.getElementById('out');
+  if(!(gal>0)){out.style.display='block';out.innerHTML='Please enter valid pool dimensions.';return;}
+  if(raise<=0){out.style.display='block';out.innerHTML='Your current chlorine is already at or above target. No shock needed.';return;}
+  // 1 ppm in 10,000 gal = 83,400 lb-water*1e-6 ~ 1.33 oz pure chlorine; scale by product strength
+  const ozNeeded = (raise * gal / 10000) * 1.33 / strength;
+  const lbNeeded = ozNeeded/16;
+  out.style.display='block';
+  out.innerHTML = '<b>Estimated volume:</b> '+Math.round(gal).toLocaleString()+' gallons<br>'+
+    '<b>Raise FC by:</b> '+raise.toFixed(1)+' ppm<br>'+
+    '<b>Shock needed:</b> '+ozNeeded.toFixed(1)+' oz ('+lbNeeded.toFixed(2)+' lb)<br>'+
+    '<small>Add in small amounts, pre-dissolved in a bucket of water, in the evening. Re-test after 8–12 hours. Dose in stages if the total is large.</small>';
+}
+</script>
+</body></html>
