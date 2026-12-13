@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fence Post Concrete Calculator – Bags Needed per Post Hole</title>
+<meta name="description" content="Free fence post concrete calculator. Enter number of posts, hole diameter and depth to get cubic feet, cubic yards and 50 lb / 80 lb bags of concrete, with a waste allowance.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1.2rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}
+.result{margin-top:1.5rem;padding:1rem;background:#f3f6fb;border-radius:8px}
+.note{font-size:.85rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Fence Post Concrete Calculator</h1>
+<p>Estimate how much concrete you need to set fence posts in round holes. Enter your numbers and press Calculate. This is a planning estimate; bag yields vary by product, so check the bag label.</p>
+
+<label for="posts">Number of posts</label>
+<input id="posts" type="number" min="1" value="10">
+
+<label for="dia">Hole diameter (inches)</label>
+<input id="dia" type="number" min="1" step="0.5" value="10">
+
+<label for="depth">Hole depth (inches)</label>
+<input id="depth" type="number" min="1" step="1" value="30">
+
+<label for="waste">Waste / spillage allowance (%)</label>
+<input id="waste" type="number" min="0" max="50" value="10">
+
+<label for="bag">Bag size</label>
+<select id="bag">
+  <option value="50">50 lb bag (about 0.375 cu ft)</option>
+  <option value="80" selected>80 lb bag (about 0.6 cu ft)</option>
+</select>
+
+<button id="calc">Calculate</button>
+
+<div class="result" id="out" hidden></div>
+
+<p class="note">Assumes a straight cylindrical hole. Post volume is not subtracted, so the figure is slightly high, which covers some of the waste. Yields used: 50 lb bag = 0.375 cu ft, 80 lb bag = 0.6 cu ft (typical for dry-mix concrete).</p>
+
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var n = parseFloat(document.getElementById('posts').value) || 0;
+  var d = parseFloat(document.getElementById('dia').value) || 0;
+  var h = parseFloat(document.getElementById('depth').value) || 0;
+  var w = parseFloat(document.getElementById('waste').value) || 0;
+  var bagLb = parseFloat(document.getElementById('bag').value);
+  var yieldCuFt = bagLb === 50 ? 0.375 : 0.6;
+  var radiusFt = (d / 2) / 12;
+  var depthFt = h / 12;
+  var perHole = Math.PI * radiusFt * radiusFt * depthFt;
+  var totalCuFt = perHole * n * (1 + w / 100);
+  var cuYd = totalCuFt / 27;
+  var bags = Math.ceil(totalCuFt / yieldCuFt);
+  var out = document.getElementById('out');
+  out.hidden = false;
+  out.innerHTML =
+    '<strong>Per hole:</strong> ' + perHole.toFixed(2) + ' cu ft<br>' +
+    '<strong>Total with ' + w + '% waste:</strong> ' + totalCuFt.toFixed(2) + ' cu ft (' + cuYd.toFixed(2) + ' cu yd)<br>' +
+    '<strong>Bags needed (' + bagLb + ' lb):</strong> ' + bags + ' bags';
+});
+</script>
+</body>
+</html>
