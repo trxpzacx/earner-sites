@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravel Calculator: Driveway & Path Stone Tonnage</title>
+<meta name="description" content="Free gravel calculator. Enter length, width and depth to get cubic yards and tons of gravel or crushed stone, plus a compaction allowance.">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}input,select{padding:.4rem;width:100%;box-sizing:border-box;margin:.2rem 0 .8rem}button{padding:.6rem 1rem;font-size:1rem;cursor:pointer}.res{background:#f3f6f1;padding:1rem;border-radius:6px}.note{font-size:.85rem;color:#555}</style></head><body>
+<h1>Gravel &amp; Crushed Stone Calculator</h1>
+<p>Estimate how much gravel a driveway, path or base layer needs. Densities are typical averages; check your supplier's figures.</p>
+<label>Length (ft)<input id="L" type="number" value="40" min="0" step="any"></label>
+<label>Width (ft)<input id="W" type="number" value="10" min="0" step="any"></label>
+<label>Depth (inches)<input id="D" type="number" value="4" min="0" step="any"></label>
+<label>Material<select id="M"><option value="1.4">Crushed stone / #57 (approx. 1.4 tons per cu yd)</option><option value="1.2">Pea gravel (approx. 1.2 tons per cu yd)</option><option value="1.5">Road base / crusher run (approx. 1.5 tons per cu yd)</option></select></label>
+<label>Waste / compaction allowance (%)<input id="P" type="number" value="10" min="0" step="1"></label>
+<button onclick="calc()">Calculate</button>
+<div class="res" id="out" style="margin-top:1rem"></div>
+<h2>How it works</h2>
+<p class="note">Volume = length × width × depth. Cubic feet ÷ 27 = cubic yards. Tons = cubic yards × density. Add the allowance for compaction and spillage. Bulk orders usually come in 10-ton loads, so the tool also shows how many loads that is.</p>
+<script>
+function calc(){const L=+L_.value,W=+W_.value,D=+D_.value,M=+M_.value,P=+P_.value;
+const cuft=L*W*(D/12);const cy=cuft/27;const tons=cy*M;const tonsAdj=tons*(1+P/100);
+const bags40=cuft/0.6; // approx 0.6 cu ft per 40 lb bag (rough)
+document.getElementById('out').innerHTML=`<b>Volume:</b> ${cuft.toFixed(1)} cu ft = <b>${cy.toFixed(2)} cu yd</b><br><b>Tons (before allowance):</b> ${tons.toFixed(2)}<br><b>Tons with ${P}% allowance:</b> <b>${tonsAdj.toFixed(2)} tons</b><br><b>Approx. 10-ton loads:</b> ${(tonsAdj/10).toFixed(2)}<br><span class="note">Rough 40 lb bag count: ~${Math.ceil(bags40)} (bag yields vary by brand).</span>`;}
+const L_=document.getElementById('L'),W_=document.getElementById('W'),D_=document.getElementById('D'),M_=document.getElementById('M'),P_=document.getElementById('P');
+calc();
+</script>
+</body></html>
