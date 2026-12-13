@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FX Position Size and Pip Value Calculator (EURUSD, GBPUSD, USDJPY)</title>
+<meta name="description" content="Free educational calculator: pip value and position size for EURUSD, GBPUSD and USDJPY from account size, risk % and stop distance. Not financial advice.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}
+#out{margin-top:1.2rem;padding:1rem;background:#f4f6f8;border-radius:6px;white-space:pre-line}
+.note{font-size:.85rem;color:#555;margin-top:2rem}
+</style>
+</head>
+<body>
+<h1>FX Position Size and Pip Value Calculator</h1>
+<p>Works out the pip value and position size for a fixed-percentage risk on EURUSD, GBPUSD or USDJPY. Pure arithmetic for education and paper-trading practice.</p>
+
+<label>Pair
+<select id="pair">
+<option value="EURUSD">EURUSD (quote USD, pip = 0.0001)</option>
+<option value="GBPUSD">GBPUSD (quote USD, pip = 0.0001)</option>
+<option value="USDJPY">USDJPY (quote JPY, pip = 0.01)</option>
+</select></label>
+
+<label>Account size (in account currency, USD assumed)
+<input id="acct" type="number" value="10000" min="0" step="any"></label>
+
+<label>Risk per trade (% of account)
+<input id="risk" type="number" value="1" min="0" step="any"></label>
+
+<label>Stop-loss distance (pips)
+<input id="stop" type="number" value="20" min="0" step="any"></label>
+
+<label>Current price (needed for USDJPY pip value only)
+<input id="price" type="number" value="150" min="0" step="any"></label>
+
+<button onclick="calc()">Calculate</button>
+<div id="out">Enter values and press Calculate.</div>
+
+<h2>How it works</h2>
+<p>Risk amount = account x risk %. Pip value per standard lot: for USD-quoted pairs (EURUSD, GBPUSD) it is 10 USD per pip. For USDJPY it is 1000 JPY per pip, converted to USD by dividing by the USDJPY price. Units = risk amount / (stop pips x pip value per unit).</p>
+
+<p class="note">Educational arithmetic only. This is not financial advice, a recommendation to trade, or a signal. Leveraged FX trading carries a high risk of loss. Check your broker's contract sizes and conversion rules before relying on any figure.</p>
+
+<script>
+function calc(){
+  const pair=document.getElementById('pair').value;
+  const acct=parseFloat(document.getElementById('acct').value);
+  const riskPct=parseFloat(document.getElementById('risk').value);
+  const stop=parseFloat(document.getElementById('stop').value);
+  const price=parseFloat(document.getElementById('price').value);
+  if([acct,riskPct,stop].some(v=>!(v>=0))){document.getElementById('out').textContent='Please enter valid non-negative numbers.';return;}
+  const riskAmt=acct*riskPct/100;
+  let pipSizeUnit, pipValueUSDperUnit;
+  if(pair==='USDJPY'){
+    if(!(price>0)){document.getElementById('out').textContent='Enter a USDJPY price above 0.';return;}
+    pipSizeUnit=0.01;
+    pipValueUSDperUnit=pipSizeUnit/price; // 1 pip in JPY divided by USDJPY rate
+  } else {
+    pipSizeUnit=0.0001;
+    pipValueUSDperUnit=pipSizeUnit; // USD-quoted pairs
+  }
+  const riskPerUnitUSD=stop*pipValueUSDperUnit;
+  const units=riskPerUnitUSD>0?riskAmt/riskPerUnitUSD:0;
+  const lots=units/100000;
+  const pipValuePerStdLot=pipValueUSDperUnit*100000;
+  document.getElementById('out').textContent=
+    'Risk amount: '+riskAmt.toFixed(2)+' USD\n'+
+    'Pip value per standard lot: about '+pipValuePerStdLot.toFixed(2)+' USD\n'+
+    'Position size: '+Math.round(units).toLocaleString()+' units ('+lots.toFixed(2)+' standard lots)\n'+
+    'Loss if stop is hit: about '+riskAmt.toFixed(2)+' USD (before spread, slippage and commission)';
+}
+calc();
+</script>
+</body>
+</html>
