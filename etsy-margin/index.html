@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsy Profit Margin Calculator (free) | Break-even and price</title>
+<meta name="description" content="Free Etsy seller profit margin calculator. Enter cost, shipping, listing and transaction fees, ads and target margin to get break-even and the price you should charge.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1.2rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}
+.out{margin-top:1.5rem;padding:1rem;background:#f4f7fb;border-radius:8px}
+.pro{margin-top:2rem;padding:1rem;border:1px solid #ccc;border-radius:8px}
+small{color:#666}
+</style></head><body>
+<h1>Etsy Profit Margin Calculator</h1>
+<p>Estimate your real profit per sale after Etsy fees. Fee rates are editable defaults (check current Etsy fee schedule before relying on them).</p>
+
+<label>Item cost (materials + labor), $<input id="cost" type="number" step="0.01" value="6"></label>
+<label>Shipping cost you pay, $<input id="ship" type="number" step="0.01" value="4"></label>
+<label>Sale price you plan to charge, $<input id="price" type="number" step="0.01" value="20"></label>
+<label>Buyer pays shipping to you, $<input id="shipcharged" type="number" step="0.01" value="0"></label>
+<label>Listing fee per listing, $<input id="listing" type="number" step="0.01" value="0.20"></label>
+<label>Transaction fee rate (%)<input id="txrate" type="number" step="0.01" value="6.5"><small>Etsy transaction fee default 6.5% of item + shipping</small></label>
+<label>Payment processing rate (%)<input id="payrate" type="number" step="0.01" value="3"></label>
+<label>Payment processing flat fee, $<input id="payflat" type="number" step="0.01" value="0.25"></label>
+<label>Offsite ads / promotion, % of sale<input id="ads" type="number" step="0.01" value="0"></label>
+<label>Target profit margin (%)<input id="target" type="number" step="0.01" value="30"></label>
+
+<button onclick="calc()">Calculate</button>
+
+<div class="out" id="out"></div>
+
+<div class="pro">
+<h2>Need this for many products?</h2>
+<p>The spreadsheet kit version (one row per product, auto-computed margins and a price planner) is available for $5.</p>
+<p><a id="buy" href="#">Buy the spreadsheet kit</a> <small>(link activates when the product is live)</small></p>
+</div>
+
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function calc(){
+  const cost=n('cost'),ship=n('ship'),price=n('price'),shipc=n('shipcharged');
+  const listing=n('listing'),txr=n('txrate')/100,payr=n('payrate')/100,payf=n('payflat'),ads=n('ads')/100,target=n('target')/100;
+  const gross=price+shipc;
+  const fees=listing+txr*gross+payr*gross+payf+ads*price;
+  const profit=gross-fees-cost-ship;
+  const margin=gross>0?profit/gross:0;
+  // price needed for target margin: profit = m*P_gross ; solve for price p (item price, buyer shipping shipc fixed)
+  // gross*(1 - txr - payr - ads - target) = cost+ship+listing+payf - shipc*(1-txr-payr)... solve approximately
+  const k=1-txr-payr-ads;
+  let needGross=(cost+ship+listing+payf)/(k-target);
+  let needPrice=needGross-shipc;
+  const out=document.getElementById('out');
+  if(k-target<=0){needPrice=NaN}
+  out.innerHTML=
+   '<p><strong>Total Etsy and payment fees:</strong> $'+fees.toFixed(2)+'</p>'+
+   '<p><strong>Profit per sale:</strong> $'+profit.toFixed(2)+'</p>'+
+   '<p><strong>Profit margin on gross:</strong> '+(margin*100).toFixed(1)+'%</p>'+
+   '<p><strong>Break-even price (item):</strong> $'+breakEven(cost,ship,listing,payf,shipc,txr,payr,ads).toFixed(2)+'</p>'+
+   '<p><strong>Item price needed for your target margin:</strong> '+(isNaN(needPrice)?'Target too high for current fees':'$'+needPrice.toFixed(2))+'</p>'+
+   '<small>Estimate only. Not financial or tax advice. Verify fees on Etsy\'s current fee schedule.</small>';
+}
+function breakEven(cost,ship,listing,payf,shipc,txr,payr,ads){
+  const k=1-txr-payr-ads;
+  const g=(cost+ship+listing+payf)/k;
+  return g-shipc;
+}
+calc();
+</script>
+</body></html>
