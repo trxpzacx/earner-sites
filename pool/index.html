@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pool Water Volume & Chlorine Dose Calculator</title>
+<meta name="description" content="Free pool volume (gallons/liters) and chlorine or shock dosing calculator. Enter length, width, depth, and target ppm.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}
+.out{background:#f1f7ff;border-radius:8px;padding:1rem;margin-top:1rem}
+.note{font-size:.85rem;color:#555}
+</style></head><body>
+<h1>Pool Volume & Chlorine Dose Calculator</h1>
+<p>Estimate your pool's water volume, then how much chlorine (or shock) to add to move your free chlorine to a target level. Rough estimates only: always follow the product label and test your water.</p>
+
+<label>Shape</label>
+<select id="shape"><option value="rect">Rectangle / square</option><option value="round">Round</option></select>
+
+<div id="rectFields">
+<label>Length (ft)</label><input id="len" type="number" value="16" min="0" step="0.1">
+<label>Width (ft)</label><input id="wid" type="number" value="32" min="0" step="0.1">
+</div>
+<div id="roundFields" style="display:none">
+<label>Diameter (ft)</label><input id="dia" type="number" value="24" min="0" step="0.1">
+</div>
+
+<label>Average depth (ft)</label><input id="dep" type="number" value="5" min="0" step="0.1">
+
+<label>Current free chlorine (ppm)</label><input id="cur" type="number" value="0.5" min="0" step="0.1">
+<label>Target free chlorine (ppm)</label><input id="tgt" type="number" value="3" min="0" step="0.1">
+
+<label>Chlorine product strength</label>
+<select id="prod">
+<option value="0.10">Liquid chlorine (sodium hypochlorite, 10%)</option>
+<option value="0.65">Cal-hypo shock (65% available chlorine)</option>
+<option value="0.56">Dichlor shock (56% available chlorine)</option>
+<option value="0.12">Trichlor tablets not dosed here: enter as 0 (use label)</option>
+</select>
+
+<button id="go">Calculate</button>
+
+<div class="out" id="result" style="display:none"></div>
+<p class="note">Method: volume = L x W x average depth x 7.48 gal/ft³ (rectangle) or π x (D/2)² x depth x 7.48 (round). Dose: ppm increase x volume (gal) x 8.34 lb/gal ÷ 1,000,000 ÷ product strength, which gives pounds of product. 1 lb of 10% liquid chlorine ≈ 0.8 gal of liquid; convert using your product label. Verify with a test kit.</p>
+
+<h2>Want the printable pool chemistry log?</h2>
+<p>A one-page weekly log (pH, free chlorine, total alkalinity, dosing history) for $3.</p>
+<p><a href="#" id="buy">Get the $3 printable log</a> (link added after launch)</p>
+
+<script>
+const $=id=>document.getElementById(id);
+$('shape').onchange=()=>{const r=$('shape').value==='rect';$('rectFields').style.display=r?'block':'none';$('roundFields').style.display=r?'none':'block';};
+$('go').onclick=()=>{
+  const dep=parseFloat($('dep').value)||0;
+  let ft3;
+  if($('shape').value==='rect'){ft3=(parseFloat($('len').value)||0)*(parseFloat($('wid').value)||0)*dep;}
+  else{const d=parseFloat($('dia').value)||0;ft3=Math.PI*Math.pow(d/2,2)*dep;}
+  const gal=ft3*7.48;
+  const cur=parseFloat($('cur').value)||0, tgt=parseFloat($('tgt').value)||0;
+  const rise=Math.max(0,tgt-cur);
+  const strength=parseFloat($('prod').value)||0;
+  let html=`<strong>Estimated volume:</strong> ${Math.round(gal).toLocaleString()} gallons (${Math.round(gal*3.785).toLocaleString()} liters)<br>`;
+  if(strength>0){
+    const lbs=rise*gal*8.34/1e6/strength;
+    html+=`<strong>Raise free chlorine by ${rise.toFixed(1)} ppm:</strong> about ${lbs.toFixed(2)} lb of product (${(lbs*16).toFixed(1)} oz).<br>`;
+  } else {
+    html+=`<strong>Raise free chlorine by ${rise.toFixed(1)} ppm:</strong> check your product label for strength.<br>`;
+  }
+  html+='<span class="note">Estimate only. Pool chemistry varies; test before and after dosing.</span>';
+  $('result').innerHTML=html;$('result').style.display='block';
+};
+</script>
+</body></html>
