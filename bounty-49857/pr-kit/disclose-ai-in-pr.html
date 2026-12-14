@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Disclose AI Help in a Bounty Pull Request (with example)</title>
+<meta name="description" content="How to write an honest pull request description when you used AI to help fix a GitHub bounty issue, with a copy-paste example.">
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#222}pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>How to disclose AI help in a bounty pull request</h1>
+<p>Many open-source maintainers accept AI-assisted pull requests but want to know about them. Some ban them. Read the repo's CONTRIBUTING.md first. If it bans AI-written PRs, skip that bounty.</p>
+<h2>What to write</h2>
+<ul>
+<li>Say plainly that AI helped draft the change.</li>
+<li>Say who reviewed it (you) and what you checked.</li>
+<li>Give the exact test command and its result, so the maintainer can rerun it.</li>
+</ul>
+<h2>Example (adapt, don't paste blindly)</h2>
+<pre>Fixes #123
+- What changed: validate empty config path before reading the file
+- Why: the loader raised an unhandled FileNotFoundError on an empty string
+- How tested: pytest tests/test_config.py -> 14 passed
+- AI assistance: this PR was drafted with AI help and reviewed by me. I ran the tests listed above.</pre>
+<h2>Before you submit</h2>
+<ul>
+<li>Run the full test suite, not just the new test.</li>
+<li>Keep the diff to the scoped change.</li>
+<li>Follow the repo's commit-message and DCO rules.</li>
+</ul>
+<p>Need the full checklist (claim comment, walk-away rule)? <a href="index.html">See the bounty PR checklist</a>.</p>
+<p><small>General guidance and templates to adapt, not legal advice.</small></p>
+</body>
+</html>
