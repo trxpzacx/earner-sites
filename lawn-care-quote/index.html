@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lawn Mowing Quote Calculator (Free) + Printable Price Sheet</title>
+<meta name="description" content="Free lawn mowing quote calculator: enter lot size, edging, bushes, cleanup and travel, get a price per visit in seconds. Printable price sheet and quote worksheet for $5.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+fieldset{border:1px solid #ccc;border-radius:8px;margin:1rem 0;padding:1rem}
+label{display:block;margin:.4rem 0}input{padding:.3rem;width:110px}
+#out{background:#f3f8f1;padding:1rem;border-radius:8px;font-size:1.05rem}
+.cta{display:inline-block;margin-top:1.5rem;padding:.7rem 1.1rem;background:#2e7d32;color:#fff;text-decoration:none;border-radius:6px}
+small{color:#666}
+</style></head><body>
+<h1>Free Lawn Mowing Quote Calculator</h1>
+<p>Need to price a mowing job? Enter the lot size and extras below to get a quote per visit. Not sure how to set your rates? Read <a href="how-to-price-a-lawn-mowing-job.html">how to price a lawn mowing job</a>.</p>
+<p>Estimate a mowing job from lot size and extras. Rates are <strong>example numbers: replace them with your own</strong>. Nothing is stored; everything runs in your browser.</p>
+
+<fieldset><legend>Job inputs</legend>
+<label>Lot area (sq ft) <input id="sqft" type="number" value="8000" min="0"></label>
+<label>Mowing rate per 1,000 sq ft ($) <input id="rate" type="number" value="4" step="0.25" min="0"></label>
+<label>Minimum charge per visit ($) <input id="min" type="number" value="35" min="0"></label>
+<label>Edging (linear ft) <input id="edge" type="number" value="0" min="0"></label>
+<label>Edging rate per linear ft ($) <input id="edgeRate" type="number" value="0.15" step="0.01" min="0"></label>
+<label>Hedge/bush trimming (count) <input id="bush" type="number" value="0" min="0"></label>
+<label>Trimming rate per bush ($) <input id="bushRate" type="number" value="8" min="0"></label>
+<label>Leaf/debris cleanup (hours) <input id="hrs" type="number" value="0" min="0" step="0.25"></label>
+<label>Hourly labor rate for cleanup ($) <input id="hrRate" type="number" value="40" min="0"></label>
+<label>Travel distance (miles, one way) <input id="miles" type="number" value="0" min="0"></label>
+<label>Travel surcharge per mile over 5 ($, round trip) <input id="milRate" type="number" value="0.5" step="0.05" min="0"></label>
+<label>Sales tax on services (%) <input id="tax" type="number" value="0" step="0.1" min="0"> <small>Check your local rules; many areas don't tax lawn services.</small></label>
+</fieldset>
+
+<button onclick="calc()">Calculate quote</button>
+<div id="out" style="margin-top:1rem">Press calculate.</div>
+
+<a class="cta" href="https://buy.stripe.com/fZucN56HM7kxbDZ05C2400T">Get the printable price sheet + quote worksheet ($5)</a>
+<p><small>Digital download, delivered after purchase. A template to adapt to your own pricing; not business, tax or legal advice.</small></p>
+
+<script>
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function calc(){
+  const mow=Math.max(v('min'), v('sqft')/1000*v('rate'));
+  const edge=v('edge')*v('edgeRate');
+  const bush=v('bush')*v('bushRate');
+  const clean=v('hrs')*v('hrRate');
+  const travel=Math.max(0,v('miles')-5)*v('milRate')*2;
+  const sub=mow+edge+bush+clean+travel;
+  const tax=sub*v('tax')/100;
+  const total=sub+tax;
+  const f=n=>'$'+n.toFixed(2);
+  document.getElementById('out').innerHTML=
+   '<strong>Estimated quote: '+f(total)+'</strong><br>'+
+   'Mowing: '+f(mow)+' · Edging: '+f(edge)+' · Trimming: '+f(bush)+' · Cleanup: '+f(clean)+' · Travel: '+f(travel)+' · Tax: '+f(tax);
+}
+calc();
+</script>
+</body></html>
