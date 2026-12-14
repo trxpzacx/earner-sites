@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pool Chlorine Calculator: how much chlorine to add (free)</title>
+<meta name="description" content="Free pool chlorine calculator: enter pool gallons and your free chlorine reading, get the amount of 73% calcium hypochlorite (cal-hypo) to add. Approximate; always follow your product label.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.9rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box;margin-top:.3rem}
+button{margin-top:1.2rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}
+#out{margin-top:1.5rem;padding:1rem;background:#eef6ff;border-radius:6px;display:none}
+.warn{font-size:.9rem;color:#555;margin-top:1.5rem}
+.buy{margin-top:2rem;padding:1rem;border:1px solid #ccc;border-radius:6px}
+</style></head><body>
+<h1>Pool Chlorine Calculator</h1>
+<p>Estimate how much chlorine to add to raise your free chlorine (FC) to a target level, based on pool volume. Assumes <b>73% calcium hypochlorite (cal-hypo)</b>. If your product is a different strength, scale the result by 73 divided by its percent strength.</p>
+
+<label>Pool volume (gallons)<input id="gal" type="number" min="0" value="15000"></label>
+<label>Current free chlorine (ppm)<input id="cur" type="number" min="0" step="0.1" value="1"></label>
+<label>Target free chlorine (ppm)<input id="tgt" type="number" min="0" step="0.1" value="3"></label>
+<label>Chlorine strength on label (%)<input id="pct" type="number" min="1" max="100" value="73"></label>
+<button onclick="calc()">Calculate</button>
+
+<div id="out"></div>
+
+<div class="buy">
+<b>Keep a weekly pool log.</b> Track free chlorine, pH and alkalinity alongside your dosing history. Read the <a href="../pool-log/">printable pool chemistry log page</a>.
+</div>
+
+<p><a href="how-much-chlorine-to-add-to-pool.html">How much chlorine to add to a pool: a step-by-step guide</a></p>
+
+<p class="warn">This is a general estimate, not a substitute for your product label or a pool professional. Test water with a reliable kit. Do not mix chemicals together. Keep chlorine products sealed, dry and away from children and pets. Shock dosing and stabilizer limits vary by product; follow the label.</p>
+
+<script>
+function calc(){
+  const gal=parseFloat(document.getElementById('gal').value)||0;
+  const cur=parseFloat(document.getElementById('cur').value)||0;
+  const tgt=parseFloat(document.getElementById('tgt').value)||0;
+  const pct=parseFloat(document.getElementById('pct').value)||73;
+  const out=document.getElementById('out');
+  if(gal<=0){out.style.display='block';out.innerHTML='Enter a pool volume above zero.';return;}
+  const rise=tgt-cur;
+  if(rise<=0){out.style.display='block';out.innerHTML='Your current level is already at or above the target. No chlorine needed right now.';return;}
+  // 1 ppm in 10,000 gal needs ~0.0834 lb pure chlorine; divide by strength
+  const lbsPure=(gal/10000)*rise*0.0834;
+  const lbsProduct=lbsPure/(pct/100);
+  const ozProduct=lbsProduct*16;
+  out.style.display='block';
+  out.innerHTML='To raise FC from '+cur+' to '+tgt+' ppm in '+gal.toLocaleString()+' gallons:<br><b>'+lbsProduct.toFixed(2)+' lb ('+ozProduct.toFixed(1)+' oz)</b> of '+pct+'% chlorine.<br><small>Add in portions, with the pump running, in the evening. Re-test before adding more.</small>';
+}
+calc();
+</script>
+</body></html>
