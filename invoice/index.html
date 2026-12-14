@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Invoice Calculator for Plumbers and Electricians | Labour + Materials + Tax</title>
+<meta name="description" content="Free invoice calculator for tradespeople: enter labour hours, hourly rate, materials and sales tax to get the total and copy-ready invoice text. No signup, runs in your browser.">
+<link rel="canonical" href="https://trxpzacx.github.io/earner-sites/tools-adcb3/invoice/">
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:.8rem;font-weight:600}
+input{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}
+#out{white-space:pre-wrap;background:#f5f5f5;padding:1rem;margin-top:1rem;font-family:monospace;display:none}
+.pro{border:1px solid #ddd;padding:1rem;margin-top:2rem;border-radius:6px}
+small{color:#666}
+</style></head><body>
+<h1>Free Invoice Calculator for Plumbers, Electricians and Cleaners</h1>
+<p>Work out a job total in seconds: labour hours times your hourly rate, plus materials, plus sales tax. Then copy a plain-text invoice you can paste into an email or text message. Everything runs in your browser; nothing is stored or sent anywhere, and no signup is needed.</p>
+<p>New to invoicing a job? Read <a href="how-to-invoice-a-plumbing-job.html">how to write a plumbing or trade invoice that gets paid</a>.</p>
+
+<label>Your business name<input id="biz" placeholder="e.g. Sam's Plumbing"></label>
+<label>Client name<input id="client" placeholder="e.g. Jane Smith"></label>
+<label>Labour hours<input id="hours" type="number" min="0" step="0.25" value="3"></label>
+<label>Hourly rate (your currency)<input id="rate" type="number" min="0" step="0.01" value="60"></label>
+<label>Materials cost<input id="mat" type="number" min="0" step="0.01" value="0"></label>
+<label>Sales tax / VAT %<input id="tax" type="number" min="0" step="0.01" value="0"></label>
+<label>Invoice number<input id="num" value="INV-001"></label>
+
+<button onclick="calc()">Calculate invoice</button>
+<div id="out"></div>
+
+<div class="pro">
+<h3>Need a log of every job, not just one invoice?</h3>
+<p>The free tool does one job at a time. For a ready-made job log, keep a running spreadsheet with labour, tax and total, plus paid/unpaid status. Not accounting or tax advice.</p><p>Not accounting or tax advice.</p>
+</div>
+
+<p><small>This tool is a simple arithmetic helper, not accounting, tax or legal advice. Check tax rules and invoice requirements for your area with a qualified professional.</small></p>
+
+<script>
+function calc(){
+  const v=id=>parseFloat(document.getElementById(id).value)||0;
+  const biz=document.getElementById('biz').value||'Your Business';
+  const client=document.getElementById('client').value||'Client';
+  const num=document.getElementById('num').value||'INV-001';
+  const labour=v('hours')*v('rate');
+  const mat=v('mat');
+  const sub=labour+mat;
+  const tax=sub*v('tax')/100;
+  const total=sub+tax;
+  const f=n=>n.toFixed(2);
+  const text=`INVOICE ${num}
+From: ${biz}
+To: ${client}
+Date: ${new Date().toISOString().slice(0,10)}
+
+Labour: ${v('hours')} hrs x ${f(v('rate'))} = ${f(labour)}
+Materials: ${f(mat)}
+Subtotal: ${f(sub)}
+Tax (${v('tax')}%): ${f(tax)}
+TOTAL DUE: ${f(total)}
+
+Payment due within 14 days. Thank you for your business.`;
+  const o=document.getElementById('out');
+  o.style.display='block';
+  o.textContent=text;
+}
+</script>
+</body></html>
