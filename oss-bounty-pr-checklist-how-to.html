@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How to Claim an Open Source Bounty Without Getting Ignored</title>
+<meta name="description" content="How to write a short, specific claim comment on a GitHub or Algora bounty issue, so maintainers reply and your PR isn't left stale.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://trxpzacx.github.io/earner-sites/oss-bounty-pr-checklist-how-to.html">
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.5}code{background:#f3f3f3;padding:2px 4px}</style>
+</head><body>
+<h1>How to Claim an Open Source Bounty Without Getting Ignored</h1>
+<p><em>General guidance, not professional advice. Every repo and bounty platform sets its own rules.</em></p>
+
+<h2>Step 1: Read the rules first</h2>
+<p>Look for <code>CONTRIBUTING.md</code>, the PR template, and any AI-use policy. Some projects don't accept AI-drafted pull requests. If the rules ban them, pick a different issue.</p>
+
+<h2>Step 2: Check that the issue is really open</h2>
+<p>Scan the comments and linked PRs. If someone already has an open PR for it, choose another issue. Check the label and the bounty platform's claim terms, including how long a claim stays valid.</p>
+
+<h2>Step 3: Write a short claim comment</h2>
+<p>A good claim names the approach in two or three sentences and says what you'll test. For example:</p>
+<blockquote>"Hi, I'd like to take this. My plan: reproduce the crash with the failing input, add a guard in <code>parse_header()</code>, and add a regression test next to the existing parser tests. I'll open a draft PR within a few days."</blockquote>
+<p>Avoid vague claims like "can I work on this?" with no plan. Maintainers answer specific plans faster.</p>
+
+<h2>Step 4: Keep the diff small</h2>
+<p>Change only what the issue asks for. Drive-by refactors and style changes make review slower and are a common reason PRs stall.</p>
+
+<h2>Step 5: Prove it works</h2>
+<p>Add a test that fails before your change and passes after. Run the full suite and the linter, and paste the commands and results into the PR description.</p>
+
+<h2>Step 6: Disclose AI help</h2>
+<blockquote>"This PR was drafted with AI assistance. I reviewed every changed line, reproduced the issue locally, and ran the test suite listed below."</blockquote>
+
+<p>A fill-in version of this checklist, with claim comment and PR description forms, is available as a $5 template pack: <a href="oss-bounty-checklist.html">see the checklist page</a>.</p>
+</body></html>
