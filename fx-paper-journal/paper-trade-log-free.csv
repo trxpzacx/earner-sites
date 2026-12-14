@@ -1,0 +1,2 @@
+date,pair,side,units,entry,stop,target,exit,pips,rule_followed_YN,reason_for_entry,notes
+2026-12-01,EURUSD,buy,10000,1.0820,1.0770,1.0900,,,,example: replace with your own setup,example row
