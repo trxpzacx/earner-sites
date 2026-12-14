@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Paver Patio Calculator: How Many Pavers, Gravel Base &amp; Sand You Need (Free)</title>
+<meta name="description" content="Free paver patio calculator. Enter length and width to get paver count, gravel base tons, bedding sand and edge restraint, with waste included. Printable quote sheet for $3.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://trxpzacx.github.io/earner-sites/patio-paver-calculator/">
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2em auto;padding:0 1em;line-height:1.5;color:#222}label{display:block;margin:.6em 0}input,select{padding:.4em;font-size:1em}button,.buy{background:#2b6;color:#fff;border:0;padding:.7em 1.2em;font-size:1em;border-radius:6px;text-decoration:none;display:inline-block;cursor:pointer}#out{background:#f4f8f5;padding:1em;border-radius:8px;margin-top:1em}small{color:#666}</style></head>
+<body>
+<h1>Paver Patio Calculator</h1>
+<p>How many pavers, how much gravel base and how much sand do you need for a patio? Enter your size below. Everything runs in your browser; nothing is stored.</p>
+<label>Length (ft) <input id="l" type="number" value="12" min="1"></label>
+<label>Width (ft) <input id="w" type="number" value="10" min="1"></label>
+<label>Paver size
+<select id="p"><option value="0.375">4&quot; x 9&quot; ... 6&quot; x 9&quot; (0.375 sq ft)</option><option value="0.222">4&quot; x 8&quot; brick (0.222 sq ft)</option><option value="0.5">6&quot; x 12&quot; (0.5 sq ft)</option><option value="1" >12&quot; x 12&quot; (1 sq ft)</option><option value="2.25">18&quot; x 18&quot; (2.25 sq ft)</option><option value="4">24&quot; x 24&quot; (4 sq ft)</option></select></label>
+<label>Gravel base depth (in) <input id="b" type="number" value="4" min="2"> <small>4 in for foot traffic, 6-8 in for driveways or poor soil</small></label>
+<label>Bedding sand depth (in) <input id="s" type="number" value="1" step="0.5"></label>
+<label>Waste / cuts (%) <input id="x" type="number" value="10"></label>
+<button onclick="calc()">Calculate</button>
+<div id="out"></div>
+<p><small>Estimates only. Check manufacturer instructions and local code; compaction and material density vary (gravel is assumed 1.4 tons per cubic yard, loose; add ~15-20% extra for compaction).</small></p>
+
+<h2>Need a quote sheet for the job?</h2>
+<p>The <strong>Paver Patio Job &amp; Quote Sheet</strong> is a printable one-page template: measurements, material take-off lines, labor hours, markup, total and a client sign-off box. Open it after purchase, print or save as PDF, fill by hand or on screen. Price: <strong>$3</strong>, one-time.</p>
+<p><a class="buy" href="https://buy.stripe.com/cNi28r2rw20d0Zl8C824011">Buy the quote sheet - $3</a></p>
+<p>Free read: <a href="how-many-pavers-do-i-need-for-a-patio.html">How many pavers do I need for a patio? (worked example)</a></p>
+<script>
+function calc(){var l=+l_.value,w=+w_.value,ps=+p_.value,b=+b_.value,s=+s_.value,x=1+(+x_.value)/100;
+var a=l*w,n=Math.ceil(a/ps*x);
+var gy=a*b/12/27*1.15,gt=gy*1.4;
+var sy=a*s/12/27;
+var per=2*(l+w);
+out.innerHTML="<b>Area:</b> "+a.toFixed(1)+" sq ft<br><b>Pavers (with waste):</b> "+n+"<br><b>Gravel base:</b> "+gy.toFixed(2)+" cu yd (~"+gt.toFixed(2)+" tons, includes 15% compaction)<br><b>Bedding sand:</b> "+sy.toFixed(2)+" cu yd (~"+(sy*1.35).toFixed(2)+" tons)<br><b>Edge restraint:</b> "+per+" linear ft";}
+var l_=document.getElementById('l'),w_=document.getElementById('w'),p_=document.getElementById('p'),b_=document.getElementById('b'),s_=document.getElementById('s'),x_=document.getElementById('x'),out=document.getElementById('out');calc();
+</script>
+</body></html>
