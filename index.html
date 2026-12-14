@@ -4,104 +4,372 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clearpath Templates: free calculators, printable templates and video script packs</title>
-<meta name="description" content="Free online calculators and guides plus low-cost printable templates, quote sheets, invoice templates and short-form video script packs for small businesses, trades and makers.">
+<meta name="description" content="Free online calculators and guides for home projects, pools, baking and small business, plus low-cost printable templates, quote sheets and short-form video script packs.">
 <link rel="canonical" href="https://trxpzacx.github.io/earner-sites/">
+<meta name="theme-color" content="#fff6e9">
 <style>
-  body { font-family: -apple-system, system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 40px 20px; color: #1f2933; line-height: 1.55; }
-  h1 { font-size: 2.1rem; margin-bottom: 0.2rem; }
-  .tag { color: #52606d; font-size: 1.1rem; margin-top: 0; }
-  h2 { margin-top: 36px; border-bottom: 1px solid #e4e7eb; padding-bottom: 6px; }
-  ul { list-style: none; padding: 0; }
-  li { padding: 8px 0; border-bottom: 1px solid #f1f3f5; display: flex; gap: 10px; align-items: center; }
-  li span { flex: 1; }
-  a { color: #2160c4; }
-  a.buy { background: #2160c4; color: #fff; padding: 4px 12px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; }
-  footer { margin-top: 48px; color: #7b8794; font-size: 0.9rem; }
+:root{--bg:#fff6e9;--card:#fffdf8;--ink:#2a1a10;--soft:#5c4636;--tomato:#e2552d;--tomato-d:#b83a16;--sun:#ffcd4d;--line:#2a1a10;--r:22px;
+--c-home:#ff8a5c;--c-pool:#4cc3c0;--c-food:#ffcd4d;--c-biz:#b49cff;--c-video:#ff8fb8;--c-fx:#8fd694}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tomato-d);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:9}
+.skip:focus{left:12px}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.logo svg{flex:none}
+.nav{display:flex;gap:6px}
+.nav a{text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 14px;border-radius:999px;border:2px solid transparent}
+.nav a:hover{border-color:var(--ink);background:var(--card)}
+/* hero */
+.hero{position:relative;background:var(--sun);border:3px solid var(--line);border-radius:34px;padding:48px 40px 40px;box-shadow:8px 8px 0 var(--line);margin:8px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:var(--tomato);opacity:.9}
+.hero:after{content:"";position:absolute;right:120px;bottom:-70px;width:180px;height:180px;border-radius:50%;background:#fff3d1;border:3px solid var(--line)}
+.hero>*{position:relative;z-index:1}
+.kicker{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1;letter-spacing:-.035em;margin:18px 0 16px;max-width:15ch;font-weight:900}
+h1 em{font-style:normal;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:0 .18em;display:inline-block;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--line)}
+.lede{font-size:1.15rem;max-width:40ch;margin:0 0 24px;font-weight:500}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px;max-width:560px;box-shadow:4px 4px 0 var(--line)}
+.search svg{flex:none}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.05rem;padding:10px 0;color:var(--ink)}
+.search input:focus{outline:none}
+.search:focus-within{box-shadow:4px 4px 0 var(--tomato-d);border-color:var(--tomato-d)}
+.search input::placeholder{color:#7a6252}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none;font-weight:700;font-size:.95rem}
+.facts li{background:rgba(255,253,248,.75);border:2px solid var(--line);border-radius:999px;padding:5px 14px}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.chip{font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 16px;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);display:inline-block}
+.chip:hover{transform:translateY(-1px);box-shadow:3px 3px 0 var(--line)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+/* sections */
+section{margin:0 0 64px;scroll-margin-top:16px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+h2{font-size:clamp(1.9rem,4.4vw,2.9rem);letter-spacing:-.03em;line-height:1.05;margin:0;font-weight:900}
+.sec-head p{margin:0;color:var(--soft);max-width:46ch;font-weight:500}
+.group{margin:0 0 34px}
+h3{display:flex;align-items:center;gap:10px;font-size:1.25rem;margin:0 0 14px;letter-spacing:-.01em}
+h3 .dot{width:26px;height:26px;border-radius:9px;border:2.5px solid var(--line);flex:none}
+h3 small{font-size:.85rem;color:var(--soft);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+/* free tool card */
+.tool{display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--card);border:2.5px solid var(--line);border-radius:var(--r);padding:16px 18px 18px;transition:transform .12s,box-shadow .12s;position:relative}
+.tool:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+.tool b{font-size:1.04rem;line-height:1.3;margin:10px 0 6px;font-weight:800}
+.tool span.d{color:var(--soft);font-size:.92rem;line-height:1.45}
+.tool .go{margin-top:auto;padding-top:12px;font-weight:800;font-size:.9rem;color:var(--tomato-d)}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--cc,#fff)}
+/* product card */
+.shop{background:var(--ink);color:#fff8ee;border-radius:40px;padding:48px 32px 24px;margin-left:-12px;margin-right:-12px}
+.shop .sec-head p{color:#e9d8c8}
+.shop h3 small{color:#d9c3ae}
+.shop h3 .dot{border-color:#fff8ee}
+.prod{display:flex;flex-direction:column;height:100%;background:#fff8ee;color:var(--ink);border-radius:var(--r);padding:18px;border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--cc,#fff)}
+.prod h4{margin:10px 0 14px;font-size:1.02rem;line-height:1.3;font-weight:800}
+.prod .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-size:1.6rem;font-weight:900;letter-spacing:-.03em}
+.buy{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:.95rem;background:var(--tomato-d);color:#fff;border-radius:999px;padding:10px 16px;border:2.5px solid var(--ink);white-space:nowrap}
+.buy:hover{background:var(--ink)}
+.buy:focus-visible{outline-color:var(--sun)}
+.shop :focus-visible{outline-color:var(--sun)}
+/* notes */
+.note{display:flex;gap:14px;align-items:flex-start;background:#e9f7ea;border:2.5px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 30px;font-size:.95rem}
+.shop .note{background:#203a26;color:#e7f6e8;border-color:#8fd694}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;list-style:none;padding:0;margin:0;counter-reset:s}
+.how li{background:var(--card);border:2.5px solid var(--line);border-radius:var(--r);padding:20px;counter-increment:s}
+.how li:before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:var(--sun);border:2.5px solid var(--line);font-weight:900;font-size:1.2rem;margin-bottom:10px}
+.how strong{display:block;font-size:1.08rem;margin-bottom:4px}
+.empty{display:none;background:var(--card);border:2.5px dashed var(--line);border-radius:var(--r);padding:18px;font-weight:700}
+.shop .empty{color:var(--ink)}
+[hidden]{display:none!important}
+footer{border-top:3px solid var(--line);padding:28px 0 40px;font-size:.95rem;color:var(--soft)}
+footer strong{color:var(--ink);font-size:1.1rem}
+footer p{margin:6px 0}
+@media (max-width:640px){
+ body{font-size:16px}
+ .nav a{padding:7px 10px;font-size:.88rem}
+ .nav a.hide-s{display:none}
+ .hero{padding:32px 20px 26px;border-radius:26px;box-shadow:5px 5px 0 var(--line);margin-bottom:40px}
+ .hero:before{width:190px;height:190px;right:-80px;top:-70px}
+ .hero:after{display:none}
+ .search{padding-left:14px}
+ .shop{padding:36px 16px 16px;border-radius:28px;margin-left:-8px;margin-right:-8px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-20px;padding-right:20px}
+ .chip{flex:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-  <h1>Clearpath Templates</h1>
-  <p class="tag">Free calculators and guides, plus low-cost printable templates and video script packs for small businesses, trades and makers.</p>
+<a class="skip" href="#free">Skip to free tools</a>
+<div class="wrap">
+<header class="top">
+ <a class="logo" href="https://trxpzacx.github.io/earner-sites/" aria-label="Clearpath Templates home">
+  <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1.5" y="1.5" width="35" height="35" rx="11" fill="#e2552d" stroke="#2a1a10" stroke-width="3"/><path d="M10 25c5-1 7-12 18-13" fill="none" stroke="#fff6e9" stroke-width="3.5" stroke-linecap="round"/><circle cx="27.5" cy="12" r="3" fill="#ffcd4d" stroke="#2a1a10" stroke-width="2"/></svg>
+  Clearpath Templates
+ </a>
+ <nav class="nav" aria-label="Main">
+  <a href="#free">Free tools</a>
+  <a href="#shop">Shop</a>
+  <a class="hide-s" href="#how">How it works</a>
+ </nav>
+</header>
 
-  <h2>Free tools and guides</h2>
-  <ul>
-      <li><a href="bounty-kit/">Open-Source Bounty PR Checklist Kit ($5)</a></li>
-      <li><a href="drywall/">Drywall Sheet &amp; Joint Compound Calculator (Free)</a></li>
-      <li><a href="espresso-shorts-kit/">Home Espresso Troubleshooting: 10 Faceless Shorts Scripts ($5)</a></li>
-      <li><a href="etsy-margin/">Etsy Profit Margin Calculator (free) | Break-even and price</a></li>
-      <li><a href="fence-post-concrete-calculator/">Fence Post Concrete Calculator – Bags Needed per Post Hole</a></li>
-      <li><a href="freelance-rate/">Freelance Project Price Calculator (hourly rate to quote)</a></li>
-      <li><a href="freelance-rate-calculator/">Freelance Hourly Rate Calculator – Target Income to Rate</a></li>
-      <li><a href="fx-calculator/">FX Position Size and Pip Value Calculator (EURUSD, GBPUSD, USDJPY)</a></li>
-      <li><a href="fx-worksheet/">Weekly Paper-Trade Review Worksheet (FX journal)</a></li>
-      <li><a href="gravel-calc/">gravel-calc</a></li>
-      <li><a href="gravel-calculator/">Gravel Calculator: Driveway &amp; Path Stone Tonnage</a></li>
-      <li><a href="gutter-calc/">Gutter Length, Downspout &amp; Hanger Calculator (free)</a></li>
-      <li><a href="invoice-calculator/">Free Invoice Calculator for Tradespeople (Plumbers, Electricians, Cleaners)</a></li>
-      <li><a href="mulch-calculator/">Mulch &amp; Soil Calculator: Cubic Yards and Bags</a></li>
-      <li><a href="pace/">Race Pace &amp; Split Calculator (5K, 10K, Half, Marathon)</a></li>
-      <li><a href="paint-calculator/">Paint Calculator - how many gallons of paint do I need?</a></li>
-      <li><a href="paint-checklist/">Paint Project Checklist</a></li>
-      <li><a href="pet-sitter-calculator/">Pet Sitter Pricing Calculator - Nightly Rate, Occupancy and Break-even</a></li>
-      <li><a href="pizza-dough/">Pizza Dough Calculator - Hydration, Salt &amp; Yeast in Grams</a></li>
-      <li><a href="pool/">Pool Water Volume &amp; Chlorine Dose Calculator</a></li>
-      <li><a href="pool-calculator/">Pool Shock &amp; Chlorine Dose Calculator</a></li>
-      <li><a href="pool-log/">Pool Chemistry Weekly Log (printable)</a></li>
-      <li><a href="roofing/">Roofing Shingle Calculator: Squares, Waste &amp; Bundles (Free)</a></li>
-      <li><a href="sourdough/">Sourdough Bake Timeline Calculator</a></li>
-      <li><a href="sourdough-calculator/">Sourdough Baker&#x27;s Percentage Calculator – free dough formula in grams</a></li>
-      <li><a href="stripe-guide/">Sell your first digital product with a Stripe Payment Link - guide ($7)</a></li>
-      <li><a href="stripe-payment-link-guide/">Sell your first digital product with a Stripe Payment Link - guide ($7)</a></li>
-      <li><a href="tile-calculator/">Tile Quantity Calculator (with waste factor)</a></li>
-      <li><a href="tools-adcb3/invoice/">Free Invoice Calculator for Tradespeople (Plumbers, Electricians, Cleaners)</a></li>
-      <li><a href="video-291c0/">Faceless Vertical Explainer Pack – script &amp; shot-list templates ($5)</a></li>
-      <li><a href="video-espresso/">Home Espresso Beginner: 12 Short-Form Video Scripts ($5)</a></li>
-      <li><a href="video-pack/">Product-Demo Video Script Pack for Etsy Sellers ($5)</a></li>
-      <li><a href="video-scripts/">10 Short-Form Video Scripts for Local Service Businesses ($7)</a></li>
+<main id="main">
+<div class="hero">
+ <span class="kicker">Small tools for real projects</span>
+ <h1>Free calculators. <em>Printables</em> from $3.</h1>
+ <p class="lede">Work out the gravel, the pool shock, the dough or the quote in a minute, free. If you want a tidy printable sheet or a script pack to go with it, grab one for a few dollars.</p>
+ <form class="search" role="search" onsubmit="return false">
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#2a1a10" stroke-width="2.8"/><path d="M15.5 15.5 21 21" stroke="#2a1a10" stroke-width="2.8" stroke-linecap="round"/></svg>
+  <label for="q" class="skip" style="position:absolute;left:-9999px">Search tools and downloads</label>
+  <input id="q" type="search" placeholder="Try “mulch”, “pool”, “invoice”…" autocomplete="off">
+ </form>
+ <ul class="facts" aria-label="At a glance">
+  <li>43 free tools &amp; guides</li>
+  <li>44 digital downloads, $3 to $9</li>
+  <li>No signup to use the free tools</li>
+ </ul>
+</div>
+
+<div class="chips" role="group" aria-label="Filter by topic">
+ <button class="chip" type="button" data-cat="all" aria-pressed="true">Everything</button>
+ <button class="chip" type="button" data-cat="home" aria-pressed="false"><i style="background:var(--c-home)"></i>Home &amp; yard</button>
+ <button class="chip" type="button" data-cat="pool" aria-pressed="false"><i style="background:var(--c-pool)"></i>Pool &amp; aquarium</button>
+ <button class="chip" type="button" data-cat="food" aria-pressed="false"><i style="background:var(--c-food)"></i>Kitchen &amp; hobbies</button>
+ <button class="chip" type="button" data-cat="biz" aria-pressed="false"><i style="background:var(--c-biz)"></i>Freelance &amp; small business</button>
+ <button class="chip" type="button" data-cat="video" aria-pressed="false"><i style="background:var(--c-video)"></i>Video scripts</button>
+ <button class="chip" type="button" data-cat="fx" aria-pressed="false"><i style="background:var(--c-fx)"></i>Paper-trading practice</button>
+</div>
+<p id="status" class="skip" style="position:absolute;left:-9999px" aria-live="polite"></p>
+
+<section id="free" aria-labelledby="free-h">
+ <div class="sec-head">
+  <h2 id="free-h">Free tools &amp; guides</h2>
+  <p>Every page here is free to open and use. Some also offer an optional printable or script pack.</p>
+ </div>
+
+ <div class="group" data-cat="home">
+  <h3><span class="dot" style="background:var(--c-home)"></span>Home &amp; yard projects <small>11</small></h3>
+  <ul class="grid" style="--cc:var(--c-home)">
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/drywall/"><span class="tag">Calculator</span><b>Drywall calculator</b><span class="d">Sheets (4x8 or 4x12), joint compound and tape for a room, with 10% waste.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/fence-post-concrete-calculator/"><span class="tag">Calculator</span><b>Fence post concrete calculator</b><span class="d">Bags of 50 lb or 80 lb concrete per post hole, plus cubic feet and yards.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/gravel-calc/"><span class="tag">Calculator</span><b>Gravel calculator: tons, yards &amp; bags</b><span class="d">Driveway gravel in cubic yards, tons and bags, with a compaction allowance.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/gravel-calculator/"><span class="tag">Calculator</span><b>Gravel calculator: stone type &amp; truck loads</b><span class="d">Crushed stone, pea gravel or road base for driveways and paths, plus truck loads.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/gutter-calc/"><span class="tag">Calculator</span><b>Gutter calculator</b><span class="d">Gutter feet, downspouts, hangers, end caps and elbows from your eave length.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/mulch-calculator/"><span class="tag">Calculator</span><b>Mulch calculator</b><span class="d">Cubic yards and number of 1.5, 2 or 3 cu ft bags for a garden bed.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/paint-calculator/"><span class="tag">Calculator</span><b>Room paint calculator</b><span class="d">How many gallons for walls, minus doors and windows, for any number of coats.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/paint-checklist/"><span class="tag">Checklist</span><b>Paint project checklist</b><span class="d">A step-by-step checklist for prepping and painting a room.</span><span class="go">Open free page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/patio-paver-calculator/"><span class="tag">Calculator</span><b>Paver patio calculator</b><span class="d">Paver count, gravel base, bedding sand and edge restraint, waste included.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/roofing/"><span class="tag">Calculator</span><b>Roofing shingle calculator</b><span class="d">Roof squares from footprint and pitch, bundles, ridge cap and starter strip.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/tile-calculator/"><span class="tag">Calculator</span><b>Tile quantity calculator</b><span class="d">Tiles and boxes for a room, with waste for straight or diagonal layouts.</span><span class="go">Open free tool →</span></a></li>
   </ul>
+ </div>
 
-  <h2>Templates and downloads</h2>
-  <p>Instant digital downloads with secure checkout through Stripe.</p>
-  <ul>
-      <li><span>10 Short-Form Video Scripts for Local Service Businesses</span> <b>$7.00</b> <a class="buy" href="https://buy.stripe.com/aFabJ13vA7kx7nJ05C2400z">Buy</a></li>
-      <li><span>30 Kitchen Hacks Shorts Scripts Pack (download)</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/5kQfZhd6a7kx37tcSo2400j">Buy</a></li>
-      <li><span>Aquarium Water-Change</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/bJe6oH7LQfR3dM72dK2400q">Buy</a></li>
-      <li><span>Drywall material</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/3cI9AT4zE7kx0ZlbOk2400H">Buy</a></li>
-      <li><span>Etsy Multi-SKU Margin Worksheet (CSV   guide)</span> <b>$4.99</b> <a class="buy" href="https://buy.stripe.com/eVqcN55DIgV7dM7dWs2400u">Buy</a></li>
-      <li><span>Etsy Product Video Storyboard Pack</span> <b>$6.00</b> <a class="buy" href="https://buy.stripe.com/9B69AT4zE0W9dM7cSo2400l">Buy</a></li>
-      <li><span>Etsy Profit Margin Spreadsheet Kit</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/7sY14naY2dIV5fBdWs2400i">Buy</a></li>
-      <li><span>Faceless Shorts Script</span> <b>$7.00</b> <a class="buy" href="https://buy.stripe.com/fZuaEX1ns7kxdM7dWs2400v">Buy</a></li>
-      <li><span>Faceless Vertical Explainer Pack (script   9:16 shot list templates)</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/4gM9ATfei5cp0Zl5pW2400p">Buy</a></li>
-      <li><span>Fence Post Concrete Job Sheet Pack (printable)</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/eVq4gzaY248leQb05C2400B">Buy</a></li>
-      <li><span>Freelance Invoice</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/bJe6oH6HM8oBcI32dK2400g">Buy</a></li>
-      <li><span>Freelance Invoice Template (Google Sheets/CSV)</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/eVq6oH0jofR337tdWs2400h">Buy</a></li>
-      <li><span>Gravel</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/aFa9ATeae8oBfUfaKg2400O">Buy</a></li>
-      <li><span>Gravel Driveway Order Sheet (printable)</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/5kQ00j0joawJcI3aKg2400K">Buy</a></li>
-      <li><span>Gutter Install Checklist</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/00wfZh0jo5cp23pcSo2400M">Buy</a></li>
-      <li><span>Home Espresso Beginner: 12 Short-Form Video Scripts   Shot Lists</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/4gMcN54zE5cp37t05C2400x">Buy</a></li>
-      <li><span>Home Espresso Troubleshooting: 10 Faceless Shorts Scripts   Storyboard Kit</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/4gM8wPgimfR39vR6u02400t">Buy</a></li>
-      <li><span>Lawn-Care Quote Calculator   Price Sheet</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/9B66oHfei34h4bx8C82400m">Buy</a></li>
-      <li><span>Mulch Job Quote</span> <b>$4.00</b> <a class="buy" href="https://buy.stripe.com/cNi14n0jo48lcI33hO2400F">Buy</a></li>
-      <li><span>OSS Bounty PR-Readiness Checklist (template)</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/00weVd5DI7kx9vRdWs24008">Buy</a></li>
-      <li><span>Open-Source Bounty PR Checklist Kit</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/5kQ4gz5DIawJfUf2dK24000">Buy</a></li>
-      <li><span>Paint Project Checklist (printable PDF-ready)</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/cNi5kD3vA9sFazVg4A2400o">Buy</a></li>
-      <li><span>Pet Sitter Printable Pricing Pack</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/5kQfZheae7kx0Zl9Gc2400n">Buy</a></li>
-      <li><span>Pool Chemistry Weekly Log (printable PDF)</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/8x2dR99TY6gtgYj4lS2400N">Buy</a></li>
-      <li><span>Printable Pool Chemistry Log (weekly)</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/00w5kD6HMgV723pdWs2400J">Buy</a></li>
-      <li><span>Printable Sourdough Formula Pack</span> <b>$4.00</b> <a class="buy" href="https://buy.stripe.com/9B614n0jo48l37t19G24002">Buy</a></li>
-      <li><span>Pro Baker&#x27;s Pizza Dough Schedule (printable)</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/eVq3cvc26cER37tf0w2400C">Buy</a></li>
-      <li><span>Product-Demo Video Script</span> <b>$5.00</b> <a class="buy" href="https://buy.stripe.com/cNidR9eae0W9fUf19G2400k">Buy</a></li>
-      <li><span>Roofing Quote</span> <b>$4.00</b> <a class="buy" href="https://buy.stripe.com/fZu9AT4zEawJazV05C2400E">Buy</a></li>
-      <li><span>Small-Landlord Rent Ledger</span> <b>$9.00</b> <a class="buy" href="https://buy.stripe.com/cNieVdc26fR3gYjg4A2400e">Buy</a></li>
-      <li><span>Sourdough Bake Schedule Pack (printable)</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/00wfZh2rwfR36jFdWs2400w">Buy</a></li>
-      <li><span>Stripe Payment Link Quick-Start Guide (PDF-free markdown)</span> <b>$7.00</b> <a class="buy" href="https://buy.stripe.com/bJeeVdc2620d8rNaKg24007">Buy</a></li>
-      <li><span>Tile job quote sheet (printable)</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/5kQ14n8PUcERgYj7y42400G">Buy</a></li>
-      <li><span>Tradesperson Invoice</span> <b>$7.00</b> <a class="buy" href="https://buy.stripe.com/eVq8wP7LQeMZ5fB7y42400r">Buy</a></li>
-      <li><span>Tradesperson Short-Video Shot-List</span> <b>$7.00</b> <a class="buy" href="https://buy.stripe.com/dRmfZhgim9sFgYjaKg2400A">Buy</a></li>
-      <li><span>Weekly Paper-Trade Review Worksheet (FX journal)</span> <b>$4.00</b> <a class="buy" href="https://buy.stripe.com/9B614naY2eMZ23p7y42400s">Buy</a></li>
-      <li><span>Weekly Pool Chemistry Log (printable)</span> <b>$3.00</b> <a class="buy" href="https://buy.stripe.com/cNi14n3vA8oB8rNdWs2400L">Buy</a></li>
+ <div class="group" data-cat="pool">
+  <h3><span class="dot" style="background:var(--c-pool)"></span>Pool &amp; aquarium <small>5</small></h3>
+  <ul class="grid" style="--cc:var(--c-pool)">
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/pool/"><span class="tag">Calculator</span><b>Pool chlorine calculator (by pool size)</b><span class="d">Enter size, depth and target ppm for rectangle or round pools.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/pool-calculator/"><span class="tag">Calculator</span><b>Pool shock dose calculator</b><span class="d">Shock dose in oz or lb from pool size and your current free chlorine.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/pool-chlorine-calculator/"><span class="tag">Calculator</span><b>Cal-hypo chlorine calculator</b><span class="d">How much 73% calcium hypochlorite to add. Always follow your product label.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/pool-log/"><span class="tag">Log</span><b>Pool chemistry weekly log</b><span class="d">A weekly log for your pool chemistry readings.</span><span class="go">Open free page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/aquarium/"><span class="tag">Calculator</span><b>Aquarium water change calculator &amp; log</b><span class="d">Free water change calculator, plus an optional printable dosing log.</span><span class="go">Open free tool →</span></a></li>
   </ul>
+ </div>
 
-  <footer>&copy; 2026 Clearpath Templates</footer>
+ <div class="group" data-cat="food">
+  <h3><span class="dot" style="background:var(--c-food)"></span>Kitchen &amp; hobbies <small>6</small></h3>
+  <ul class="grid" style="--cc:var(--c-food)">
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/pizza-dough/"><span class="tag">Calculator</span><b>Pizza dough calculator</b><span class="d">Exact flour, water, salt and yeast in grams for any ball count and hydration.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/sourdough/"><span class="tag">Calculator</span><b>Sourdough bake timeline</b><span class="d">Work backward from when you want to eat: bulk, proof and bake times.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/sourdough-calculator/"><span class="tag">Calculator</span><b>Sourdough baker’s percentage calculator</b><span class="d">Every ingredient in grams from flour, hydration, starter and salt.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/espresso-shorts-kit/"><span class="tag">Chart</span><b>Espresso troubleshooting chart</b><span class="d">Why a shot is sour, bitter, channeling, too fast or too slow, and how to fix it.</span><span class="go">Open free chart →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/video-espresso/"><span class="tag">Chart</span><b>Espresso sour or bitter? Beginner fix chart</b><span class="d">A quick fix chart for home espresso beginners, with an optional script pack.</span><span class="go">Open free chart →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/pace/"><span class="tag">Calculator</span><b>Race pace &amp; split calculator</b><span class="d">Per-km and per-mile splits for 5K, 10K, half marathon and marathon.</span><span class="go">Open free tool →</span></a></li>
+  </ul>
+ </div>
+
+ <div class="group" data-cat="biz">
+  <h3><span class="dot" style="background:var(--c-biz)"></span>Freelance &amp; small business <small>9</small></h3>
+  <ul class="grid" style="--cc:var(--c-biz)">
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/invoice-calculator/"><span class="tag">Calculator</span><b>Invoice calculator for tradespeople</b><span class="d">Hours, rate, materials and sales tax into a total and copy-ready invoice text.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/freelance-rate/"><span class="tag">Calculator</span><b>Freelance project quote calculator</b><span class="d">Turn target income into an hourly rate and a project quote, with tax estimates.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/freelance-rate-calculator/"><span class="tag">Calculator</span><b>Freelance hourly &amp; day rate calculator</b><span class="d">Income, billable hours, weeks off and expenses into the rate you need.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/etsy-margin/"><span class="tag">Calculator</span><b>Etsy profit margin calculator</b><span class="d">Fees, shipping and ads into a break-even and a price to charge.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/lawn-care-quote/"><span class="tag">Calculator</span><b>Lawn mowing quote calculator</b><span class="d">Lot size, edging, bushes and travel into a price per visit.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/pet-sitter-calculator/"><span class="tag">Calculator</span><b>Dog boarding rate calculator</b><span class="d">Profit and break-even nightly price for pet sitters.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/stripe-guide/"><span class="tag">Guide</span><b>Sell your first digital product with Stripe</b><span class="d">Overview of a Payment Link plus a GitHub Pages landing page. Full guide is $7.</span><span class="go">Open free page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/stripe-payment-link-guide/"><span class="tag">Guide</span><b>Stripe Payment Link, step by step</b><span class="d">Free checklist for selling a download with no backend. Full guide is $7.</span><span class="go">Open free page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/bounty-kit/"><span class="tag">Guide</span><b>Open-source bounty PR checklist</b><span class="d">Claiming small bounties responsibly, with an AI-assistance disclosure line.</span><span class="go">Open free page →</span></a></li>
+  </ul>
+ </div>
+
+ <div class="group" data-cat="video">
+  <h3><span class="dot" style="background:var(--c-video)"></span>Video scripts <small>9</small></h3>
+  <ul class="grid" style="--cc:var(--c-video)">
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/shorts-script-structure/"><span class="tag">Guide</span><b>How to write a 45-second Shorts script</b><span class="d">A free 4-part structure (hook, three steps, payoff, call to action) with example hooks.</span><span class="go">Open free guide →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/shorts-pack/"><span class="tag">Sample</span><b>Faceless YouTube Shorts scripts</b><span class="d">Free sample script. The full pack of 10 is $5.</span><span class="go">See free sample →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/video-291c0/"><span class="tag">Sample</span><b>Faceless 60-second explainer template</b><span class="d">Script template, 9:16 shot list and hook bank for Shorts, TikTok and Reels.</span><span class="go">Open page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/video-baa2f/"><span class="tag">Sample</span><b>Money habits Shorts scripts</b><span class="d">Faceless scripts about everyday money habits. General tips, not financial advice.</span><span class="go">Open page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/houseplant-fix/"><span class="tag">Sample</span><b>Houseplant problem-fix Shorts scripts</b><span class="d">Yellow leaves, root rot, drooping, brown tips and fungus gnats.</span><span class="go">Open page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/etsy-video-storyboard-x7q2/"><span class="tag">Sample</span><b>Etsy product video storyboards</b><span class="d">Fill-in 9:16 shot lists with voiceover and captions. Free sample inside.</span><span class="go">See free sample →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/video-pack/"><span class="tag">Sample</span><b>Product demo scripts for Etsy sellers</b><span class="d">60-second vertical scripts for filming your own products.</span><span class="go">Open page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/video-scripts/"><span class="tag">Sample</span><b>Scripts for local service businesses</b><span class="d">30 to 45-second scripts for plumbers, cleaners and groomers.</span><span class="go">Open page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/video-tradesperson-shorts/"><span class="tag">Sample</span><b>Short videos for plumbers &amp; electricians</b><span class="d">15 to 30-second scripts with shot lists. Free sample inside.</span><span class="go">See free sample →</span></a></li>
+  </ul>
+ </div>
+
+ <div class="group" data-cat="fx">
+  <h3><span class="dot" style="background:var(--c-fx)"></span>Paper-trading practice <small>3</small></h3>
+  <p class="note"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10" fill="#8fd694" stroke="#2a1a10" stroke-width="2.5"/><path d="M12 7v6m0 3.5v.5" stroke="#2a1a10" stroke-width="2.8" stroke-linecap="round"/></svg><span>Educational practice tools for logging <strong>simulated (paper) trades</strong>. They are not trading advice, signals or a recommendation to trade real money.</span></p>
+  <ul class="grid" style="--cc:var(--c-fx)">
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/fx-calculator/"><span class="tag">Calculator</span><b>Pip value &amp; position size calculator</b><span class="d">Educational math for EURUSD, GBPUSD and USDJPY. Not financial advice.</span><span class="go">Open free tool →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/fx-paper-journal/"><span class="tag">Template</span><b>Paper-trading journal (free CSV preview)</b><span class="d">Log each simulated trade: entry, stop, target, pip result and rule followed.</span><span class="go">Open free page →</span></a></li>
+   <li><a class="tool" href="https://trxpzacx.github.io/earner-sites/fx-worksheet/"><span class="tag">Worksheet</span><b>Paper-trade weekly review worksheet</b><span class="d">Review a week of practice trades: expectancy and rule checks.</span><span class="go">Open free page →</span></a></li>
+  </ul>
+ </div>
+ <p class="empty" id="empty-free">No free tools match that. Try a shorter word, or pick “Everything”.</p>
+</section>
+
+<section id="shop" class="shop" aria-labelledby="shop-h">
+ <div class="sec-head">
+  <h2 id="shop-h">Printable &amp; digital downloads</h2>
+  <p>Printable sheets, templates and script packs you download after paying. One-time price, checkout by Stripe.</p>
+ </div>
+
+ <div class="group" data-cat="home">
+  <h3><span class="dot" style="background:var(--c-home)"></span>Home &amp; yard <small>12</small></h3>
+  <ul class="grid" style="--cc:var(--c-home)">
+   <li><div class="prod"><span class="tag">Printable</span><h4>Paver patio job sheet</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/cNi28r2rw20d0Zl8C824011" aria-label="Buy Paver patio job sheet for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Deck planner pack: shopping list, cut list &amp; hardware</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/7sY7sLeae34hbDZ5pW2400Z" aria-label="Buy Deck planner pack with hardware list for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Deck planner pack: shopping list, cut list &amp; checklists</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/8x2aEX2rwgV79vRbOk2400V" aria-label="Buy Deck planner pack with checklists for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Gutter install checklist</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/3cIaEXc2648lazVg4A2400W" aria-label="Buy Gutter install checklist for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Fence post concrete job sheet</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/eVqdR9eae20d23pf0w2400U" aria-label="Buy Fence post concrete job sheet for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Gravel job sheet</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/aFa9ATeae8oBfUfaKg2400O" aria-label="Buy Gravel job sheet for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Gravel driveway order sheet</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/5kQ00j0joawJcI3aKg2400K" aria-label="Buy Gravel driveway order sheet for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Drywall material sheet</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/3cI9AT4zE7kx0ZlbOk2400H" aria-label="Buy Drywall material sheet for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Tile job quote sheet</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/5kQ14n8PUcERgYj7y42400G" aria-label="Buy Tile job quote sheet for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Mulch job quote sheet</h4><div class="row"><span class="price">$4</span><a class="buy" href="https://buy.stripe.com/cNi14n0jo48lcI33hO2400F" aria-label="Buy Mulch job quote sheet for $4">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Roofing quote sheet</h4><div class="row"><span class="price">$4</span><a class="buy" href="https://buy.stripe.com/fZu9AT4zEawJazV05C2400E" aria-label="Buy Roofing quote sheet for $4">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Paint project checklist</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/cNi5kD3vA9sFazVg4A2400o" aria-label="Buy Paint project checklist for $5">Buy</a></div></div></li>
+  </ul>
+ </div>
+
+ <div class="group" data-cat="pool">
+  <h3><span class="dot" style="background:var(--c-pool)"></span>Pool &amp; aquarium <small>2</small></h3>
+  <ul class="grid" style="--cc:var(--c-pool)">
+   <li><div class="prod"><span class="tag">Printable</span><h4>Pool chemistry weekly log</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/8x2dR99TY6gtgYj4lS2400N" aria-label="Buy Pool chemistry weekly log for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Aquarium water-change log</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/bJe6oH7LQfR3dM72dK2400q" aria-label="Buy Aquarium water-change log for $3">Buy</a></div></div></li>
+  </ul>
+ </div>
+
+ <div class="group" data-cat="food">
+  <h3><span class="dot" style="background:var(--c-food)"></span>Kitchen &amp; baking <small>3</small></h3>
+  <ul class="grid" style="--cc:var(--c-food)">
+   <li><div class="prod"><span class="tag">Printable</span><h4>Pizza dough schedule</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/eVq3cvc26cER37tf0w2400C" aria-label="Buy Pizza dough schedule for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Sourdough bake schedule pack</h4><div class="row"><span class="price">$3</span><a class="buy" href="https://buy.stripe.com/00wfZh2rwfR36jFdWs2400w" aria-label="Buy Sourdough bake schedule pack for $3">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Sourdough formula pack</h4><div class="row"><span class="price">$4</span><a class="buy" href="https://buy.stripe.com/9B614n0jo48l37t19G24002" aria-label="Buy Sourdough formula pack for $4">Buy</a></div></div></li>
+  </ul>
+ </div>
+
+ <div class="group" data-cat="biz">
+  <h3><span class="dot" style="background:var(--c-biz)"></span>Freelance &amp; small business <small>12</small></h3>
+  <ul class="grid" style="--cc:var(--c-biz)">
+   <li><div class="prod"><span class="tag">Printable</span><h4>Lawn-care quote worksheet &amp; price sheet</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/fZucN56HM7kxbDZ05C2400T" aria-label="Buy Lawn-care quote worksheet and price sheet for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Template</span><h4>Freelance invoice template pack (editable MD + TXT)</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/5kQ28r9TY34hfUf2dK2400D" aria-label="Buy Freelance invoice template pack for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Template</span><h4>Tradesperson invoice templates</h4><div class="row"><span class="price">$7</span><a class="buy" href="https://buy.stripe.com/eVq8wP7LQeMZ5fB7y42400r" aria-label="Buy Tradesperson invoice templates for $7">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Spreadsheet</span><h4>Etsy multi-SKU margin worksheet (CSV + guide)</h4><div class="row"><span class="price">$4.99</span><a class="buy" href="https://buy.stripe.com/eVqcN55DIgV7dM7dWs2400u" aria-label="Buy Etsy multi-SKU margin worksheet for $4.99">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Spreadsheet</span><h4>Etsy profit margin spreadsheet kit</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/7sY14naY2dIV5fBdWs2400i" aria-label="Buy Etsy profit margin spreadsheet kit for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Pet sitter pricing pack</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/5kQfZheae7kx0Zl9Gc2400n" aria-label="Buy Pet sitter pricing pack for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Template</span><h4>Small-landlord rent ledger</h4><div class="row"><span class="price">$9</span><a class="buy" href="https://buy.stripe.com/cNieVdc26fR3gYjg4A2400e" aria-label="Buy Small-landlord rent ledger for $9">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Guide</span><h4>Stripe Payment Link quick-start guide (markdown)</h4><div class="row"><span class="price">$7</span><a class="buy" href="https://buy.stripe.com/bJeeVdc2620d8rNaKg24007" aria-label="Buy Stripe Payment Link quick-start guide for $7">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Template</span><h4>AI-assisted OSS bounty PR kit</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/6oU4gzc260W99vR6u02400X" aria-label="Buy AI-assisted OSS bounty PR kit for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Template</span><h4>OSS bounty PR-readiness checklist</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/00weVd5DI7kx9vRdWs24008" aria-label="Buy OSS bounty PR-readiness checklist for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Template</span><h4>Open-source bounty PR kit (markdown templates)</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/dRm5kD7LQgV723pg4A24005" aria-label="Buy Open-source bounty PR kit, markdown templates, for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Template</span><h4>Open-source bounty PR checklist kit</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/5kQ4gz5DIawJfUf2dK24000" aria-label="Buy Open-source bounty PR checklist kit for $5">Buy</a></div></div></li>
+  </ul>
+ </div>
+
+ <div class="group" data-cat="video">
+  <h3><span class="dot" style="background:var(--c-video)"></span>Video script packs <small>13</small></h3>
+  <ul class="grid" style="--cc:var(--c-video)">
+   <li><div class="prod"><span class="tag">Script pack</span><h4>Faceless YouTube Shorts script pack</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/3cI7sLgimbAN5fB9Gc2400Y" aria-label="Buy Faceless YouTube Shorts script pack for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>Faceless Shorts script pack, No. 2</h4><div class="row"><span class="price">$7</span><a class="buy" href="https://buy.stripe.com/fZuaEX1ns7kxdM7dWs2400v" aria-label="Buy Faceless Shorts script pack No. 2 for $7">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>Faceless vertical explainer pack (script + 9:16 shot lists)</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/4gM9ATfei5cp0Zl5pW2400p" aria-label="Buy Faceless vertical explainer pack for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>30 Shorts scripts: everyday money habits (general tips, not advice)</h4><div class="row"><span class="price">$7</span><a class="buy" href="https://buy.stripe.com/28E8wPfei0W9bDZ4lS2400R" aria-label="Buy 30 money habits Shorts scripts for $7">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>Houseplant problem-fix Shorts (10 scripts + shot lists)</h4><div class="row"><span class="price">$4</span><a class="buy" href="https://buy.stripe.com/00w7sL3vAbANfUf05C2400S" aria-label="Buy Houseplant problem-fix Shorts scripts for $4">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>Beginner woodworking Shorts (10 scripts + shot lists)</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/5kQ4gz5DIfR3azV3hO2400Q" aria-label="Buy Beginner woodworking Shorts scripts for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>30 kitchen hacks Shorts scripts</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/5kQfZhd6a7kx37tcSo2400j" aria-label="Buy 30 kitchen hacks Shorts scripts for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>Home espresso beginner: 12 scripts + shot lists</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/4gMcN54zE5cp37t05C2400x" aria-label="Buy Home espresso beginner scripts for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>Espresso troubleshooting: 10 Shorts scripts + storyboard kit</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/4gM8wPgimfR39vR6u02400t" aria-label="Buy Espresso troubleshooting Shorts scripts for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Templates</span><h4>Etsy product video storyboard pack (10 templates)</h4><div class="row"><span class="price">$6</span><a class="buy" href="https://buy.stripe.com/9B628rfeigV77nJaKg2400P" aria-label="Buy Etsy product video storyboard pack for $6">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>Product demo video scripts</h4><div class="row"><span class="price">$5</span><a class="buy" href="https://buy.stripe.com/cNidR9eae0W9fUf19G2400k" aria-label="Buy Product demo video scripts for $5">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>10 short-form scripts for local service businesses</h4><div class="row"><span class="price">$7</span><a class="buy" href="https://buy.stripe.com/aFabJ13vA7kx7nJ05C2400z" aria-label="Buy 10 short-form scripts for local service businesses for $7">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Script pack</span><h4>Tradesperson short-video shot lists</h4><div class="row"><span class="price">$7</span><a class="buy" href="https://buy.stripe.com/dRmfZhgim9sFgYjaKg2400A" aria-label="Buy Tradesperson short-video shot lists for $7">Buy</a></div></div></li>
+  </ul>
+ </div>
+
+ <div class="group" data-cat="fx">
+  <h3><span class="dot" style="background:var(--c-fx)"></span>Paper-trading practice <small>2</small></h3>
+  <p class="note"><span>Printable journals for practicing with <strong>simulated trades only</strong>. Not trading advice and no strategy or signals included.</span></p>
+  <ul class="grid" style="--cc:var(--c-fx)">
+   <li><div class="prod"><span class="tag">Printable</span><h4>Paper-trading journal full pack (EURUSD, GBPUSD, USDJPY)</h4><div class="row"><span class="price">$4</span><a class="buy" href="https://buy.stripe.com/eVq6oH3vA34hdM7aKg24010" aria-label="Buy Paper-trading journal full pack for $4">Buy</a></div></div></li>
+   <li><div class="prod"><span class="tag">Printable</span><h4>Weekly paper-trade review worksheet</h4><div class="row"><span class="price">$4</span><a class="buy" href="https://buy.stripe.com/9B614naY2eMZ23p7y42400s" aria-label="Buy Weekly paper-trade review worksheet for $4">Buy</a></div></div></li>
+  </ul>
+ </div>
+ <p class="empty" id="empty-shop">No downloads match that search.</p>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+ <div class="sec-head"><h2 id="how-h">How it works</h2></div>
+ <ol class="how">
+  <li><strong>Use the free tools</strong>Calculators and guides run right in your browser. No account, no email.</li>
+  <li><strong>Want it on paper?</strong>Pick a printable sheet, template or script pack. Prices are shown up front, one-time.</li>
+  <li><strong>Pay with Stripe, download</strong>The Buy button opens Stripe’s secure checkout. Your digital download follows payment.</li>
+ </ol>
+</section>
+</main>
+
+<footer>
+ <p><strong>Clearpath Templates</strong></p>
+ <p>Free calculators and guides, plus printable and digital downloads.</p>
+ <p>Payments are processed securely by Stripe.</p>
+ <p>Questions? See each product page.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+ var q=document.getElementById('q'),chips=document.querySelectorAll('.chip'),cat='all',st=document.getElementById('status');
+ function run(){
+  var t=q.value.trim().toLowerCase(),n=0;
+  ['free','shop'].forEach(function(id){
+   var sec=document.getElementById(id),shown=0;
+   sec.querySelectorAll('.group').forEach(function(g){
+    var ok=cat==='all'||g.dataset.cat===cat,c=0;
+    g.querySelectorAll('li').forEach(function(li){
+     var m=ok&&(!t||li.textContent.toLowerCase().indexOf(t)>-1);
+     li.hidden=!m;if(m)c++;
+    });
+    g.hidden=!c;shown+=c;
+   });
+   document.getElementById('empty-'+id).style.display=shown?'none':'block';
+   n+=shown;
+  });
+  st.textContent=n+' results';
+ }
+ q.addEventListener('input',run);
+ chips.forEach(function(b){b.addEventListener('click',function(){
+  cat=b.dataset.cat;chips.forEach(function(x){x.setAttribute('aria-pressed',x===b)});run();
+ })});
+})();
+</script>
 </body>
 </html>
