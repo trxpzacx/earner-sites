@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Find Funded GitHub Bounty Issues (and Skip the $0 Ones)</title>
+<meta name="description" content="A checklist for finding open-source GitHub issues that really pay a bounty, and for checking the repo's rules on AI-assisted pull requests before you start.">
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#222}pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>How to find funded GitHub bounty issues (and skip the $0 ones)</h1>
+<p>Many GitHub issues carry a "bounty" label, but a label alone doesn't mean money is waiting. Check these things before you spend an hour on one.</p>
+<h2>1. Confirm the money is actually there</h2>
+<ul>
+<li>Look for a bounty platform link in the issue (for example an Algora or Polar funding page) showing a dollar amount.</li>
+<li>If the amount is only in a comment, or the funder hasn't committed it, treat it as unfunded.</li>
+<li>Check the payout terms: who pays, when, and whether a maintainer must approve the PR.</li>
+</ul>
+<h2>2. Read the contribution rules</h2>
+<ul>
+<li>Open CONTRIBUTING.md and search for "AI", "LLM", "generated" and "Copilot".</li>
+<li>If AI-written pull requests are banned, skip the bounty. Don't try to hide AI use.</li>
+<li>If the rules allow AI help, say so in your PR description. See <a href="disclose-ai-in-pr.html">how to disclose AI help in a bounty pull request</a>.</li>
+</ul>
+<h2>3. Pick a narrow, testable issue</h2>
+<ul>
+<li>Good signs: a clear reproduction, a named file or function, and an existing test suite.</li>
+<li>Warning signs: "design discussion needed", several people already claiming it, or no recent maintainer replies.</li>
+</ul>
+<h2>4. Check the claim status</h2>
+<p>Read the comments for an assignee or a "working on it" claim. Ask the maintainer before you start if the thread is unclear.</p>
+<h2>Before you open the PR</h2>
+<pre>- Run the full test suite and paste the exact command and result
+- Keep the diff small and on-topic
+- Say clearly that AI helped draft the change and that you reviewed it
+- Link the issue with "Fixes #NUMBER"</pre>
+<p>A fuller version of this checklist, with a PR description template, is in the <a href="../pr-kit/">AI-Assisted OSS Bounty PR Kit</a>.</p>
+<p><em>General information from one builder's experience, not financial advice. Bounty terms vary by repo.</em></p>
+</body>
+</html>
