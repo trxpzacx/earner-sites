@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate Position Size for EURUSD, GBPUSD and USDJPY (Worked Example)</title>
+<meta name="description" content="Step-by-step worked example: how to calculate pip value and position size for EURUSD, GBPUSD and USDJPY from account size, risk % and stop distance. Educational, not financial advice.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:680px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.6}
+code{background:#f4f6f8;padding:.1rem .3rem;border-radius:3px}
+.note{font-size:.85rem;color:#555;margin-top:2rem}
+</style>
+</head>
+<body>
+<h1>How to Calculate Position Size for EURUSD, GBPUSD and USDJPY</h1>
+<p>Position size answers one question: how many units can I trade so that, if my stop-loss is hit, I lose a fixed amount I chose in advance? This guide walks through the arithmetic with a worked example. You can check every step with the <a href="./">free FX position size and pip value calculator</a>.</p>
+
+<h2>The formula</h2>
+<ol>
+<li>Risk amount = account size x risk %</li>
+<li>Pip value per unit = pip size / price (for USDJPY) or pip size (for EURUSD and GBPUSD, which are quoted in USD)</li>
+<li>Risk per unit = stop distance in pips x pip value per unit</li>
+<li>Position size (units) = risk amount / risk per unit</li>
+</ol>
+
+<h2>Worked example: EURUSD</h2>
+<p>Account: 10,000 USD. Risk: 1% per trade. Stop: 20 pips.</p>
+<ul>
+<li>Risk amount = 10,000 x 1% = 100 USD</li>
+<li>EURUSD pip = 0.0001 USD per unit</li>
+<li>Risk per unit = 20 x 0.0001 = 0.002 USD</li>
+<li>Position size = 100 / 0.002 = 50,000 units (0.5 standard lot)</li>
+</ul>
+<p>Check: a standard lot (100,000 units) has a pip value of about 10 USD, so 0.5 lot is about 5 USD per pip, and a 20-pip stop costs about 100 USD.</p>
+
+<h2>Worked example: USDJPY</h2>
+<p>USDJPY is quoted in yen, so one pip (0.01) is worth 0.01 / price in USD per unit. Using the same account, 1% risk and 20-pip stop, with USDJPY at 150:</p>
+<ul>
+<li>Risk amount = 100 USD</li>
+<li>Pip value per unit = 0.01 / 150 = 0.0000667 USD</li>
+<li>Risk per unit = 20 x 0.0000667 = 0.00133 USD</li>
+<li>Position size = 100 / 0.00133 = about 75,000 units (0.75 standard lot)</li>
+</ul>
+<p>The price matters for USDJPY. If the pair moves, the same stop costs a different amount in dollars, so recalculate before each trade.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Using the wrong pip size. Most pairs use 0.0001; JPY pairs use 0.01.</li>
+<li>Forgetting spread and commission. Your real loss at the stop is a little larger than the calculation.</li>
+<li>Sizing from a target you want to hit rather than a loss you can accept.</li>
+</ul>
+
+<h2>Practice first</h2>
+<p>If you are learning, run the numbers on a paper-trading journal before using any real money. Writing down the risk amount, stop, target and result for every trade is the simplest way to see whether your method works.</p>
+
+<p class="note">This article is general educational arithmetic, not financial advice or a recommendation to trade. Leveraged FX trading carries a high risk of loss. Check your broker's contract size and conversion rules before relying on any figure.</p>
+</body>
+</html>
