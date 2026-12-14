@@ -1,18 +1,50 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Weekly Paper-Trade Review Worksheet (FX journal)</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:system-ui;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.5">
-<h1>Weekly Paper-Trade Review Worksheet</h1>
-<p><b>For paper trades only (no real money).</b> A printable worksheet for keeping an honest scorecard of a paper-trading journal on EURUSD, GBPUSD and USDJPY. This is a template for your own record-keeping, not trading advice.</p>
-<h2>What's inside</h2>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Paper Trade Journal Template for EURUSD, GBPUSD, USDJPY (Printable Worksheet)</title>
+<meta name="description" content="Printable paper trade journal and weekly review worksheet for EURUSD, GBPUSD and USDJPY. Log entry, stop, target, expectancy and rule checks. $4 markdown download. Not financial advice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://trxpzacx.github.io/earner-sites/fx-worksheet/">
+</head><body style="font-family:system-ui;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.5">
+<h1>Paper Trade Journal Template: Weekly Review Worksheet</h1>
+<p><b>For paper trades only (no real money).</b> A worksheet for keeping an honest, written scorecard of a paper-trading journal on EURUSD, GBPUSD and USDJPY. It is a template for your own record-keeping, not trading advice.</p>
+
+<h2>Free: expectancy calculator</h2>
+<p>Enter your paper-trade results to see expectancy per trade in R. Nothing is sent anywhere; it runs in your browser.</p>
+<label>Win rate (%) <input id="wr" type="number" value="40" min="0" max="100" step="1"></label><br>
+<label>Average win (R) <input id="aw" type="number" value="2" step="0.1"></label><br>
+<label>Average loss (R) <input id="al" type="number" value="1" step="0.1"></label><br>
+<p><button onclick="calc()">Calculate</button> <span id="out"></span></p>
+<script>
+function calc(){
+  var w=parseFloat(document.getElementById('wr').value)/100,
+      a=parseFloat(document.getElementById('aw').value),
+      l=parseFloat(document.getElementById('al').value);
+  var e=(w*a)-((1-w)*l);
+  document.getElementById('out').textContent='Expectancy = '+e.toFixed(2)+' R per paper trade';
+}
+</script>
+
+<h2>Free: sample rule-check questions</h2>
+<ol>
+<li>Was the stop and target written down before entry?</li>
+<li>Was risk per paper trade the same fixed % you set in your plan?</li>
+<li>Did you move the stop after entry? If yes, log it honestly.</li>
+<li>Did you trade only your listed pairs and sessions?</li>
+</ol>
+
+<h2>The full worksheet includes</h2>
 <ul>
 <li>Trade log: date, pair, side, entry, stop, target, units, exit, result in pips and R</li>
-<li>Scorecard: win rate, average win/loss, expectancy per trade (R), profit factor</li>
-<li>Max adverse excursion (MAE) and max favorable excursion (MFE) per trade</li>
-<li>Rule check: did you respect your stop, your size and your plan?</li>
-<li>Weekly reflection prompts (what did the plan say, what did you do, what would you change)</li>
+<li>Scorecard: win rate, average win/loss, expectancy, profit factor</li>
+<li>Max adverse and favorable excursion (MAE/MFE) per trade</li>
+<li>Weekly reflection prompts</li>
 </ul>
-<h2>Sample rule-check questions</h2>
-<ol><li>Was the stop and target written down before entry?</li><li>Was risk per paper trade the same fixed % you set in your plan?</li><li>Did you move the stop after entry? If yes, log it honestly.</li><li>Did you take trades outside your listed pairs or sessions?</li></ol>
-<p>Expectancy formula used: E = (win% × avg win R) − (loss% × avg loss R).</p>
-<p><i>Paper results are hypothetical and do not predict live results. Nothing here is financial advice.</i></p>
 <p><a href="https://buy.stripe.com/9B614naY2eMZ23p7y42400s" style="font-weight:bold">Get the full worksheet ($4, markdown file)</a></p>
+
+<h2>Guides</h2>
+<ul>
+<li><a href="articles/how-to-keep-a-paper-trade-journal.html">How to keep a paper trade journal (EURUSD, GBPUSD, USDJPY)</a></li>
+<li><a href="articles/how-to-calculate-expectancy-in-r.html">How to calculate trading expectancy in R</a></li>
+</ul>
+
+<p><i>Paper results are hypothetical and do not predict live results. Nothing here is financial advice.</i></p>
 </body></html>
