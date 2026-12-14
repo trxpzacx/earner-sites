@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create a Stripe Payment Link with curl (Free Tutorial)</title>
+<meta name="description" content="Free tutorial: create a Stripe product, price and Payment Link from the command line with curl. Works in test mode first. Written with AI help; check against current Stripe docs.">
+<link rel="canonical" href="https://trxpzacx.github.io/earner-sites/stripe-payment-link-guide/how-to-create-stripe-payment-link.html">
+</head><body style="font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.5">
+<h1>How to create a Stripe Payment Link with curl</h1>
+<p>A Payment Link is a hosted checkout page Stripe creates for you. You can make one without writing a backend. This free tutorial uses curl so you can script it.</p>
+<p><strong>Before you start:</strong> use your Stripe test-mode secret key (it starts with <code>sk_test_</code>). Never paste a secret key into a web page or a public repo.</p>
+
+<h2>1. Create a product</h2>
+<pre><code>curl -u "$STRIPE_KEY:" https://api.stripe.com/v1/products -d name="My Template"</code></pre>
+<p>Copy the <code>id</code> in the response (starts with <code>prod_</code>).</p>
+
+<h2>2. Create a price</h2>
+<pre><code>curl -u "$STRIPE_KEY:" https://api.stripe.com/v1/prices \
+  -d product=prod_XXXX -d unit_amount=700 -d currency=usd</code></pre>
+<p>Amounts are in cents, so 700 means $7.00. Copy the <code>id</code> (starts with <code>price_</code>).</p>
+
+<h2>3. Create the Payment Link</h2>
+<pre><code>curl -u "$STRIPE_KEY:" https://api.stripe.com/v1/payment_links \
+  -d "line_items[0][price]"=price_XXXX -d "line_items[0][quantity]"=1</code></pre>
+<p>The <code>url</code> field in the response is your buy link. Open it in a private window and run a test payment in test mode.</p>
+
+<h2>4. Check the result</h2>
+<p>In the Stripe Dashboard, a successful test charge appears under Payments. Switch to live mode only when the checkout and the download both work.</p>
+
+<p>Want the full path (landing page, file delivery, launch checklist)? See the <a href="./">Stripe Payment Link guide</a>.</p>
+
+<p style="font-size:13px;color:#555">Written with AI help. This is a technical how-to, not legal or tax advice. Check commands against current Stripe API docs before running them.</p>
+</body></html>
