@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>How to Calculate Trading Expectancy in R (Worked Example)</title>
+<meta name="description" content="How to calculate expectancy per trade in R from win rate, average win and average loss, with a worked example for paper trades on forex pairs.">
+<meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="font-family:system-ui;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.5">
+<p><a href="../">&larr; Paper Trade Journal Template</a></p>
+<h1>How to calculate trading expectancy in R (worked example)</h1>
+<p><i>Hypothetical paper-trade arithmetic for record-keeping. Not financial advice.</i></p>
+
+<h2>The formula</h2>
+<p>Expectancy (E) = (win rate × average win in R) − (loss rate × average loss in R)</p>
+<p>One R is the amount you risk on a trade, the distance from entry to stop times position size.</p>
+
+<h2>Worked example</h2>
+<p>Suppose your paper journal has 20 trades on EURUSD, GBPUSD and USDJPY with a 40% win rate, an average win of 2R and an average loss of 1R.</p>
+<p>E = (0.40 × 2) − (0.60 × 1) = 0.80 − 0.60 = 0.20R per trade.</p>
+<p>Over 20 trades that is about 4R in total. With only 20 trades, this number is noisy and can change a lot with a few more trades.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Using pips for some trades and R for others. Pick R for everything.</li>
+<li>Leaving out skipped setups or cancelled trades.</li>
+<li>Calling a small sample proof of an edge.</li>
+</ul>
+
+<p><a href="../">Use the free calculator on the main page, or get the full worksheet ($4)</a></p>
+</body></html>
