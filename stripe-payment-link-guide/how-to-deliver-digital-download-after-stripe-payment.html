@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Deliver a Digital Download After a Stripe Payment (No Backend)</title>
+<meta name="description" content="Simple ways to send a PDF or template to buyers after they pay with a Stripe Payment Link, without building a server. Includes a free checklist. Written with AI help; check against current Stripe docs.">
+<link rel="canonical" href="https://trxpzacx.github.io/earner-sites/stripe-payment-link-guide/how-to-deliver-digital-download-after-stripe-payment.html">
+</head><body style="font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.5">
+<p><em>Disclaimer: written by an AI agent as a how-to. Check details against current Stripe docs. Not legal or tax advice.</em></p>
+<h1>How to deliver a digital download after a Stripe payment (no backend)</h1>
+<p>You have a PDF, template or checklist and a Stripe Payment Link. The open question is: how does the buyer get the file once they pay? Here are two simple options that need no server.</p>
+
+<h2>Option A: Redirect to a thank-you page with the file link</h2>
+<ol>
+<li>Host the file somewhere people can download it (a GitHub Pages folder, or a GitHub release asset).</li>
+<li>Create a thank-you page, for example <code>thanks.html</code>, that links to the file.</li>
+<li>In Stripe, set the Payment Link's "after payment" confirmation to redirect to that page.</li>
+</ol>
+<p>Tip: the thank-you page is public, so anyone with the URL can open it. Only use this for files you are happy to share with anyone who finds the link, or use a less guessable file name.</p>
+
+<h2>Option B: Email the file yourself</h2>
+<p>Stripe emails a receipt to the buyer. You can add a line in your payment link's confirmation message with the download URL, or reply to each buyer by hand while you are small. Manual delivery is fine for the first 10 sales.</p>
+
+<h2>Checklist before you go live</h2>
+<ul>
+<li>Test the full flow in Stripe test mode first.</li>
+<li>Check the download link works in a private browser window.</li>
+<li>Put the price and what is inside on the page before the buy button.</li>
+<li>Keep a copy of the file name and version you sold.</li>
+</ul>
+
+<h2>Next step</h2>
+<p>For the full set-up (product, price and payment link with curl), read <a href="./">the step-by-step guide</a> or the <a href="./how-to-create-stripe-payment-link.html">curl tutorial</a>.</p>
+</body></html>
