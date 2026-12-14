@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gravel Calculator: Driveway & Path Stone Tonnage</title>
-<meta name="description" content="Free gravel calculator. Enter length, width and depth to get cubic yards and tons of gravel or crushed stone, plus a compaction allowance.">
-<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222}input,select{padding:.4rem;width:100%;box-sizing:border-box;margin:.2rem 0 .8rem}button{padding:.6rem 1rem;font-size:1rem;cursor:pointer}.res{background:#f3f6f1;padding:1rem;border-radius:6px}.note{font-size:.85rem;color:#555}</style></head><body>
-<h1>Gravel &amp; Crushed Stone Calculator</h1>
-<p>Estimate how much gravel a driveway, path or base layer needs. Densities are typical averages; check your supplier's figures.</p>
+<title>Gravel Calculator for Driveways: Tons &amp; Cubic Yards (Free)</title>
+<meta name="description" content="Free gravel calculator for driveways and paths. Enter length, width and depth to get cubic yards, tons of crushed stone, pea gravel or road base, plus a waste allowance and truck loads.">
+<link rel="canonical" href="https://trxpzacx.github.io/earner-sites/gravel-calculator/">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}input,select{padding:.4rem;width:100%;box-sizing:border-box;margin:.2rem 0 .8rem}button{padding:.6rem 1rem;font-size:1rem;cursor:pointer}.res{background:#f3f6f1;padding:1rem;border-radius:6px}.note{font-size:.85rem;color:#555}.buy{background:#f3f6f1;border-left:4px solid #5a7d3a;padding:.8rem 1rem;margin:1.5rem 0}</style></head><body>
+<h1>Gravel Calculator for Driveways and Paths</h1>
+<p>Work out how many cubic yards and tons of gravel your driveway, path or base layer needs. Enter the size, pick a material, and the calculator shows the tonnage with a waste allowance and how many 10-ton truck loads to order. Densities are typical averages; check your supplier's figures.</p>
 <label>Length (ft)<input id="L" type="number" value="40" min="0" step="any"></label>
 <label>Width (ft)<input id="W" type="number" value="10" min="0" step="any"></label>
 <label>Depth (inches)<input id="D" type="number" value="4" min="0" step="any"></label>
@@ -11,8 +12,19 @@
 <label>Waste / compaction allowance (%)<input id="P" type="number" value="10" min="0" step="1"></label>
 <button onclick="calc()">Calculate</button>
 <div class="res" id="out" style="margin-top:1rem"></div>
-<h2>Want a printable order sheet?</h2><p>A one-page printable sheet with measurements, tonnage, load count and a delivery checklist: <a href="https://buy.stripe.com/5kQ00j0joawJcI3aKg2400K">$3 via Stripe</a>. (Template to adapt; check figures with your supplier.)</p><h2>How it works</h2>
+
+<div class="buy"><b>Want a printable order sheet?</b><br>A one-page printable sheet with measurements, tonnage, load count and a delivery checklist for calling the quarry or yard: <a href="https://buy.stripe.com/5kQ00j0joawJcI3aKg2400K">$3 via Stripe</a>. (Template to adapt; check figures with your supplier.)</div>
+
+<h2>How the gravel calculation works</h2>
 <p class="note">Volume = length × width × depth. Cubic feet ÷ 27 = cubic yards. Tons = cubic yards × density. Add the allowance for compaction and spillage. Bulk orders usually come in 10-ton loads, so the tool also shows how many loads that is.</p>
+
+<h2>Common questions</h2>
+<p><b>How deep should a gravel driveway be?</b> Many driveway builds use 4 to 6 inches of compacted base, but local soil, frost and vehicle weight change that. Ask a local contractor or engineer.</p>
+<p><b>How many tons is a cubic yard of gravel?</b> It depends on the stone. Crushed stone is often around 1.4 tons per cubic yard, pea gravel around 1.2 and road base around 1.5. Your supplier's delivery ticket figure is the one to trust.</p>
+<p><b>Should I order extra?</b> A 10% allowance is a common starting point for compaction and spillage. Uneven ground or thick layers may need more.</p>
+
+<p>Read the step-by-step guide: <a href="../guides/how-to-calculate-gravel-for-driveway/">How to calculate gravel for a driveway (with worked example)</a>.</p>
+
 <script>
 function calc(){const L=+L_.value,W=+W_.value,D=+D_.value,M=+M_.value,P=+P_.value;
 const cuft=L*W*(D/12);const cy=cuft/27;const tons=cy*M;const tonsAdj=tons*(1+P/100);
