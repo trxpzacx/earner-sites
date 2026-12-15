@@ -57,6 +57,9 @@ footer .soc a{margin-right:16px;color:#d4a017;text-decoration:none}
  section{padding:50px 6%}
  th,td{padding:10px 6px;font-size:15px}
 }
+
+/* mobile tap targets (QA fix) */
+footer a,a[href^='tel:'],a[href^='mailto:'],main p a,main li a{display:inline-block;padding:8px 2px;margin:-4px 0}
 </style>
 </head>
 <body>
@@ -178,7 +181,7 @@ footer .soc a{margin-right:16px;color:#d4a017;text-decoration:none}
   <p>Phone: <a href="tel:555-0101" style="color:#d4a017">555-0101</a></p>
   <p>123 Lakeside Avenue, Your Town, MN 55000</p>
   <p class="soc" style="margin-top:12px">
-    <a href="#">Instagram</a><a href="#">Facebook</a><a href="#">TikTok</a>
+    <span title="Your link goes here">Instagram</span><span title="Your link goes here">Facebook</span><span title="Your link goes here">TikTok</span>
   </p>
   <p class="fine">Social links are placeholders. &copy; Lakeside Cuts. This is a fictional sample site made by Clearpath for demonstration only.</p>
 </footer>
