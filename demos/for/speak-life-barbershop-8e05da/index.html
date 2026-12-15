@@ -6,186 +6,388 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speak Life Barbershop (website preview)</title>
 <meta name="description" content="Sample barbershop website: services, prices, hours, walk-ins and parking. Demo by Clearpath.">
+<meta name="theme-color" content="#0c0b09">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Georgia,"Times New Roman",serif;background:#0d0d0d;color:#f3ead7;line-height:1.6}
-a{color:#d4a017}
-.banner{background:#d4a017;color:#0d0d0d;text-align:center;font:600 14px/1.4 Arial,Helvetica,sans-serif;padding:8px 12px}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 6%;border-bottom:1px solid #2a2a2a;background:#0d0d0d}
-.logo{font:700 22px Arial,Helvetica,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d4a017}
-nav a{color:#f3ead7;text-decoration:none;margin-left:18px;font:15px Arial,Helvetica,sans-serif}
-nav a:hover{color:#d4a017}
-.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:60px 6%;background:linear-gradient(135deg,rgba(13,13,13,.95) 40%,rgba(40,30,8,.9)),repeating-linear-gradient(45deg,#111 0 20px,#161616 20px 40px)}
-.eyebrow{font:600 14px Arial,Helvetica,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d4a017;margin-bottom:14px}
-.hero h1{font-size:clamp(40px,8vw,76px);line-height:1.05;margin-bottom:18px;color:#fff}
-.hero h1 span{color:#d4a017}
-.hero p{max-width:560px;font-size:18px;color:#cfc4ad;margin-bottom:28px;font-family:Arial,Helvetica,sans-serif}
-.btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 28px;font:700 16px Arial,Helvetica,sans-serif;text-decoration:none;border:2px solid #d4a017;letter-spacing:1px;text-transform:uppercase}
-.btn-gold{background:#d4a017;color:#0d0d0d}
-.btn-line{color:#d4a017}
-.btn:hover{opacity:.85}
-section{padding:70px 6%}
-section h2{font-size:clamp(28px,5vw,40px);color:#d4a017;margin-bottom:10px}
-.sub{font-family:Arial,Helvetica,sans-serif;color:#b9ae96;margin-bottom:32px;max-width:640px}
-.alt{background:#141414}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{border:1px solid #2e2a1e;background:#0d0d0d;padding:24px}
-.card h3{font-size:22px;color:#fff;margin-bottom:6px}
-.card .price{font:700 26px Arial,Helvetica,sans-serif;color:#d4a017;margin-bottom:8px}
-.card p{font-family:Arial,Helvetica,sans-serif;color:#b9ae96;font-size:15px}
-table{width:100%;max-width:600px;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #2e2a1e}
-th{color:#d4a017;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:1px}
-td.r{color:#fff}
-.walkin{margin-top:28px;display:inline-block;border-left:4px solid #d4a017;padding:14px 18px;background:#1b1807;font-family:Arial,Helvetica,sans-serif;max-width:600px}
-.walkin strong{color:#d4a017}
-.reviews{border:2px dashed #d4a017;padding:40px 20px;text-align:center;font-family:Arial,Helvetica,sans-serif;color:#b9ae96;background:#0f0f0f}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;font-family:Arial,Helvetica,sans-serif}
-.two p{margin-bottom:12px;color:#d9d0bb}
-.faq details{border-bottom:1px solid #2e2a1e;padding:16px 0;font-family:Arial,Helvetica,sans-serif;max-width:760px}
-.faq summary{cursor:pointer;font-size:18px;color:#fff;font-weight:700}
-.faq details p{margin-top:10px;color:#b9ae96}
-footer{background:#070707;padding:44px 6% 30px;border-top:1px solid #2a2a2a;font-family:Arial,Helvetica,sans-serif;color:#b9ae96}
-footer .logo{margin-bottom:10px;display:block}
-footer .soc a{margin-right:16px;color:#d4a017;text-decoration:none}
-.fine{margin-top:24px;font-size:13px;color:#776f5c}
-@media (max-width:600px){
- nav a{margin-left:12px;font-size:14px}
- .hero{min-height:auto;padding:50px 6%}
- .btn{flex:1 1 100%;text-align:center}
- section{padding:50px 6%}
- th,td{padding:10px 6px;font-size:15px}
+:root{
+  --bg:#0c0b09;--bg2:#13110e;--card:#181510;--line:rgba(201,163,90,.22);
+  --gold:#c9a35a;--gold2:#e6c886;--cream:#f2ead9;--muted:#a99f8b;
+  --serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--cream);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.banner{background:var(--gold);color:#16120a;text-align:center;font-size:13px;font-weight:600;letter-spacing:.02em;padding:8px 14px}
 
-/* mobile tap targets (QA fix) */
-footer a,a[href^='tel:'],a[href^='mailto:'],main p a,main li a{display:inline-block;padding:8px 2px;margin:-4px 0}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(12,11,9,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
+.logo .mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.logo .mark svg{width:18px;height:18px}
+.links{display:flex;gap:30px;align-items:center}
+.links a{text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--gold2)}
+.links a.btn{color:#16120a;letter-spacing:.16em}
+.links a.btn:hover{color:#16120a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);transition:background .25s,color .25s,transform .25s}
+.btn-gold{background:var(--gold);color:#16120a}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-line{color:var(--gold2)}
+.btn-line:hover{background:rgba(201,163,90,.12)}
+.btn-sm{padding:11px 18px;font-size:12px}
+
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 106px);min-height:min(860px,calc(100svh - 106px));display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);animation:zoom 14s ease-out forwards}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,11,9,.94) 0%,rgba(12,11,9,.72) 45%,rgba(12,11,9,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+.hero-inner{padding:120px 0 90px}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:.95;letter-spacing:-.01em;margin:26px 0 28px;color:#fff}
+.hero h1 em{display:block;color:var(--gold2);font-style:italic}
+.hero p.lead{max-width:520px;font-size:18px;color:#d8cfbd;margin-bottom:38px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:56px;padding-top:26px;border-top:1px solid var(--line);max-width:620px}
+.hero-meta div{display:flex;gap:10px;align-items:center;font-size:14px;color:#cfc5b1}
+.hero-meta svg{color:var(--gold)}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes zoom{to{transform:scale(1)}}
+
+/* sections */
+section{padding:120px 0}
+.alt{background:var(--bg2)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:64px}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,68px);line-height:1.02;color:#fff}
+h2 em{color:var(--gold2)}
+.head p{color:var(--muted);font-size:17px;max-width:460px;justify-self:end}
+
+/* menu */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 80px}
+.item{padding:30px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.item:hover{padding-left:8px}
+.item-top{display:flex;align-items:baseline;gap:16px}
+.item h3{font-family:var(--serif);font-weight:400;font-size:30px;color:#fff;white-space:nowrap}
+.dots{flex:1;border-bottom:1px dotted rgba(201,163,90,.5);transform:translateY(-6px);min-width:20px}
+.price{font-family:var(--serif);font-size:30px;color:var(--gold2)}
+.item p{color:var(--muted);margin-top:8px;font-size:15px;max-width:440px}
+.item .time{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.sample-note{margin-top:34px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.sample-note span{border:1px solid var(--line);padding:4px 10px;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--gold)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;height:520px}
+.gallery figure{position:relative;overflow:hidden;background:var(--card)}
+.gallery img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:20px;bottom:18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#fff;background:rgba(12,11,9,.6);padding:6px 10px}
+
+/* hours */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.hours{border:1px solid var(--line);padding:44px;background:linear-gradient(160deg,#1b1711,#0f0d0a)}
+.hours h3{font-family:var(--serif);font-weight:400;font-size:28px;color:#fff;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.hours h3 svg{color:var(--gold);width:24px;height:24px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:var(--muted)}
+.row .closed{color:#7d735f;font-style:italic}
+.walkin{margin-top:36px;display:flex;gap:18px;padding:26px 28px;border-left:2px solid var(--gold);background:rgba(201,163,90,.07)}
+.walkin svg{color:var(--gold);width:26px;height:26px}
+.walkin strong{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:#fff;margin-bottom:4px}
+.walkin p{color:var(--muted);font-size:15px}
+
+/* book band */
+.band{position:relative;overflow:hidden;padding:130px 0;text-align:center;isolation:isolate}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(12,11,9,.82)}
+.band h2{margin:0 auto 18px;max-width:760px}
+.band p{color:#d0c6b2;max-width:520px;margin:0 auto 36px;font-size:17px}
+.band .btns{justify-content:center}
+
+/* reviews */
+.reviews{position:relative;border:1px dashed rgba(201,163,90,.55);padding:70px 30px;text-align:center;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(201,163,90,.03) 14px 28px)}
+.reviews .q{font-family:var(--serif);font-size:90px;line-height:.6;color:var(--gold);opacity:.6}
+.reviews strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);color:#fff;margin:18px 0 10px}
+.reviews p{color:var(--muted);max-width:480px;margin:0 auto}
+
+/* visit */
+.info{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.info div{background:var(--bg);padding:34px}
+.info svg{color:var(--gold);width:26px;height:26px;margin-bottom:16px}
+.info h3{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.info p{color:#d9d0bd;font-size:16px}
+.info a{color:var(--gold2);text-decoration:none;font-family:var(--serif);font-size:26px}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 0;font-family:var(--serif);font-size:clamp(21px,2.4vw,28px);color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:30px;color:var(--gold);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 28px;max-width:680px;font-size:16px}
+
+/* footer */
+footer{background:#070605;border-top:1px solid var(--line);padding:80px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer .logo{margin-bottom:18px}
+footer p{color:var(--muted);font-size:15px}
+footer h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600}
+footer a{color:var(--cream);text-decoration:none}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc span{border:1px solid var(--line);padding:8px 14px;font-size:13px;color:var(--muted)}
+.fine{margin-top:60px;padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:#776f5c}
+
+/* mobile call bar */
+.callbar{display:none}
+
+@media (max-width:900px){
+  .links a:not(.btn){display:none}
+  section{padding:84px 0}
+  .head,.split{grid-template-columns:1fr;gap:22px}
+  .head p{justify-self:start}
+  .split{gap:50px}
+  .menu{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;height:auto}
+  .gallery figure{aspect-ratio:1/1}
+  .gallery figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid > div:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 40px)}
+  .nav{height:64px}
+  .logo{font-size:18px;letter-spacing:.1em}
+  .logo .mark{width:32px;height:32px}
+  .links .btn{display:none}
+  .hero{min-height:auto}
+  .hero-inner{padding:90px 0 60px}
+  .hero p.lead{font-size:17px}
+  .btns .btn{flex:1 1 100%}
+  .hero-meta{gap:14px;flex-direction:column;margin-top:40px}
+  .item h3,.price{font-size:24px}
+  .item h3{white-space:normal}
+  .hours{padding:28px 22px}
+  .info{grid-template-columns:1fr}
+  .info div{padding:28px 24px}
+  .band{padding:90px 0}
+  .fgrid{grid-template-columns:1fr}
+  body{padding-bottom:76px}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,11,9,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .callbar a{flex:1;padding:15px 10px;font-size:12px;letter-spacing:.1em;white-space:nowrap}
+  .callbar .btn-line{flex:0 0 auto;padding-inline:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rise{opacity:1;transform:none}
+  .hero-img{transform:none}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-park" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+</svg>
 
 <div class="banner">Free preview made for Speak Life Barbershop. Not their official website.</div>
 
 <header>
-  <div class="logo">Speak Life Barbershop</div>
-  <nav>
-    <a href="#services">Services</a>
-    <a href="#hours">Hours</a>
-    <a href="#visit">Visit</a>
-    <a href="#faq">FAQ</a>
-  </nav>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark"><svg class="i"><use href="#i-scissors"/></svg></span>Speak Life Barbershop</a>
+    <nav class="links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#hours">Hours</a>
+      <a href="#visit">Visit</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-gold btn-sm" href="tel:+17637775797">Call (763) 777-5797</a>
+    </nav>
+  </div>
 </header>
 
-<div class="hero">
-  <div class="eyebrow">Barber shop &middot; Minnesota</div>
-  <h1>Sharp cuts.<br><span>Clean lines.</span></h1>
-  <p>Fades, tapers, classic scissor cuts and beard trims by barbers who take their time. Come in for a fresh look, stay for the conversation.</p>
-  <div class="btns">
-    <a class="btn btn-gold" href="#book">Book a chair</a>
-    <a class="btn btn-line" href="tel:+17637775797">Call (763) 777-5797</a>
+<main id="top">
+
+<section class="hero" style="padding:0">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=70" width="1600" height="1067" alt="Barbershop interior with leather barber chairs, mirrors and warm pendant lights against a brick wall" fetchpriority="high">
+  <div class="wrap hero-inner">
+    <div class="eyebrow rise">Barber shop &middot; Minnesota</div>
+    <h1 class="rise d1">Sharp cuts.<em>Clean lines.</em></h1>
+    <p class="lead rise d2">Fades, tapers, classic scissor cuts and beard trims by barbers who take their time. Come in for a fresh look, stay for the conversation.</p>
+    <div class="btns rise d3">
+      <a class="btn btn-gold" href="#book">Book a chair <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line" href="tel:+17637775797"><svg class="i"><use href="#i-phone"/></svg>Call (763) 777-5797</a>
+    </div>
+    <div class="hero-meta rise d4">
+      <div><svg class="i"><use href="#i-walk"/></svg>Walk-ins welcome</div>
+      <div><svg class="i"><use href="#i-park"/></svg>Free parking</div>
+      <div><svg class="i"><use href="#i-clock"/></svg>Open 6 days a week</div>
+    </div>
   </div>
-</div>
+</section>
 
 <section id="services">
-  <h2>Services &amp; prices</h2>
-  <p class="sub">Prices are starting rates. Your barber will confirm at the chair.</p>
-  <div class="services">
-    <div class="card">
-      <h3>Classic Cut</h3>
-      <div class="price">$28</div>
-      <p>Scissor or clipper cut, neck taper, hot towel finish and a quick style.</p>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker">The menu</div>
+        <h2>Services <em>&amp;</em> prices</h2>
+      </div>
+      <p>Prices are starting rates. Your barber will confirm at the chair.</p>
     </div>
-    <div class="card">
-      <h3>Fade</h3>
-      <div class="price">$32</div>
-      <p>Low, mid or high fade blended to the skin, with line-up and style.</p>
+    <div class="menu">
+      <div class="item">
+        <div class="item-top"><h3>Classic Cut</h3><span class="dots"></span><span class="price">$28</span></div>
+        <p>Scissor or clipper cut, neck taper, hot towel finish and a quick style.</p>
+        <span class="time">About 30 min</span>
+      </div>
+      <div class="item">
+        <div class="item-top"><h3>Fade</h3><span class="dots"></span><span class="price">$32</span></div>
+        <p>Low, mid or high fade blended to the skin, with line-up and style.</p>
+        <span class="time">30 to 40 min</span>
+      </div>
+      <div class="item">
+        <div class="item-top"><h3>Beard Trim</h3><span class="dots"></span><span class="price">$18</span></div>
+        <p>Shape, edge and line the beard, finished with a warm towel and oil.</p>
+        <span class="time">About 15 min</span>
+      </div>
+      <div class="item">
+        <div class="item-top"><h3>Kids Cut</h3><span class="dots"></span><span class="price">$20</span></div>
+        <p>For children 12 and under. Patient barbers and a fun first-cut experience.</p>
+        <span class="time">Ages 12 and under</span>
+      </div>
     </div>
-    <div class="card">
-      <h3>Beard Trim</h3>
-      <div class="price">$18</div>
-      <p>Shape, edge and line the beard, finished with a warm towel and oil.</p>
-    </div>
-    <div class="card">
-      <h3>Kids Cut</h3>
-      <div class="price">$20</div>
-      <p>For children 12 and under. Patient barbers and a fun first-cut experience.</p>
+    <p class="sample-note"><span>Sample</span>Prices shown are sample figures for this demo site.</p>
+  </div>
+</section>
+
+<section class="alt" style="padding-top:0;padding-bottom:0;background:var(--bg)">
+  <div class="wrap">
+    <div class="gallery">
+      <figure><img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=1000&q=70" width="1000" height="667" alt="Vintage leather barber chair under warm shop lights" loading="lazy"><figcaption>The chair</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=70" width="800" height="1000" alt="Close view of a fresh fade being finished with clippers, seen from behind" loading="lazy"><figcaption>The fade</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=70" width="800" height="1000" alt="Detail shot of a clean line-up being shaped with a trimmer" loading="lazy"><figcaption>The details</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="hours" class="alt">
-  <h2>Opening hours</h2>
-  <p class="sub">Book ahead for the best time, or walk in when a chair is open.</p>
-  <table>
-    <tr><th>Day</th><th>Hours</th></tr>
-    <tr><td>Monday</td><td class="r">Closed</td></tr>
-    <tr><td>Tuesday &ndash; Friday</td><td class="r">9:00 AM &ndash; 7:00 PM</td></tr>
-    <tr><td>Saturday</td><td class="r">8:00 AM &ndash; 5:00 PM</td></tr>
-    <tr><td>Sunday</td><td class="r">10:00 AM &ndash; 3:00 PM</td></tr>
-  </table>
-  <div class="walkin"><strong>Walk-ins welcome.</strong> Booked appointments come first, so a walk-in may wait a short time. Call (763) 777-5797 to check the wait.</div>
+<section id="hours">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Opening hours</div>
+      <h2>Book ahead, or <em>walk right in.</em></h2>
+      <p style="color:var(--muted);margin-top:22px;font-size:17px;max-width:440px">Book ahead for the best time, or walk in when a chair is open.</p>
+      <div class="walkin">
+        <svg class="i"><use href="#i-walk"/></svg>
+        <div><strong>Walk-ins welcome.</strong><p>Booked appointments come first, so a walk-in may wait a short time. Call (763) 777-5797 to check the wait.</p></div>
+      </div>
+    </div>
+    <div class="hours">
+      <h3><svg class="i"><use href="#i-clock"/></svg>This week</h3>
+      <div class="row"><span>Monday</span><span class="closed">Closed</span></div>
+      <div class="row"><span>Tuesday &ndash; Friday</span><span>9:00 AM &ndash; 7:00 PM</span></div>
+      <div class="row"><span>Saturday</span><span>8:00 AM &ndash; 5:00 PM</span></div>
+      <div class="row"><span>Sunday</span><span>10:00 AM &ndash; 3:00 PM</span></div>
+    </div>
+  </div>
 </section>
 
-<section id="book">
-  <h2>Book a chair</h2>
-  <p class="sub">Pick a time that works for you. Call us and we will set it up.</p>
-  <div class="btns">
-    <a class="btn btn-gold" href="tel:+17637775797">Call (763) 777-5797</a>
+<section id="book" class="band">
+  <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70" width="1600" height="1067" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="kicker">Book a chair</div>
+    <h2>Your next cut is <em>one call away.</em></h2>
+    <p>Pick a time that works for you. Call us and we will set it up.</p>
+    <div class="btns"><a class="btn btn-gold" href="tel:+17637775797"><svg class="i"><use href="#i-phone"/></svg>Call (763) 777-5797</a></div>
   </div>
 </section>
 
 <section class="alt">
-  <h2>Customer reviews</h2>
-  <p class="sub">Social proof goes here once real customers share their experience.</p>
-  <div class="reviews">Your customer reviews go here.</div>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker">Word of mouth</div>
+        <h2>Customer reviews</h2>
+      </div>
+      <p>Social proof goes here once real customers share their experience.</p>
+    </div>
+    <div class="reviews">
+      <div class="q" aria-hidden="true">&ldquo;</div>
+      <strong>Your customer reviews go here.</strong>
+      <p>This space is saved for real reviews from your own customers. No reviews have been written for this sample site.</p>
+    </div>
+  </div>
 </section>
 
 <section id="visit">
-  <h2>Visit us</h2>
-  <p class="sub">Easy to find, with free parking right out front.</p>
-  <div class="two">
+  <div class="wrap split">
     <div>
-      <p><strong style="color:#fff">Address</strong><br>123 Lakeside Avenue<br>Osseo, MN 55000</p>
-      <p><strong style="color:#fff">Phone</strong><br><a href="tel:+17637775797">(763) 777-5797</a></p>
+      <div class="kicker">Visit us</div>
+      <h2>Find us <em>by the lake.</em></h2>
+      <p style="color:var(--muted);margin-top:22px;font-size:17px;max-width:440px">Easy to find, with free parking right out front.</p>
     </div>
-    <div>
-      <p><strong style="color:#fff">Parking</strong><br>Free parking in the lot behind the shop, plus two spots on the street out front. Accessible entrance at the side door.</p>
-      <p><strong style="color:#fff">Getting here</strong><br>Two blocks from the lake trail. Look for the red-and-white pole by the corner.</p>
+    <div class="info">
+      <div><svg class="i"><use href="#i-pin"/></svg><h3>Address</h3><p>123 Lakeside Avenue<br>Osseo, MN 55000</p></div>
+      <div><svg class="i"><use href="#i-phone"/></svg><h3>Phone</h3><p><a href="tel:+17637775797">(763) 777-5797</a></p></div>
+      <div><svg class="i"><use href="#i-park"/></svg><h3>Parking</h3><p>Free parking in the lot behind the shop, plus two spots on the street out front. Accessible entrance at the side door.</p></div>
+      <div><svg class="i"><use href="#i-walk"/></svg><h3>Getting here</h3><p>Two blocks from the lake trail. Look for the red-and-white pole by the corner.</p></div>
     </div>
   </div>
 </section>
 
 <section id="faq" class="alt faq">
-  <h2>Frequently asked questions</h2>
-  <p class="sub">Quick answers before you come in.</p>
-  <details>
-    <summary>Do I need an appointment?</summary>
-    <p>No, but it helps. Booked clients are seen first. Walk-ins are welcome whenever a chair is free.</p>
-  </details>
-  <details>
-    <summary>How long does a fade take?</summary>
-    <p>Most fades take about 30 to 40 minutes. A beard trim on its own takes about 15 minutes.</p>
-  </details>
-  <details>
-    <summary>Do you cut kids' hair?</summary>
-    <p>Yes. Kids cuts are for children 12 and under. Parents are welcome to stay in the chair area.</p>
-  </details>
-  <details>
-    <summary>What payment do you accept?</summary>
-    <p>Cash, debit and major credit cards. Tipping your barber is always appreciated.</p>
-  </details>
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Good to know</div>
+      <h2>Frequently asked <em>questions</em></h2>
+      <p style="color:var(--muted);margin-top:22px;font-size:17px">Quick answers before you come in.</p>
+    </div>
+    <div>
+      <details open><summary>Do I need an appointment?</summary><p>No, but it helps. Booked clients are seen first. Walk-ins are welcome whenever a chair is free.</p></details>
+      <details><summary>How long does a fade take?</summary><p>Most fades take about 30 to 40 minutes. A beard trim on its own takes about 15 minutes.</p></details>
+      <details><summary>Do you cut kids' hair?</summary><p>Yes. Kids cuts are for children 12 and under. Parents are welcome to stay in the chair area.</p></details>
+      <details><summary>What payment do you accept?</summary><p>Cash, debit and major credit cards. Tipping your barber is always appreciated.</p></details>
+    </div>
+  </div>
 </section>
 
+</main>
+
 <footer>
-  <span class="logo">Speak Life Barbershop</span>
-  <p>Phone: <a href="tel:+17637775797" style="color:#d4a017">(763) 777-5797</a></p>
-  <p>123 Lakeside Avenue, Osseo, MN 55000</p>
-  <p class="soc" style="margin-top:12px">
-    <span title="Your link goes here">Instagram</span><span title="Your link goes here">Facebook</span><span title="Your link goes here">TikTok</span>
-  </p>
-  <p class="fine">Social links are placeholders. &copy; Speak Life Barbershop. Website preview made by Clearpath. Prices, hours and details are samples until the owner confirms them.</p>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><span class="mark"><svg class="i"><use href="#i-scissors"/></svg></span>Speak Life Barbershop</a>
+        <p>Classic cuts, fades and beard work.<br>123 Lakeside Avenue, Osseo, MN 55000</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Phone: <a href="tel:+17637775797">(763) 777-5797</a></p>
+        <p>Tue &ndash; Sun, see hours above</p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <div class="soc"><span title="Your link goes here">Instagram</span><span title="Your link goes here">Facebook</span><span title="Your link goes here">TikTok</span></div>
+      </div>
+    </div>
+    <p class="fine">Social links are placeholders. &copy; Speak Life Barbershop. Website preview made by Clearpath. Prices, hours and details are samples until the owner confirms them. Prices, hours and contact details are placeholders.</p>
+  </div>
 </footer>
+
+<div class="callbar">
+  <a class="btn btn-gold" href="tel:+17637775797"><svg class="i"><use href="#i-phone"/></svg>Call (763) 777-5797</a>
+  <a class="btn btn-line" href="#book">Book</a>
+</div>
 
 </body>
 </html>
