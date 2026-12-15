@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Dreamers (website preview)</title>
+<meta name="description" content="Website preview for a licensed family child care home in Minnesota. Ages, daily schedule, meals, FAQ and contact.">
+<style>
+  :root {
+    --sage: #5d7f6a;
+    --sage-dark: #3f5e4b;
+    --cream: #fbf7ef;
+    --sand: #f1e6d0;
+    --ink: #2d2d2a;
+    --muted: #6b6a63;
+    --sun: #e9b44c;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--sage-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .demo-banner {
+    background: #2d2d2a;
+    color: #f5f3ee;
+    text-align: center;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  .demo-banner strong { color: var(--sun); }
+
+  header.site-head {
+    background: var(--white);
+    border-bottom: 1px solid #e6e0d2;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .site-head .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .logo { font-weight: 700; font-size: 20px; color: var(--sage-dark); text-decoration: none; }
+  .logo span { color: var(--sun); }
+  nav.main a {
+    color: var(--ink);
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 15px;
+  }
+  nav.main a:hover { color: var(--sage-dark); text-decoration: underline; }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 16px;
+    border: 2px solid var(--sage-dark);
+    min-height: 48px;
+    line-height: 22px;
+  }
+  .btn-primary { background: var(--sage-dark); color: var(--white); }
+  .btn-primary:hover { background: var(--sage); }
+  .btn-ghost { background: transparent; color: var(--sage-dark); }
+  .btn-ghost:hover { background: var(--sand); }
+
+  .hero {
+    background: linear-gradient(160deg, #e7efe6 0%, var(--cream) 60%, #f7e9cc 100%);
+    padding: 64px 0 56px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: 13px;
+    color: var(--sage-dark);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-size: 42px;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    color: var(--sage-dark);
+  }
+  .lede { font-size: 19px; color: var(--ink); margin: 0 0 24px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-note { font-size: 14px; color: var(--muted); margin-top: 16px; }
+  .hero-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(45,45,42,.08);
+  }
+  .hero-card h3 { margin: 0 0 10px; color: var(--sage-dark); font-size: 20px; }
+  .hero-card ul { padding-left: 18px; margin: 0; }
+  .hero-card li { margin-bottom: 6px; }
+
+  section { padding: 56px 0; }
+  section.alt { background: var(--white); }
+  h2 { font-size: 30px; line-height: 1.2; margin: 0 0 14px; color: var(--sage-dark); }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 680px; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .card {
+    background: var(--cream);
+    border: 1px solid #ebe3d2;
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .tag {
+    display: inline-block;
+    background: var(--sand);
+    color: var(--sage-dark);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .openings {
+    margin-top: 24px;
+    background: #f7f1e3;
+    border-left: 5px solid var(--sun);
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+
+  .schedule { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  table.day {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(45,45,42,.06);
+  }
+  table.day th, table.day td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid #efe9dc;
+    font-size: 15px;
+    vertical-align: top;
+  }
+  table.day th { width: 38%; color: var(--sage-dark); background: #f4f8f3; }
+  table.day tr:last-child th, table.day tr:last-child td { border-bottom: none; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .panel {
+    background: var(--cream);
+    border: 1px solid #ebe3d2;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .panel ul { margin: 0; padding-left: 18px; }
+  .panel li { margin-bottom: 6px; }
+
+  .rates {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--sage-dark);
+    color: var(--white);
+    border-radius: 18px;
+    padding: 26px 28px;
+  }
+  .rates h3 { color: var(--white); font-size: 22px; margin: 0 0 4px; }
+  .rates p { margin: 0; color: #e4eee6; }
+  .rates .btn { border-color: var(--white); background: var(--white); color: var(--sage-dark); }
+
+  .license {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid #dfe7dc;
+    border-radius: 16px;
+    padding: 22px 24px;
+  }
+  .license .seal {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--sand);
+    color: var(--sage-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+  }
+  .license p { margin: 0; }
+
+  .reviews-box {
+    border: 2px dashed #c9bfa8;
+    border-radius: 16px;
+    padding: 36px 24px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--cream);
+  }
+  .reviews-box strong { color: var(--ink); display: block; margin-bottom: 4px; }
+
+  details {
+    background: var(--white);
+    border: 1px solid #e6e0d2;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--sage-dark);
+    list-style: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: " +"; color: var(--sun); }
+  details[open] summary::after { content: " –"; }
+  details p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .contact-big { font-size: 26px; font-weight: 700; color: var(--sage-dark); text-decoration: none; }
+  table.hours { border-collapse: collapse; width: 100%; font-size: 15px; }
+  table.hours td { padding: 8px 0; border-bottom: 1px solid #efe9dc; }
+  table.hours td:last-child { text-align: right; }
+
+  footer {
+    background: #2f3d34;
+    color: #d8e2da;
+    padding: 36px 0 28px;
+    font-size: 14px;
+  }
+  footer .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+  footer a { color: #f1e6d0; }
+  footer h4 { margin: 0 0 8px; color: var(--white); font-size: 15px; }
+  footer p { margin: 0 0 6px; }
+  .fine { margin-top: 24px; padding-top: 16px; border-top: 1px solid #44544a; color: #aebdb2; font-size: 13px; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .schedule, .contact-grid, .two-col { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    footer .wrap { grid-template-columns: 1fr; }
+    h1 { font-size: 34px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .cards { grid-template-columns: 1fr; }
+    nav.main { width: 100%; }
+    nav.main a { margin-left: 0; margin-right: 14px; font-size: 14px; }
+    .hero { padding: 40px 0 40px; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 25px; }
+    .lede { font-size: 17px; }
+    .cta-row .btn { flex: 1 1 100%; text-align: center; }
+    section { padding: 42px 0; }
+    .rates { padding: 22px; }
+    table.day th, table.day td { display: block; width: 100%; }
+    table.day th { border-bottom: none; padding-bottom: 2px; }
+    table.day td { padding-top: 2px; }
+  }
+
+/* mobile tap targets (QA fix) */
+footer a,a[href^='tel:'],a[href^='mailto:'],main p a,main li a{display:inline-block;padding:8px 2px;margin:-4px 0}
+</style>
+</head>
+<body>
+<div class="demo-banner">Free preview made for Little Dreamers. Not their official website.</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top">Little Dreamers</a>
+    <nav class="main" aria-label="Main">
+      <a href="#ages">Ages</a>
+      <a href="#day">Daily schedule</a>
+      <a href="#meals">Meals</a>
+      <a href="#rates">Rates</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Licensed family child care in Minnesota</p>
+      <h1>A calm, caring home where your child can learn and play</h1>
+      <p class="lede">Little Dreamers is a small, licensed family child care home. We offer a warm, structured day with outdoor play, books, music and plenty of one-on-one attention for children from infancy through school age.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Schedule a visit</a>
+        <a class="btn btn-ghost" href="tel:+16513074395">Call (651) 307-4395</a>
+      </div>
+      <p class="hero-note">Visits are welcome on weekday afternoons. Please call ahead so we can plan time to talk with you.</p>
+    </div>
+    <aside class="hero-card" aria-label="Quick facts">
+      <h3>At a glance</h3>
+      <ul>
+        <li>Licensed by the Minnesota Department of Human Services</li>
+        <li>Ages from infants through school age</li>
+        <li>Weekday hours, 6:30 AM to 5:30 PM</li>
+        <li>Healthy meals and snacks provided</li>
+        <li>Outdoor play every day weather permitting</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="ages">
+  <div class="wrap">
+    <h2>Ages we serve and openings</h2>
+    <p class="sub">Our group is kept small so every child gets time with a caregiver who knows them well. Age groups are a guide; we place children based on their development and the mix of children in care.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="tag">Infants</span>
+        <h3>Around 6 weeks to 18 months</h3>
+        <p>Floor time, cuddles, simple songs, and a daily routine that follows each baby's own feeding and nap cues.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Toddlers</span>
+        <h3>About 18 months to 3 years</h3>
+        <p>Language games, sensory play, early art and lots of time outdoors to build movement and confidence.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Preschool and school age</span>
+        <h3>About 3 years to 12 years</h3>
+        <p>Early literacy and math activities, help with homework and quiet reading time, and before and after school care.</p>
+      </article>
+    </div>
+    <div class="openings">
+      <strong>Current openings:</strong> [number] spots, updated [date]. Openings change often, so please call (651) 307-4395 to confirm availability before you visit.
+    </div>
+  </div>
+</section>
+
+<section id="day" class="alt">
+  <div class="wrap schedule">
+    <div>
+      <h2>A typical day</h2>
+      <p class="sub">Predictable routines help children feel safe. Times are a sample day for a preschool-age group and shift a little for infants and school-age children.</p>
+      <table class="day" aria-label="Sample daily schedule">
+        <tr><th>6:30 – 8:30 AM</th><td>Arrival, breakfast and free play</td></tr>
+        <tr><th>8:30 – 9:00 AM</th><td>Morning circle: songs, weather and the day's plan</td></tr>
+        <tr><th>9:00 – 10:30 AM</th><td>Learning activity (art, letters, numbers or science)</td></tr>
+        <tr><th>10:30 – 11:30 AM</th><td>Outdoor play, weather permitting</td></tr>
+        <tr><th>11:30 AM – 12:15 PM</th><td>Lunch and hand washing</td></tr>
+        <tr><th>12:15 – 2:30 PM</th><td>Quiet time, rest or stories for each child's age</td></tr>
+        <tr><th>2:30 – 3:00 PM</th><td>Afternoon snack</td></tr>
+        <tr><th>3:00 – 5:00 PM</th><td>Free play, group games and outdoor time</td></tr>
+        <tr><th>5:00 – 5:30 PM</th><td>Pick-up and daily update for families</td></tr>
+      </table>
+      <p class="note">Sample schedule only. Your child's daily routine is shared with you at enrollment.</p>
+    </div>
+    <div>
+      <h2 id="meals">Meals and activities</h2>
+      <p class="sub">We follow the Child and Adult Care Food Program guidelines for meals and snacks.</p>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Meals and snacks</h3>
+          <ul>
+            <li>Breakfast, lunch and afternoon snack</li>
+            <li>Menus posted each week</li>
+            <li>Allergy and dietary needs planned with you</li>
+            <li>Infant feeding follows your instructions</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Activities</h3>
+          <ul>
+            <li>Stories, songs and fingerplays</li>
+            <li>Art, play dough and building</li>
+            <li>Outdoor play and nature walks</li>
+            <li>Simple science and counting games</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rates">
+  <div class="wrap">
+    <div class="rates">
+      <div>
+        <h3>Rates</h3>
+        <p>Rates depend on age and the hours you need. Ask about current rates when you call or visit.</p>
+      </div>
+      <a class="btn" href="tel:+16513074395">Ask about current rates</a>
+    </div>
+  </div>
+</section>
+
+<section id="licensed" class="alt">
+  <div class="wrap">
+    <div class="license">
+      <div class="seal" aria-hidden="true">MN</div>
+      <div>
+        <h2 style="font-size:24px">Licensed family child care</h2>
+        <p>Licensed by the Minnesota Department of Human Services (license # here). Our license, inspection reports and required training records are available for parents to read on request.</p>
+      </div>
+    </div>
+    <div style="margin-top:36px">
+      <h2>Parent reviews</h2>
+      <div class="reviews-box">
+        <strong>Parent reviews go here.</strong>
+        Reviews from real families will be added here once they are shared with us.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Answers are for this sample page. A real provider would replace them with their own policies.</p>
+    <details open>
+      <summary>Do you have openings right now?</summary>
+      <p>Openings change often. Call (651) 307-4395 and we will check the current list with you.</p>
+    </details>
+    <details>
+      <summary>What are your hours?</summary>
+      <p>We are open weekdays from 6:30 AM to 5:30 PM. See the hours table in the contact section below.</p>
+    </details>
+    <details>
+      <summary>Are you licensed?</summary>
+      <p>Yes. We are a licensed family child care home through the Minnesota Department of Human Services. You can look up our license and inspection history on the state's licensing lookup, and we are happy to show you our copy.</p>
+    </details>
+    <details>
+      <summary>Do you provide meals?</summary>
+      <p>Yes. Breakfast, lunch and an afternoon snack are provided. Please tell us about any allergies or dietary needs before your child starts.</p>
+    </details>
+    <details>
+      <summary>Can I visit before enrolling?</summary>
+      <p>Yes. Please call or use the contact form to schedule a visit. We will walk you through the home, the daily routine and our policies.</p>
+    </details>
+    <details>
+      <summary>What do you need to enroll?</summary>
+      <p>Typically an enrollment form, emergency contacts, immunization records and a physician or clinic contact. We will confirm the full list with you during your visit.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Schedule a visit</h2>
+      <p class="sub">Tell us a little about your family and we will reply to set up a time to visit.</p>
+      <p><a class="contact-big" href="tel:+16513074395">(651) 307-4395</a></p>
+      <p>Little Dreamers<br>[Street address], [City], MN [ZIP]</p>
+      <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+      <p class="note">Sample contact details. Please replace with the provider's real information before use.</p>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <table class="hours" aria-label="Hours">
+        <tr><td>Monday to Friday</td><td>6:30 AM – 5:30 PM</td></tr>
+        <tr><td>Saturday</td><td>Closed</td></tr>
+        <tr><td>Sunday</td><td>Closed</td></tr>
+        <tr><td>Holidays</td><td>Closed (posted in advance)</td></tr>
+      </table>
+      <p class="note" style="margin-top:18px">Please call before 9:00 AM if your child will be absent, so we can plan the day.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Little Dreamers</h4>
+      <p>A licensed family child care home in Minnesota.</p>
+      <p>Licensed by the Minnesota Department of Human Services (license # here).</p>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <p><a href="#ages">Ages and openings</a></p>
+      <p><a href="#day">Daily schedule</a></p>
+      <p><a href="#faq">FAQ</a></p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="tel:+16513074395">(651) 307-4395</a></p>
+      <p><a href="#contact">Schedule a visit</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="fine">© 2026 Little Dreamers. Website preview made by Clearpath. Prices, hours and details are samples until the owner confirms them. Free preview made for Little Dreamers. Not their official website.</p>
+  </div>
+</footer>
+
+</body>
+</html>
