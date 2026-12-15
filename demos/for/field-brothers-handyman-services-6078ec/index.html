@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Brothers Handyman Services (website preview)</title>
+<meta name="description" content="Sample handyman website by Clearpath. Small repairs, hourly and flat-rate pricing, and a clear service area across the Twin Cities.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:#1f2933;background:#fff;line-height:1.55;font-size:17px}
+img{max-width:100%}
+a{color:#1d4e89}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.demo-banner{background:#fde68a;color:#422006;text-align:center;font-size:14px;padding:8px 12px;font-weight:bold}
+header{background:#fff;border-bottom:1px solid #e4e7eb;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:14px;padding-bottom:14px}
+.brand{font-size:22px;font-weight:bold;color:#1f2933;text-decoration:none}
+.brand span{color:#b45309}
+nav a{color:#1f2933;text-decoration:none;margin-left:16px;font-size:15px}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-block;padding:14px 24px;border-radius:6px;font-weight:bold;text-decoration:none;font-size:17px;margin:6px 8px 6px 0;border:2px solid transparent}
+.btn-primary{background:#b45309;color:#fff}
+.btn-primary:hover{background:#92400e}
+.btn-outline{background:#fff;color:#1f2933;border-color:#1f2933}
+.btn-outline:hover{background:#f1f5f9}
+.btn-small{padding:9px 16px;font-size:15px}
+.hero{background:#1f2933;color:#fff;padding:64px 0 56px}
+.hero h1{font-size:40px;line-height:1.15;max-width:760px;margin-bottom:16px}
+.hero p.lead{font-size:19px;max-width:700px;color:#e4e7eb;margin-bottom:24px}
+.hero .btn-outline{background:transparent;color:#fff;border-color:#fff}
+.hero .btn-outline:hover{background:rgba(255,255,255,.1)}
+.trust{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;color:#cbd2d9}
+.trust span:before{content:"\2713  ";color:#fbbf24;font-weight:bold}
+section{padding:56px 0;border-bottom:1px solid #e4e7eb}
+section:nth-of-type(even){background:#f8fafc}
+h2{font-size:30px;margin-bottom:10px;color:#1f2933}
+h3{font-size:19px;margin-bottom:6px}
+.sub{color:#52606d;margin-bottom:28px;max-width:720px}
+.note{font-size:14px;color:#52606d;margin-top:18px;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:22px}
+.price{font-size:26px;font-weight:bold;color:#b45309;margin:6px 0 10px}
+.price small{font-size:14px;color:#52606d;font-weight:normal}
+.card ul{margin:10px 0 0 18px;color:#334e68;font-size:15px}
+.card ul li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d9e2ec;border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid #e4e7eb;font-size:16px}
+th{background:#f0f4f8;font-size:15px}
+td.p{font-weight:bold;color:#b45309;white-space:nowrap}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:22px;position:relative;padding-left:70px}
+.step .num{position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:#1f2933;color:#fff;font-weight:bold;text-align:center;line-height:38px;font-size:18px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.ph{height:170px;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;color:#1f2933;font-weight:bold;font-size:15px;padding:10px;border:2px dashed rgba(31,41,51,.35)}
+.ph1{background:#cfe3f2}.ph2{background:#d9ead3}.ph3{background:#f6e3c4}.ph4{background:#e6d9f0}
+.lic{background:#ecfdf5;border:1px solid #6ee7b7;border-radius:8px;padding:20px 22px;margin-top:26px}
+.lic strong{color:#065f46}
+.areas{display:flex;flex-wrap:wrap;gap:10px}
+.areas span{background:#fff;border:1px solid #bcccdc;border-radius:20px;padding:7px 16px;font-size:15px}
+.faq details{background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:16px 20px;margin-bottom:12px}
+.faq summary{font-weight:bold;cursor:pointer;font-size:17px}
+.faq details p{margin-top:10px;color:#334e68}
+.reviews{background:#fff;border:2px dashed #9aa5b1;border-radius:8px;padding:40px 20px;text-align:center;color:#52606d;font-size:18px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.big-phone{font-size:28px;font-weight:bold;color:#1f2933;text-decoration:none}
+.hours td{border:none;padding:6px 0;font-size:16px}
+footer{background:#1f2933;color:#cbd2d9;padding:34px 0;font-size:14px}
+footer a{color:#fbbf24}
+.cta-band{background:#b45309;color:#fff;text-align:center;padding:44px 20px}
+.cta-band h2{color:#fff}
+.cta-band .btn-primary{background:#fff;color:#92400e}
+.cta-band .btn-primary:hover{background:#fef3c7}
+.sticky-call{display:none}
+@media (max-width:720px){
+  .hero{padding:44px 0 40px}
+  .hero h1{font-size:30px}
+  nav{display:none}
+  h2{font-size:26px}
+  section{padding:42px 0}
+  .btn{display:block;text-align:center;margin:8px 0}
+  .sticky-call{display:block;position:fixed;bottom:0;left:0;right:0;background:#b45309;color:#fff;text-align:center;padding:14px;font-weight:bold;text-decoration:none;z-index:9;font-size:18px}
+  body{padding-bottom:56px}
+  .step{padding-left:22px;padding-top:62px}
+  .step .num{left:22px;top:16px}
+  .ph{height:130px}
+  table th,table td{padding:10px 10px;font-size:15px}
+}
+
+/* mobile tap targets (QA fix) */
+footer a,a[href^='tel:'],a[href^='mailto:'],main p a,main li a{display:inline-block;padding:8px 2px;margin:-4px 0}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">Free preview made for Field Brothers Handyman Services. Not their official website.</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Field Brothers Handyman Services</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pricing">Prices</a>
+      <a href="#process">How it works</a>
+      <a href="#areas">Areas</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="tel:+16123149089">Call (612) 314-9089</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Honest, reliable home repairs, done right the first time.</h1>
+    <p class="lead">Small repairs, fixture swaps, drywall patches and tune-ups for homes and small offices across the Twin Cities. Clear prices, on-time visits, and a clean job site when we leave.</p>
+    <a class="btn btn-primary" href="tel:+16123149089">Call (612) 314-9089</a>
+    <a class="btn btn-outline" href="#pricing">See sample prices</a>
+    <div class="trust">
+      <span>Licensed and insured (details here)</span>
+      <span>Upfront quotes</span>
+      <span>No job too small</span>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p class="sub">The everyday fixes most homeowners need. Larger projects get a written quote before any work starts.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Doors and locks</h3>
+        <ul>
+          <li>Door adjustment and hinge repair</li>
+          <li>Lock replacement and rekeying</li>
+          <li>Weatherstripping and door sweeps</li>
+          <li>Cabinet door and drawer repair</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Drywall and paint touch-ups</h3>
+        <ul>
+          <li>Small hole and crack patching</li>
+          <li>Nail pops and ceiling spot repair</li>
+          <li>Interior touch-up painting</li>
+          <li>Caulking tubs, sinks and trim</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fixtures and fittings</h3>
+        <ul>
+          <li>Faucet and showerhead replacement</li>
+          <li>Light fixture and ceiling fan install</li>
+          <li>Towel bars, shelves and mirrors</li>
+          <li>Outlet and switch cover swaps</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Outdoor and seasonal</h3>
+        <ul>
+          <li>Gate, fence board and railing fixes</li>
+          <li>Deck board and step tightening</li>
+          <li>Gutter tightening and downspout repair</li>
+          <li>Storm door adjustment</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Services listed are examples for this sample site. Your business would list the work you actually do.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Sample prices</h2>
+    <p class="sub">Most small jobs are billed at a flat price for the job. Larger or unusual work is billed hourly after a written estimate. All figures below are sample numbers for this demo.</p>
+    <div class="grid" style="margin-bottom:28px">
+      <div class="card">
+        <h3>Hourly rate</h3>
+        <div class="price">$85 <small>per hour</small></div>
+        <p style="color:#334e68;font-size:15px">Two-hour minimum. Good for open-ended repairs and punch lists. Materials billed at cost plus a small handling fee.</p>
+      </div>
+      <div class="card">
+        <h3>Service call</h3>
+        <div class="price">$75 <small>trip fee</small></div>
+        <p style="color:#334e68;font-size:15px">Covers the visit and a diagnosis. The trip fee is credited toward the repair if you approve the work the same day.</p>
+      </div>
+      <div class="card">
+        <h3>Written estimate</h3>
+        <div class="price">Free <small>for larger jobs</small></div>
+        <p style="color:#334e68;font-size:15px">We look at the job, then send a written quote with a fixed price before any work begins.</p>
+      </div>
+    </div>
+    <table>
+      <tr><th>Repair</th><th>Typical sample price</th></tr>
+      <tr><td>Interior door adjustment or rehang</td><td class="p">from $95</td></tr>
+      <tr><td>Deadbolt or lever lock replacement</td><td class="p">from $120</td></tr>
+      <tr><td>Faucet replacement (kitchen or bath)</td><td class="p">from $165</td></tr>
+      <tr><td>Light fixture or ceiling fan install</td><td class="p">from $140</td></tr>
+      <tr><td>Drywall hole patch (under 6 inches)</td><td class="p">from $110</td></tr>
+      <tr><td>Interior caulking, tub or sink</td><td class="p">from $90</td></tr>
+      <tr><td>Storm door adjustment</td><td class="p">from $80</td></tr>
+      <tr><td>Gutter and downspout tightening</td><td class="p">from $130</td></tr>
+    </table>
+    <p class="note">Sample prices for demonstration only. Final price is confirmed on the phone or in writing before we start.</p>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>Project photos</h2>
+    <p class="sub">Before and after photos of recent work will go here.</p>
+    <div class="gallery">
+      <div class="ph ph1">Your project photo</div>
+      <div class="ph ph2">Your project photo</div>
+      <div class="ph ph3">Your project photo</div>
+      <div class="ph ph4">Your project photo</div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Three simple steps from first call to a finished repair.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Call or send a note</h3><p>Call (612) 314-9089 and describe the problem. A photo helps us plan the visit.</p></div>
+      <div class="step"><div class="num">2</div><h3>Get a clear price</h3><p>We confirm a flat price for small jobs or a written estimate for bigger ones. No surprise add-ons.</p></div>
+      <div class="step"><div class="num">3</div><h3>Repair and clean up</h3><p>We arrive on time, do the work, test it, and leave the area as clean as we found it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2>Customer reviews</h2>
+    <p class="sub">Reviews from real customers will appear here.</p>
+    <div class="reviews">Your customer reviews go here.</div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="wrap">
+    <h2>Service area</h2>
+    <p class="sub">We work in the Twin Cities metro and nearby suburbs. Not sure if you are covered? Call and ask.</p>
+    <div class="areas">
+      <span>Minneapolis</span><span>St. Paul</span><span>Edina</span><span>Bloomington</span><span>Eden Prairie</span><span>Minnetonka</span><span>Roseville</span><span>Maple Grove</span><span>Woodbury</span><span>Burnsville</span>
+    </div>
+    <p class="note">Sample service area for demonstration. Your business would list the cities you actually serve.</p>
+    <div class="lic">
+      <strong>Licensed and insured:</strong> License and insurance details here. Your business would show your license number, insurance carrier and certificate availability.
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Answers to questions we hear most often.</p>
+    <details open>
+      <summary>Do you do small jobs?</summary>
+      <p>Yes. Many of our calls are one-hour fixes like a loose door, a dripping faucet or a stuck drawer. Small jobs are welcome.</p>
+    </details>
+    <details>
+      <summary>How do you price a repair?</summary>
+      <p>Most small repairs have a flat price confirmed before we start. Larger or open-ended work is billed hourly after a written estimate.</p>
+    </details>
+    <details>
+      <summary>Do I need to be home?</summary>
+      <p>It depends on the job. For most repairs we just need access to the area. Tell us about pets and any alarm codes when you book, and we keep those details private.</p>
+    </details>
+    <details>
+      <summary>Do you bring your own materials?</summary>
+      <p>Yes, for common parts and supplies. We will tell you the cost before buying anything beyond a small hardware run.</p>
+    </details>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="wrap">
+    <h2>Need a repair done?</h2>
+    <p style="margin:10px 0 22px">Call (612) 314-9089 today for a quick answer on price and timing.</p>
+    <a class="btn btn-primary" href="tel:+16123149089">Call (612) 314-9089</a>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact and hours</h2>
+    <p class="sub">The fastest way to reach us is a phone call or text.</p>
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Phone</h3>
+        <p style="margin:8px 0"><a class="big-phone" href="tel:+16123149089">(612) 314-9089</a></p>
+        <p style="font-size:15px;color:#52606d">Placeholder number for this sample site.</p>
+        <h3 style="margin-top:18px">Email</h3>
+        <p style="font-size:15px">hello@example.com (placeholder)</p>
+        <h3 style="margin-top:18px">Business address</h3>
+        <p style="font-size:15px">123 Sample Street, Anytown, MN (placeholder)</p>
+      </div>
+      <div class="card">
+        <h3>Hours</h3>
+        <table class="hours" style="border:none;background:none">
+          <tr><td>Monday to Friday</td><td>7:00 AM to 6:00 PM</td></tr>
+          <tr><td>Saturday</td><td>8:00 AM to 2:00 PM</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <p style="font-size:14px;color:#52606d;margin-top:10px">Sample hours. Emergency callouts available by arrangement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:#fff">Field Brothers Handyman Services</strong> (sample business name)</p>
+    <p style="margin-top:6px">Phone: (612) 314-9089 (placeholder) · Serving the Twin Cities metro, Minnesota</p>
+    <p style="margin-top:14px">Website preview made by Clearpath. Prices, hours and details are samples until the owner confirms them. The business, phone number, prices, reviews and license details are placeholders.</p>
+    <p style="margin-top:14px">&copy; Field Brothers Handyman Services. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="sticky-call" href="tel:+16123149089">Call (612) 314-9089</a>
+
+</body>
+</html>
