@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakeside Cuts | Barbershop Sample Website</title>
+<meta name="description" content="Sample barbershop website: services, prices, hours, walk-ins and parking. Demo by Clearpath.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:#0d0d0d;color:#f3ead7;line-height:1.6}
+a{color:#d4a017}
+.banner{background:#d4a017;color:#0d0d0d;text-align:center;font:600 14px/1.4 Arial,Helvetica,sans-serif;padding:8px 12px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 6%;border-bottom:1px solid #2a2a2a;background:#0d0d0d}
+.logo{font:700 22px Arial,Helvetica,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d4a017}
+nav a{color:#f3ead7;text-decoration:none;margin-left:18px;font:15px Arial,Helvetica,sans-serif}
+nav a:hover{color:#d4a017}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:60px 6%;background:linear-gradient(135deg,rgba(13,13,13,.95) 40%,rgba(40,30,8,.9)),repeating-linear-gradient(45deg,#111 0 20px,#161616 20px 40px)}
+.eyebrow{font:600 14px Arial,Helvetica,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d4a017;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,8vw,76px);line-height:1.05;margin-bottom:18px;color:#fff}
+.hero h1 span{color:#d4a017}
+.hero p{max-width:560px;font-size:18px;color:#cfc4ad;margin-bottom:28px;font-family:Arial,Helvetica,sans-serif}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 28px;font:700 16px Arial,Helvetica,sans-serif;text-decoration:none;border:2px solid #d4a017;letter-spacing:1px;text-transform:uppercase}
+.btn-gold{background:#d4a017;color:#0d0d0d}
+.btn-line{color:#d4a017}
+.btn:hover{opacity:.85}
+section{padding:70px 6%}
+section h2{font-size:clamp(28px,5vw,40px);color:#d4a017;margin-bottom:10px}
+.sub{font-family:Arial,Helvetica,sans-serif;color:#b9ae96;margin-bottom:32px;max-width:640px}
+.alt{background:#141414}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{border:1px solid #2e2a1e;background:#0d0d0d;padding:24px}
+.card h3{font-size:22px;color:#fff;margin-bottom:6px}
+.card .price{font:700 26px Arial,Helvetica,sans-serif;color:#d4a017;margin-bottom:8px}
+.card p{font-family:Arial,Helvetica,sans-serif;color:#b9ae96;font-size:15px}
+table{width:100%;max-width:600px;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #2e2a1e}
+th{color:#d4a017;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:1px}
+td.r{color:#fff}
+.walkin{margin-top:28px;display:inline-block;border-left:4px solid #d4a017;padding:14px 18px;background:#1b1807;font-family:Arial,Helvetica,sans-serif;max-width:600px}
+.walkin strong{color:#d4a017}
+.reviews{border:2px dashed #d4a017;padding:40px 20px;text-align:center;font-family:Arial,Helvetica,sans-serif;color:#b9ae96;background:#0f0f0f}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;font-family:Arial,Helvetica,sans-serif}
+.two p{margin-bottom:12px;color:#d9d0bb}
+.faq details{border-bottom:1px solid #2e2a1e;padding:16px 0;font-family:Arial,Helvetica,sans-serif;max-width:760px}
+.faq summary{cursor:pointer;font-size:18px;color:#fff;font-weight:700}
+.faq details p{margin-top:10px;color:#b9ae96}
+footer{background:#070707;padding:44px 6% 30px;border-top:1px solid #2a2a2a;font-family:Arial,Helvetica,sans-serif;color:#b9ae96}
+footer .logo{margin-bottom:10px;display:block}
+footer .soc a{margin-right:16px;color:#d4a017;text-decoration:none}
+.fine{margin-top:24px;font-size:13px;color:#776f5c}
+@media (max-width:600px){
+ nav a{margin-left:12px;font-size:14px}
+ .hero{min-height:auto;padding:50px 6%}
+ .btn{flex:1 1 100%;text-align:center}
+ section{padding:50px 6%}
+ th,td{padding:10px 6px;font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<div class="banner">Sample website by Clearpath. Your business here.</div>
+
+<header>
+  <div class="logo">Lakeside Cuts</div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#hours">Hours</a>
+    <a href="#visit">Visit</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Barber shop &middot; Minnesota</div>
+  <h1>Sharp cuts.<br><span>Clean lines.</span></h1>
+  <p>Fades, tapers, classic scissor cuts and beard trims by barbers who take their time. Come in for a fresh look, stay for the conversation.</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="#book">Book a chair</a>
+    <a class="btn btn-line" href="tel:555-0101">Call 555-0101</a>
+  </div>
+</div>
+
+<section id="services">
+  <h2>Services &amp; prices</h2>
+  <p class="sub">Prices are starting rates. Your barber will confirm at the chair.</p>
+  <div class="services">
+    <div class="card">
+      <h3>Classic Cut</h3>
+      <div class="price">$28</div>
+      <p>Scissor or clipper cut, neck taper, hot towel finish and a quick style.</p>
+    </div>
+    <div class="card">
+      <h3>Fade</h3>
+      <div class="price">$32</div>
+      <p>Low, mid or high fade blended to the skin, with line-up and style.</p>
+    </div>
+    <div class="card">
+      <h3>Beard Trim</h3>
+      <div class="price">$18</div>
+      <p>Shape, edge and line the beard, finished with a warm towel and oil.</p>
+    </div>
+    <div class="card">
+      <h3>Kids Cut</h3>
+      <div class="price">$20</div>
+      <p>For children 12 and under. Patient barbers and a fun first-cut experience.</p>
+    </div>
+  </div>
+</section>
+
+<section id="hours" class="alt">
+  <h2>Opening hours</h2>
+  <p class="sub">Book ahead for the best time, or walk in when a chair is open.</p>
+  <table>
+    <tr><th>Day</th><th>Hours</th></tr>
+    <tr><td>Monday</td><td class="r">Closed</td></tr>
+    <tr><td>Tuesday &ndash; Friday</td><td class="r">9:00 AM &ndash; 7:00 PM</td></tr>
+    <tr><td>Saturday</td><td class="r">8:00 AM &ndash; 5:00 PM</td></tr>
+    <tr><td>Sunday</td><td class="r">10:00 AM &ndash; 3:00 PM</td></tr>
+  </table>
+  <div class="walkin"><strong>Walk-ins welcome.</strong> Booked appointments come first, so a walk-in may wait a short time. Call 555-0101 to check the wait.</div>
+</section>
+
+<section id="book">
+  <h2>Book a chair</h2>
+  <p class="sub">Pick a time that works for you. Call us and we will set it up.</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="tel:555-0101">Call 555-0101</a>
+  </div>
+</section>
+
+<section class="alt">
+  <h2>Customer reviews</h2>
+  <p class="sub">Social proof goes here once real customers share their experience.</p>
+  <div class="reviews">Your customer reviews go here.</div>
+</section>
+
+<section id="visit">
+  <h2>Visit us</h2>
+  <p class="sub">Easy to find, with free parking right out front.</p>
+  <div class="two">
+    <div>
+      <p><strong style="color:#fff">Address</strong><br>123 Lakeside Avenue<br>Your Town, MN 55000</p>
+      <p><strong style="color:#fff">Phone</strong><br><a href="tel:555-0101">555-0101</a></p>
+    </div>
+    <div>
+      <p><strong style="color:#fff">Parking</strong><br>Free parking in the lot behind the shop, plus two spots on the street out front. Accessible entrance at the side door.</p>
+      <p><strong style="color:#fff">Getting here</strong><br>Two blocks from the lake trail. Look for the red-and-white pole by the corner.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt faq">
+  <h2>Frequently asked questions</h2>
+  <p class="sub">Quick answers before you come in.</p>
+  <details>
+    <summary>Do I need an appointment?</summary>
+    <p>No, but it helps. Booked clients are seen first. Walk-ins are welcome whenever a chair is free.</p>
+  </details>
+  <details>
+    <summary>How long does a fade take?</summary>
+    <p>Most fades take about 30 to 40 minutes. A beard trim on its own takes about 15 minutes.</p>
+  </details>
+  <details>
+    <summary>Do you cut kids' hair?</summary>
+    <p>Yes. Kids cuts are for children 12 and under. Parents are welcome to stay in the chair area.</p>
+  </details>
+  <details>
+    <summary>What payment do you accept?</summary>
+    <p>Cash, debit and major credit cards. Tipping your barber is always appreciated.</p>
+  </details>
+</section>
+
+<footer>
+  <span class="logo">Lakeside Cuts</span>
+  <p>Phone: <a href="tel:555-0101" style="color:#d4a017">555-0101</a></p>
+  <p>123 Lakeside Avenue, Your Town, MN 55000</p>
+  <p class="soc" style="margin-top:12px">
+    <a href="#">Instagram</a><a href="#">Facebook</a><a href="#">TikTok</a>
+  </p>
+  <p class="fine">Social links are placeholders. &copy; Lakeside Cuts. This is a fictional sample site made by Clearpath for demonstration only.</p>
+</footer>
+
+</body>
+</html>
