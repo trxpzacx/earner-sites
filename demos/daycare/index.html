@@ -209,6 +209,12 @@ footer a:hover{color:var(--sun)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rise{opacity:1;transform:none}
 }
+
+/* QA r1 (task 23): readability floor + phone touch targets */
+.demo-banner,.sample-banner,.banner,.season,.eyebrow,.kicker,.tag,.badge,.sample,.sample-pill,.hero-chip,.small,.foot,.sample-note{font-size:14px !important}
+@media (max-width:600px){summary{min-height:44px;display:flex;align-items:center}
+.btn,.btn-gold,.btn-line,.btn-primary,.btn-outline,.btn-dark,a.btn{min-height:44px;display:inline-flex;align-items:center}
+.links a,nav a,footer a{display:inline-flex;align-items:center;min-height:40px}}
 </style>
 <style id="longname-fix">
 html,body{overflow-x:hidden;max-width:100%}
