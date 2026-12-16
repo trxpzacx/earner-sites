@@ -168,6 +168,150 @@ footer a:hover{color:#fff}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Breezie Clean">
+<meta property="og:description" content="House cleaning in the Twin Cities: instant sample estimate, pick a time, text to book.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=70">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a9d8f'/%3E%3Cpath d='M32 10c2 12 8 18 20 22-12 4-18 10-20 22-2-12-8-18-20-22 12-4 18-10 20-22z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Breezie Clean", "telephone": "(952) 465-9362", "areaServed": "Bloomington, MN", "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=70", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "09:00", "closes": "15:00"}]}</script>
+<style id="k-kit">:root{--k-acc:#2a9d8f;--k-acc-ink:#fff;--k-ink:#0f3d57;--k-text:#1d2b36;--k-muted:#4d6270;--k-card:#fff;--k-bg:#fff;--k-line:#e0e9ef;--k-line2:#cfdde6;--k-sel:#0f3d57;--k-sel-ink:#fff;--k-dark:#0f3d57;--k-dark-text:#fff;--k-dark-muted:#cfe6f2;--k-r:16px;--k-rc:10px;--k-head:inherit;--k-badge-bg:#fff;--k-badge-ink:#0f3d57;--k-badge-line:#cfdde6}
+/* v3 kit: estimator, booking, before/after, open badge, map, floating text bubble */
+.k-sec{position:relative}
+.k-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.k-est,.k-book{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.k-panel{background:var(--k-card);border:1px solid var(--k-line);border-radius:var(--k-r);padding:30px;color:var(--k-text);box-shadow:0 24px 50px -36px rgba(0,0,0,.35)}
+.k-g{border:0;margin:0 0 26px;padding:0;min-width:0}
+.k-g:last-child{margin-bottom:0}
+.k-g[hidden]{display:none}
+.k-lab{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--k-ink);margin-bottom:12px;padding:0}
+.k-chips{display:flex;flex-wrap:wrap;gap:10px}
+.k-chip{position:relative;display:block;cursor:pointer}
+.k-chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.k-chip>span{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:11px 16px;border:1.5px solid var(--k-line2);border-radius:var(--k-rc);background:var(--k-bg);color:var(--k-text);font-weight:650;font-size:15px;line-height:1.25;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.k-chip>span small{font-weight:500;font-size:13px;color:var(--k-muted);margin-top:2px}
+.k-chip:hover>span{border-color:var(--k-acc)}
+.k-chip:active>span{transform:scale(.97)}
+.k-chip input:checked+span{background:var(--k-sel);border-color:var(--k-sel);color:var(--k-sel-ink)}
+.k-chip input:checked+span small{color:inherit;opacity:.85}
+.k-chip input:focus-visible+span{outline:3px solid var(--k-acc);outline-offset:2px}
+.k-chip input:disabled+span{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.k-stepper{display:flex;align-items:center;gap:6px}
+.k-stepper button{width:44px;height:44px;border-radius:var(--k-rc);border:1.5px solid var(--k-line2);background:var(--k-bg);color:var(--k-ink);font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.k-stepper button:hover{border-color:var(--k-acc)}
+.k-stepper button:disabled{opacity:.35;cursor:not-allowed}
+.k-stepper output{min-width:44px;text-align:center;font-size:22px;font-weight:800;color:var(--k-ink);font-variant-numeric:tabular-nums}
+.k-steprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.k-steprow .k-lab{margin:0}
+.k-qrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--k-line)}
+.k-qrow:last-child{border-bottom:0}
+.k-qrow b{display:block;font-size:18px;color:var(--k-ink);font-family:var(--k-head);font-weight:600}
+.k-qrow small{color:var(--k-muted);font-size:14px}
+.k-sum{position:sticky;top:96px;background:var(--k-dark);color:var(--k-dark-text);border-radius:var(--k-r);padding:30px;box-shadow:0 30px 60px -34px rgba(0,0,0,.55);overflow:hidden;isolation:isolate}
+.k-sum::before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-110px;border-radius:50%;background:var(--k-acc);opacity:.18;filter:blur(10px);z-index:-1}
+.k-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:var(--k-dark-text)}
+.k-total{font-family:var(--k-head);font-size:clamp(46px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em;margin:18px 0 6px;font-variant-numeric:tabular-nums;color:var(--k-dark-text)}
+.k-total.k-txt{font-size:clamp(32px,4vw,42px)}
+.k-sub{color:var(--k-dark-muted);font-size:15px}
+.k-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 4px;font-size:15px;color:var(--k-dark-text)}
+.k-meta span{display:inline-flex;align-items:center;gap:7px}
+.k-meta svg{width:18px;height:18px;flex:none}
+.k-lines{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.k-lines li{display:flex;gap:10px;padding:4px 0;font-size:15px;color:var(--k-dark-text)}
+.k-lines li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--k-acc);margin-top:9px}
+.k-actions{display:grid;gap:10px;margin-top:24px}
+.k-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 20px;border-radius:var(--k-rc);background:var(--k-acc);color:var(--k-acc-ink);font-weight:800;font-size:19px;text-decoration:none;border:2px solid var(--k-acc);transition:transform .2s,box-shadow .2s,filter .2s;font-family:inherit;letter-spacing:0;text-transform:none;box-shadow:0 12px 26px -14px var(--k-acc)}
+.k-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.k-cta svg{width:22px;height:22px;flex:none}
+.k-ghost{background:transparent;color:var(--k-dark-text);border-color:rgba(255,255,255,.45);box-shadow:none;font-size:17px;padding:14px 20px}
+.k-ghost:hover{border-color:var(--k-dark-text)}
+.k-cta[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.k-fine{margin-top:16px;font-size:13px;color:var(--k-dark-muted);line-height:1.5}
+.k-bump{animation:k-bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes k-bump{40%{transform:scale(1.06)}}
+/* booking */
+.k-days{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.k-days .k-chip{scroll-snap-align:start;flex:none}
+.k-days .k-chip>span{align-items:center;min-width:74px;padding:10px 12px;text-align:center}
+.k-days .k-chip>span b{font-size:22px;line-height:1.1;font-family:var(--k-head)}
+.k-days .k-chip>span small{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
+.k-field{display:block;margin-top:16px}
+.k-field span{display:block;font-size:14px;font-weight:700;color:var(--k-ink);margin-bottom:6px}
+.k-field input,.k-field textarea{width:100%;font:inherit;font-size:16px;color:var(--k-text);background:var(--k-bg);border:1.5px solid var(--k-line2);border-radius:var(--k-rc);padding:12px 14px}
+.k-field textarea{min-height:84px;resize:vertical}
+.k-field input:focus,.k-field textarea:focus{outline:3px solid var(--k-acc);outline-offset:1px;border-color:var(--k-acc)}
+.k-two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.k-phone{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px;margin-top:16px}
+.k-phone-top{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--k-dark-muted);margin-bottom:12px}
+.k-phone-top i{width:28px;height:28px;border-radius:50%;background:var(--k-acc);display:grid;place-items:center;color:var(--k-acc-ink);font-style:normal;font-weight:800;font-size:13px}
+.k-bubble{margin-left:auto;max-width:92%;background:#2f80ed;color:#fff;border-radius:18px 18px 4px 18px;padding:11px 14px;font-size:14.5px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.k-empty{color:var(--k-dark-muted);font-size:14px}
+/* before / after */
+.k-ba{--p:50%;position:relative;aspect-ratio:16/9;border-radius:var(--k-r);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:#222;box-shadow:0 30px 60px -36px rgba(0,0,0,.5)}
+.k-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;max-width:none}
+.k-ba .k-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.k-ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.4);pointer-events:none}
+.k-knob{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.k-knob svg{width:26px;height:26px}
+.k-ba:focus-within .k-knob{outline:3px solid var(--k-acc);outline-offset:3px}
+.k-tagba{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.k-tagba.l{left:16px}.k-tagba.r{right:16px}
+.k-cap{margin-top:12px;font-size:14px;color:var(--k-muted);text-align:center}
+.k-ba input[type=range]{position:absolute;opacity:0;width:1px;height:1px;bottom:0;left:0}
+/* open badge */
+.k-open{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;background:var(--k-badge-bg);color:var(--k-badge-ink);font-size:14px;font-weight:700;line-height:1.2;border:1px solid var(--k-badge-line,transparent);box-shadow:0 8px 22px -14px rgba(0,0,0,.4)}
+.k-open[hidden]{display:none}
+.k-dot{width:10px;height:10px;border-radius:50%;background:#d0892b;flex:none;position:relative;font-style:normal}
+.k-open.is-open .k-dot{background:#1f9d55}
+.k-open.is-open .k-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #1f9d55;animation:k-ping 1.8s ease-out infinite}
+@keyframes k-ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.7);opacity:0}}
+.k-hero-open{margin-top:22px}
+.k-box-open{margin:0 0 16px}
+/* map */
+.k-map{position:relative;border-radius:var(--k-r);overflow:hidden;border:1px solid var(--k-line);height:380px;background:#dfe7ec;box-shadow:0 24px 50px -36px rgba(0,0,0,.4)}
+.k-map iframe{display:block;width:100%;height:100%;border:0}
+.k-map-pill{position:absolute;right:12px;top:12px;max-width:calc(100% - 70px);background:rgba(255,255,255,.96);color:#13263a;border-radius:14px;padding:8px 14px;font-size:14px;font-weight:700;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+.k-map-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px;color:var(--k-muted)}
+.k-map-cap a{color:var(--k-ink);font-weight:700}
+.k-map-wrap{margin-top:34px}
+/* floating text bubble */
+.k-fab{position:fixed;right:20px;bottom:22px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .35s,transform .35s}
+.k-fab.show{opacity:1;transform:none;pointer-events:auto}
+.k-fab-main{width:62px;height:62px;border-radius:50%;border:0;background:var(--k-acc);color:var(--k-acc-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+.k-fab-main svg{width:28px;height:28px}
+.k-fab-main:focus-visible{outline:3px solid var(--k-ink);outline-offset:3px}
+.k-fab-menu{display:none;flex-direction:column;align-items:flex-end;gap:8px}
+.k-fab.open .k-fab-menu{display:flex;animation:k-pop .25s ease-out}
+@keyframes k-pop{from{opacity:0;transform:translateY(8px)}}
+.k-fab-menu a{display:inline-flex;align-items:center;gap:9px;background:#fff;color:#13263a;padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 26px -10px rgba(0,0,0,.4);white-space:nowrap;font-family:inherit;letter-spacing:0;text-transform:none}
+.k-fab-menu svg{width:18px;height:18px}
+.k-fab-tip{background:#fff;color:#13263a;padding:9px 14px;border-radius:14px 14px 4px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 26px -10px rgba(0,0,0,.4)}
+.k-fab.open .k-fab-tip{display:none}
+/* reveal */
+.k-rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.k-rv.k-in{opacity:1;transform:none}
+@media (max-width:900px){
+ .k-est,.k-book{grid-template-columns:minmax(0,1fr)}
+ .k-sum{position:relative;top:0}
+ .k-map{height:320px}
+}
+@media (max-width:600px){
+ .k-panel,.k-sum{padding:22px 18px}
+ .k-two{grid-template-columns:1fr}
+ .k-ba{aspect-ratio:4/3}
+ .k-fab{right:14px;bottom:calc(92px + env(safe-area-inset-bottom))}
+ .k-fab-tip{display:none}
+ .k-fab-main{width:54px;height:54px}
+ .k-chip>span{padding:10px 13px;font-size:14.5px}
+ .k-map{height:280px}
+}
+@media (prefers-reduced-motion:reduce){
+ .k-rv{opacity:1!important;transform:none!important;transition:none!important}
+ .k-open.is-open .k-dot::after,.k-bump{animation:none!important}
+}
+
+.k-est-bg{background:radial-gradient(700px 380px at 0% 0%,#dff3ef,transparent 60%),#f6f9fb}
+</style>
 <style id="longname-fix">
 html,body{overflow-x:hidden;max-width:100%}
 nav{min-width:0;height:auto;min-height:64px}
@@ -185,6 +329,7 @@ img{max-width:100%}
   <a class="logo" href="#top">Breezie Clean</a>
   <div>
    <a class="link" href="#services">Services</a>
+   <a class="link" href="#estimate">Instant price</a>
    <a class="link" href="#how">How it works</a>
    <a class="link" href="#areas">Areas</a>
    <a class="link" href="#faq">FAQ</a>
@@ -203,8 +348,9 @@ img{max-width:100%}
   <p class="lead">Reliable house cleaning for homes across the Twin Cities. Same crew, clear flat prices, and a clean home you can count on every visit.</p>
   <div class="ctas">
    <a class="btn btn-primary btn-call" href="tel:+19524659362">Call (952) 465-9362</a>
-   <a class="btn btn-outline" href="#quote">Get a quote</a>
+   <a class="btn btn-outline" href="#estimate">Instant price estimate</a>
   </div>
+  <div class="k-open k-hero-open" data-k-open hidden></div>
   <div class="trust">
    <span>&#10003; Same crew every visit</span>
    <span>&#10003; Eco-friendly supplies on request</span>
@@ -234,7 +380,7 @@ img{max-width:100%}
      <li>Dusting, vacuuming and mopping all floors</li>
      <li>Trash emptied, beds made on request</li>
     </ul>
-    <a class="btn btn-outline" href="#quote">Get a quote</a>
+    <a class="btn btn-outline" href="#estimate">Get my price</a>
    </div>
    <div class="card featured">
     <span class="badge">Most booked</span>
@@ -248,7 +394,7 @@ img{max-width:100%}
      <li>Inside microwave and oven top</li>
      <li>Cabinet fronts and window sills</li>
     </ul>
-    <a class="btn btn-primary" href="#quote">Get a quote</a>
+    <a class="btn btn-primary" href="#estimate">Get my price</a>
    </div>
    <div class="card">
     <h3>Move-out clean</h3>
@@ -261,7 +407,7 @@ img{max-width:100%}
      <li>Inside fridge and oven</li>
      <li>Final walk-through checklist</li>
     </ul>
-    <a class="btn btn-outline" href="#quote">Get a quote</a>
+    <a class="btn btn-outline" href="#estimate">Get my price</a>
    </div>
   </div>
  </div>
@@ -275,6 +421,44 @@ img{max-width:100%}
  </div>
 </section>
 
+
+<section id="estimate" class="k-sec k-est-bg">
+ <div class="wrap">
+  <h2>Your price in 10 seconds</h2>
+  <p class="sub">Tap your home size and how often you want us. The estimate updates as you go. Prices are sample figures for this demo; your final price is confirmed before we book.</p>
+  <div class="k-est">
+   <div class="k-panel" id="k-est-opts"><p>Call (952) 465-9362 for a quick quote.</p></div>
+   <aside class="k-sum" aria-label="Your estimate">
+    <span class="k-pill">Sample prices</span>
+    <div class="k-total" id="k-total">&nbsp;</div>
+    <div class="k-sub" id="k-total-sub" aria-live="polite"></div>
+    <div class="k-meta" id="k-meta"></div>
+    <ul class="k-lines" id="k-lines"></ul>
+    <div class="k-actions">
+     <a class="k-cta" id="k-sms" href="sms:+19524659362"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Text this quote</a>
+     <a class="k-cta k-ghost" href="tel:+19524659362"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (952) 465-9362</a>
+    </div>
+    <p class="k-fine">Sample prices for this demo site. Final price confirmed by phone or text before booking.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="results" class="k-sec">
+ <div class="wrap">
+  <h2>See the difference</h2>
+  <p class="sub">Drag the slider to compare. These are sample photos; your own before-and-after photos go here.</p>
+  <div class="k-ba k-rvs">
+    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1400&q=70" width="1400" height="933" alt="After: tidy, bright living room with a clean floor" loading="lazy">
+    <img class="k-before" src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1400&q=70" width="1400" height="933" alt="Before: carpet covered in scattered debris being vacuumed" loading="lazy">
+    <span class="k-tagba l">Before</span><span class="k-tagba r">After</span>
+    <div class="k-ba-line"><span class="k-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+    <label class="k-vh" for="ba-clean">Slide to compare the before and after photos</label>
+    <input id="ba-clean" type="range" min="0" max="100" value="50">
+   </div>
+   <p class="k-cap">Sample photos for this demo. Real job photos from your business go here.</p>
+ </div>
+</section>
 <section id="how" class="alt">
  <div class="wrap">
   <h2>How it works</h2>
@@ -299,6 +483,33 @@ img{max-width:100%}
  </div>
 </section>
 
+
+<section id="book-time" class="k-sec alt">
+ <div class="wrap">
+  <h2>Pick your cleaning time</h2>
+  <p class="sub">Choose a day and a time window. Your request opens as a ready-to-send text. Nothing is stored on this site.</p>
+  <div class="k-book" id="k-book">
+   <div class="k-panel">
+    <fieldset class="k-g"><legend class="k-lab">1. Pick a day</legend><div class="k-days" id="k-days"></div></fieldset>
+    <fieldset class="k-g"><legend class="k-lab">2. Pick a time</legend><div class="k-chips" id="k-slots"></div></fieldset>
+    <div class="k-g"><span class="k-lab">3. Add details (optional)</span>
+     <label class="k-field"><span>Your first name</span><input id="k-name" type="text" autocomplete="given-name" maxlength="40"></label>
+     <label class="k-field"><span>Anything we should know?</span><textarea id="k-note" maxlength="300"></textarea></label>
+    </div>
+   </div>
+   <aside class="k-sum" aria-label="Your request">
+    <span class="k-pill">Message preview</span>
+    <div class="k-phone"><div class="k-phone-top"><i aria-hidden="true">&#10003;</i>To: (952) 465-9362</div><div class="k-bubble" id="k-preview" aria-live="polite"></div></div>
+    <div class="k-actions">
+     <a class="k-cta" id="k-bsms" href="sms:+19524659362"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Text this request</a>
+     <a class="k-cta k-ghost" id="k-bmail" href="mailto:hello@example.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email instead</a>
+    </div>
+    <p class="k-fine" id="k-bhint">Pick a day and a time first.</p>
+    <p class="k-fine">Nothing is saved on this website. Your message opens in your own texting or email app so you can check it before you send. We reply to confirm the time.</p>
+   </aside>
+  </div>
+ </div>
+</section>
 <section id="areas">
  <div class="wrap">
   <h2>Service area</h2>
@@ -314,6 +525,13 @@ img{max-width:100%}
    <span>Maple Grove</span>
    <span>Woodbury</span>
    <span>Burnsville</span>
+  </div>
+  <div class="k-map-wrap k-rvs">
+   <div class="k-map">
+    <iframe title="Map of the Twin Cities metro service area" src="https://www.openstreetmap.org/export/embed.html?bbox=-93.62%2C44.78%2C-92.86%2C45.16&amp;layer=mapnik" loading="lazy"></iframe>
+    <div class="k-map-pill">Serving the Twin Cities metro from Bloomington, MN</div>
+   </div>
+   <p class="k-map-cap"><span>Map shows the general service area, not an exact address.</span><a href="https://www.openstreetmap.org/#map=10/44.97/-93.24" target="_blank" rel="noopener">Open bigger map</a></p>
   </div>
   <p class="area-note">Sample service area for demonstration. Your business would list the cities you actually serve.</p>
  </div>
@@ -350,6 +568,7 @@ img{max-width:100%}
    <summary>What if I am not happy with the clean?</summary>
    <p>Call us within 24 hours and we will come back and re-clean the areas you flagged at no extra charge.</p>
   </details>
+<details><summary>Is the online estimate my final price?</summary><p>No. The estimator uses sample prices to give you a ballpark. We confirm your exact price by phone or text before we book, and nothing changes without your OK.</p></details>
  </div>
 </section>
 
@@ -364,11 +583,12 @@ img{max-width:100%}
   </div>
   <div class="contact-box" id="contact">
    <h3>Call or text</h3>
+   <div class="k-open k-box-open" data-k-open hidden></div>
    <a class="phone" href="tel:+19524659362">(952) 465-9362</a>
    <p>Phone: (952) 465-9362 (placeholder)</p>
    <p>Email: hello@example.com (placeholder)</p>
    <p>Serving the Twin Cities metro from Bloomington, MN</p>
-   <div class="hours">
+   <div class="hours" data-k-hours>
     <table>
      <tr><td>Monday to Friday</td><td>8:00 AM to 6:00 PM</td></tr>
      <tr><td>Saturday</td><td>9:00 AM to 3:00 PM</td></tr>
@@ -395,5 +615,184 @@ img{max-width:100%}
 
 <a class="mobile-call" href="tel:+19524659362">Call (952) 465-9362</a>
 
+<script type="application/json" id="k-cfg">{"est": {"range": 0.15, "showTime": true, "timeLabel": "About ", "per": "", "emptyText": "", "smsHead": "Hi! I'd like a cleaning quote from your website:", "smsTail": "Can you confirm the price and an open time?", "groups": [{"id": "svc", "type": "radio", "label": "Type of clean", "def": 1, "opts": [{"t": "Standard clean", "d": "from $120", "p": 120, "m": 120}, {"t": "Deep clean", "d": "from $220", "p": 220, "m": 210}, {"t": "Move-out clean", "d": "from $260", "p": 260, "m": 270}]}, {"id": "bed", "type": "step", "label": "Bedrooms", "min": 1, "max": 6, "def": 3, "free": 1, "p": 20, "m": 25, "unit": "bedroom", "units": "bedrooms"}, {"id": "bath", "type": "step", "label": "Bathrooms", "min": 1, "max": 5, "def": 2, "free": 1, "p": 25, "m": 30, "unit": "bathroom", "units": "bathrooms"}, {"id": "freq", "type": "radio", "label": "How often", "mult": true, "def": 0, "opts": [{"t": "One time", "x": 1}, {"t": "Monthly", "d": "save 5%", "x": 0.95}, {"t": "Every 2 weeks", "d": "save 10%", "x": 0.9}, {"t": "Weekly", "d": "save 15%", "x": 0.85}]}, {"id": "add", "type": "check", "label": "Add-ons", "pre": "Add-ons: ", "opts": [{"t": "Inside fridge", "d": "+$30", "p": 30, "m": 30}, {"t": "Inside oven", "d": "+$30", "p": 30, "m": 30}, {"t": "Inside windows", "d": "+$40", "p": 40, "m": 40}, {"t": "Laundry fold", "d": "+$20", "p": 20, "m": 20}, {"t": "Pet hair", "d": "+$25", "p": 25, "m": 20}]}]}, "book": {"head": "Hi! I'd like to request a home cleaning.", "tail": "Please text back to confirm. Thanks!", "subject": "Cleaning request", "slots": [{"t": "Morning", "d": "8 to 11 AM", "h": 480}, {"t": "Midday", "d": "11 AM to 2 PM", "h": 660}, {"t": "Afternoon", "d": "2 to 5 PM", "h": 840}]}, "fabText": "Hi! I have a question:"}</script>
+<script>(function(){
+"use strict";
+var cfgEl=document.getElementById("k-cfg");if(!cfgEl)return;
+var C=JSON.parse(cfgEl.textContent);
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var IC={
+ msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>',
+ tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+};
+
+/* ---------- phone / sms ---------- */
+var telA=$('a[href^="tel:"]');
+var TEL=telA?telA.getAttribute("href").slice(4):"";
+var NUM=TEL.replace(/[^\d+]/g,"");
+var PRETTY=telA?(telA.textContent.match(/[\d()+][\d()\s.+-]{6,}\d/)||[TEL])[0].trim():TEL;
+function smsHref(body){return "sms:"+NUM+(body?"?&body="+encodeURIComponent(body):"")}
+$$('a[href^="sms:"]').forEach(function(a){a.setAttribute("href",smsHref(""))});
+var mailA=$('a[href^="mailto:"]:not(#k-bmail)');
+var MAIL=mailA?mailA.getAttribute("href").slice(7).split("?")[0]:"";
+
+/* ---------- hours (read from the page's own hours table) ---------- */
+var DN=["sun","mon","tue","wed","thu","fri","sat"],DL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],DS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function pDays(s){s=s.toLowerCase();var f=[],re=/(sun|mon|tue|wed|thu|fri|sat)[a-z]*/g,m;while((m=re.exec(s)))f.push(DN.indexOf(m[1]));
+ if(f.length>=2&&/( to |–|—|-|through|thru)/.test(s)){var o=[],d=f[0];for(var i=0;i<7;i++){o.push(d);if(d===f[1])break;d=(d+1)%7}return o}return f}
+function pTimes(s){var re=/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s?m/gi,m,t=[];while((m=re.exec(s))){var h=(+m[1])%12;if(m[3].toLowerCase()==="p")h+=12;t.push(h*60+(+m[2]||0))}return t.length>=2&&t[1]>t[0]?[t[0],t[1]]:null}
+var HRS={};
+var hb=$("[data-k-hours]");
+if(hb){var rows=$$("tr",hb);if(!rows.length)rows=Array.prototype.slice.call(hb.children);
+ rows.forEach(function(r){var c=r.children;if(c.length<2)return;var days=pDays(c[0].textContent),t=pTimes(c[1].textContent);days.forEach(function(d){if(!(d in HRS))HRS[d]=t})})}
+function fmtT(m){var h=Math.floor(m/60),mi=m%60,ap=h>=12?"PM":"AM",h12=h%12||12;return h12+(mi?":"+(mi<10?"0":"")+mi:"")+" "+ap}
+function nowCT(){
+ var q=/[?&]k_now=(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(location.search);
+ if(q)return {y:+q[1],mo:+q[2],d:+q[3],min:(+q[4])*60+(+q[5])};
+ var d=new Date();
+ try{var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(d).forEach(function(x){p[x.type]=x.value});
+  return {y:+p.year,mo:+p.month,d:+p.day,min:((+p.hour)%24)*60+(+p.minute)}}
+ catch(e){return {y:d.getFullYear(),mo:d.getMonth()+1,d:d.getDate(),min:d.getHours()*60+d.getMinutes()}}}
+function dayObj(n,add){var t=new Date(Date.UTC(n.y,n.mo-1,n.d+add));return {w:t.getUTCDay(),d:t.getUTCDate(),m:t.getUTCMonth()}}
+function badge(){
+ var els=$$("[data-k-open]");if(!els.length||!Object.keys(HRS).length)return;
+ var n=nowCT(),wd=dayObj(n,0).w,t=HRS[wd],txt="",open=false;
+ if(t&&n.min>=t[0]&&n.min<t[1]){open=true;txt="Open now · until "+fmtT(t[1])}
+ else if(t&&n.min<t[0]){txt="Closed now · opens "+fmtT(t[0])+" today"}
+ else{for(var i=1;i<=7;i++){var w=(wd+i)%7;if(HRS[w]){txt="Closed now · opens "+(i===1?"tomorrow":DL[w])+" "+fmtT(HRS[w][0]);break}}}
+ if(!txt)return;
+ els.forEach(function(el){el.innerHTML='<i class="k-dot" aria-hidden="true"></i><span>'+txt+"</span>";el.classList.toggle("is-open",open);el.hidden=false})}
+badge();setInterval(badge,60000);
+
+/* ---------- estimator ---------- */
+var CUR=null,FIRST=true,E=C.est,st={},touched=false,lastTotal=0,est=$("#k-est-opts");
+function money(v){return "$"+Math.round(v).toLocaleString("en-US")}
+function dur(m){m=Math.round(m/5)*5;var h=Math.floor(m/60),r=m%60;return (h?h+" hr"+(h>1?"s":""):"")+(h&&r?" ":"")+(r?r+" min":"")}
+function vis(g){if(!g.showIf)return true;return g.showIf.in.indexOf(st[g.showIf.g])>=0}
+function chip(type,name,i,o,checked){return '<label class="k-chip"><input type="'+type+'" name="'+name+'" value="'+i+'"'+(checked?" checked":"")+'><span>'+esc(o.t)+(o.d?"<small>"+esc(o.d)+"</small>":"")+"</span></label>"}
+function stepper(id,label,val,min,max){return '<div class="k-stepper"><button type="button" data-k-step="'+id+'" data-d="-1" aria-label="Fewer: '+esc(label)+'">−</button><output id="k-o-'+id+'" aria-live="polite">'+val+'</output><button type="button" data-k-step="'+id+'" data-d="1" aria-label="More: '+esc(label)+'">+</button></div>'}
+if(E&&est){
+ var h="";
+ E.groups.forEach(function(g){
+  if(g.type==="radio"){st[g.id]=g.def||0;h+='<fieldset class="k-g" data-g="'+g.id+'"><legend class="k-lab">'+esc(g.label)+'</legend><div class="k-chips">'+g.opts.map(function(o,i){return chip("radio","k-"+g.id,i,o,i===st[g.id])}).join("")+"</div></fieldset>"}
+  else if(g.type==="check"){st[g.id]=g.opts.map(function(o){return !!o.on});h+='<fieldset class="k-g" data-g="'+g.id+'"><legend class="k-lab">'+esc(g.label)+'</legend><div class="k-chips">'+g.opts.map(function(o,i){return chip("checkbox","k-"+g.id,i,o,st[g.id][i])}).join("")+"</div></fieldset>"}
+  else if(g.type==="step"){st[g.id]=g.def;h+='<div class="k-g k-steprow" data-g="'+g.id+'" role="group" aria-labelledby="k-l-'+g.id+'"><span class="k-lab" id="k-l-'+g.id+'">'+esc(g.label)+"</span>"+stepper(g.id,g.label,g.def)+"</div>"}
+  else if(g.type==="qty"){st[g.id]=g.opts.map(function(o){return o.q||0});h+='<fieldset class="k-g" data-g="'+g.id+'"><legend class="k-lab">'+esc(g.label)+"</legend>"+g.opts.map(function(o,i){return '<div class="k-qrow"><div><b>'+esc(o.t)+"</b><small>"+esc(o.d)+"</small></div>"+stepper(g.id+"-"+i,o.t,st[g.id][i])+"</div>"}).join("")+"</fieldset>"}
+ });
+ est.innerHTML=h;
+ est.addEventListener("change",function(e){var t=e.target,id=t.name.slice(2),g=E.groups.filter(function(x){return x.id===id})[0];if(!g)return;
+  if(g.type==="radio")st[id]=+t.value;else st[id][+t.value]=t.checked;touched=true;calc()});
+ est.addEventListener("click",function(e){var b=e.target.closest("[data-k-step]");if(!b)return;var k=b.getAttribute("data-k-step").split("-"),g=E.groups.filter(function(x){return x.id===k[0]})[0],d=+b.getAttribute("data-d");
+  if(g.type==="step"){st[g.id]=Math.max(g.min,Math.min(g.max,st[g.id]+d))}else{var i=+k[1],o=g.opts[i];st[g.id][i]=Math.max(0,Math.min(o.max||4,st[g.id][i]+d))}
+  touched=true;calc()});
+ calc();
+}
+function summary(){
+ var tot=E.base||0,mins=E.baseMin||0,mult=1,lines=[];
+ E.groups.forEach(function(g){
+  var el=$('[data-g="'+g.id+'"]',est),v=vis(g);if(el)el.hidden=!v;if(!v)return;
+  if(g.type==="radio"){var o=g.opts[st[g.id]];if(g.mult)mult*=o.x;else{tot+=o.p||0;mins+=o.m||0}lines.push((g.pre||"")+o.t)}
+  else if(g.type==="check"){var s=g.opts.filter(function(o,i){return st[g.id][i]});s.forEach(function(o){tot+=o.p||0;mins+=o.m||0});if(s.length)lines.push((g.pre||"")+s.map(function(o){return o.t}).join(", "))}
+  else if(g.type==="step"){var n=st[g.id],x=Math.max(0,n-(g.free||0));tot+=x*(g.p||0);mins+=x*(g.m||0);lines.push(n+" "+(n===1?g.unit:g.units));
+   var o2=$("#k-o-"+g.id);if(o2)o2.textContent=n;$$('[data-k-step="'+g.id+'"]',est).forEach(function(b){b.disabled=(+b.getAttribute("data-d")<0?n<=g.min:n>=g.max)})}
+  else if(g.type==="qty"){g.opts.forEach(function(o,i){var q=st[g.id][i];tot+=q*o.p;mins+=q*o.m;if(q)lines.push(q+" × "+o.t);var oo=$("#k-o-"+g.id+"-"+i);if(oo)oo.textContent=q;
+   $$('[data-k-step="'+g.id+"-"+i+'"]',est).forEach(function(b){b.disabled=(+b.getAttribute("data-d")<0?q<=0:q>=(o.max||4))})})}
+ });
+ tot=E.range?Math.round(tot*mult/5)*5:Math.round(tot*mult);
+ return {tot:tot,mins:mins,lines:lines,hi:E.range?Math.round(tot*(1+E.range)/5)*5:tot}}
+
+function animNum(el,from,to){if(RM||from===to){el.textContent=money(to);return}var t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/450),e=1-Math.pow(1-p,3);el.textContent=money(from+(to-from)*e);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function calc(){
+ var s=summary();CUR=s;
+ var tEl=$("#k-total"),sub=$("#k-total-sub"),meta=$("#k-meta"),ul=$("#k-lines"),sms=$("#k-sms");
+ if(E.noprice){tEl.textContent=E.priceText;}
+ else{if(FIRST){tEl.textContent=money(s.tot);lastTotal=s.tot}else animNum(tEl,lastTotal,s.tot);FIRST=false;
+  sub.textContent=s.tot===0?E.emptyText:(s.hi>s.tot?"Sample range "+money(s.tot)+" to "+money(s.hi)+(E.per?" "+E.per:""):(E.per?"Sample total "+E.per:"Sample total"));
+  if(lastTotal!==s.tot&&!RM){tEl.classList.remove("k-bump");void tEl.offsetWidth;tEl.classList.add("k-bump")}
+  lastTotal=s.tot}
+ var m="";
+ if(E.showTime&&s.mins)m+="<span>"+IC.clock+(E.timeLabel||"About ")+dur(s.mins)+"</span>";
+ if(E.split&&s.tot)m+="<span>"+IC.cal+"or "+E.split+" payments of "+money(s.tot/E.split)+"</span>";
+ meta.innerHTML=m;meta.hidden=!m;
+ ul.innerHTML=s.lines.map(function(l){return "<li>"+esc(l)+"</li>"}).join("");
+ var body=quoteText(s);
+ sms.setAttribute("href",smsHref(body));
+ var empty=!E.noprice&&s.tot===0;sms.setAttribute("aria-disabled",empty?"true":"false");if(empty)sms.setAttribute("tabindex","-1");else sms.removeAttribute("tabindex");
+ if(window.kBook)window.kBook();
+}
+function quoteText(s){
+ var t=E.smsHead+"\n"+s.lines.map(function(l){return "- "+l}).join("\n");
+ if(!E.noprice&&s.tot)t+="\n"+(s.hi>s.tot?"Sample estimate on your site: "+money(s.tot)+"-"+money(s.hi):"Sample total on your site: "+money(s.tot))+(E.per?" "+E.per:"");
+ if(E.showTime&&s.mins&&!E.noprice)t+=" (about "+dur(s.mins)+")";
+ return t+"\n"+E.smsTail}
+
+/* ---------- booking request ---------- */
+var B=C.book,bk=$("#k-book");
+if(B&&bk){
+ var n0=nowCT(),days=[],selD=-1,selS=-1;
+ for(var i=0;i<16&&days.length<12;i++){var o=dayObj(n0,i),hrs=HRS[o.w]||null;
+  var slots=hrs?B.slots.filter(function(s){return s.h>=hrs[0]&&s.h<hrs[1]&&(i>0||s.h>n0.min+60)}):[];
+  if(i===0&&!slots.length)continue;
+  days.push({o:o,slots:slots,lab:(i===0?"Today":i===1?"Tomorrow":DS[o.w])})}
+ var dh=days.map(function(d,i){var dis=!d.slots.length;return '<label class="k-chip"><input type="radio" name="k-day" value="'+i+'"'+(dis?" disabled":"")+'><span><small>'+d.lab+"</small><b>"+d.o.d+"</b><small>"+(dis?"Closed":MS[d.o.m])+"</small></span></label>"}).join("");
+ $("#k-days").innerHTML=dh;
+ var first=days.findIndex(function(d){return d.slots.length});
+ function drawSlots(){var d=days[selD];$("#k-slots").innerHTML=d?d.slots.map(function(s,i){return chip("radio","k-slot",i,{t:s.t,d:s.d},i===selS)}).join(""):""}
+ function bookText(){var d=days[selD],s=d&&d.slots[selS],nm=$("#k-name").value.trim(),nt=$("#k-note").value.trim();
+  var t=B.head+"\nPreferred time: "+(d?DL[d.o.w]+", "+MS[d.o.m]+" "+d.o.d:"(pick a day)")+(s?", "+s.t+(s.d?" ("+s.d+")":""):"");
+  if(nm)t+="\nName: "+nm;if(nt)t+="\nNotes: "+nt;
+  if(touched&&CUR&&C.est){t+="\n"+(C.est.noprice?"Details: ":"My estimate: ")+CUR.lines.join(", ")+(C.est.noprice||!CUR.tot?"":" ("+money(CUR.tot)+(CUR.hi>CUR.tot?"-"+money(CUR.hi):"")+" sample)")}
+  return t+"\n"+B.tail}
+ window.kBook=function(){var t=bookText(),ok=selD>=0&&selS>=0;
+  $("#k-preview").textContent=t;
+  var s=$("#k-bsms"),m=$("#k-bmail");s.setAttribute("href",smsHref(t));s.setAttribute("aria-disabled",ok?"false":"true");
+  if(m){if(MAIL){m.setAttribute("href","mailto:"+MAIL+"?subject="+encodeURIComponent(B.subject)+"&body="+encodeURIComponent(t));m.setAttribute("aria-disabled",ok?"false":"true")}else m.hidden=true}
+  $("#k-bhint").hidden=ok};
+ bk.addEventListener("change",function(e){var t=e.target;if(t.name==="k-day"){selD=+t.value;selS=0;drawSlots()}else if(t.name==="k-slot"){selS=+t.value}window.kBook()});
+ bk.addEventListener("input",function(e){if(e.target.matches("input[type=text],textarea"))window.kBook()});
+ if(first>=0){selD=first;selS=0;$('input[name="k-day"][value="'+first+'"]').checked=true;drawSlots()}
+ window.kBook();
+}
+
+/* ---------- before / after ---------- */
+$$(".k-ba").forEach(function(b){
+ var r=$("input[type=range]",b),drag=false;
+ function set(v){v=Math.max(0,Math.min(100,v));b.style.setProperty("--p",v+"%");r.value=Math.round(v);r.setAttribute("aria-valuetext",Math.round(v)+"% before photo shown")}
+ function at(e){var R=b.getBoundingClientRect();set((e.clientX-R.left)/R.width*100)}
+ b.addEventListener("pointerdown",function(e){drag=true;try{b.setPointerCapture(e.pointerId)}catch(_){}at(e)});
+ b.addEventListener("pointermove",function(e){if(drag)at(e)});
+ ["pointerup","pointercancel","lostpointercapture"].forEach(function(n){b.addEventListener(n,function(){drag=false})});
+ r.addEventListener("input",function(){set(+r.value)});
+ if(!RM&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();
+  var t0=null;function f(ts){if(drag)return;if(!t0)t0=ts;var p=(ts-t0)/1800;if(p>=1){set(50);return}set(50+Math.sin(p*Math.PI*2)*28);requestAnimationFrame(f)}setTimeout(function(){requestAnimationFrame(f)},400)}},{threshold:.6});io.observe(b)}
+});
+
+/* ---------- floating text / call bubble ---------- */
+var fab=document.createElement("div");fab.className="k-fab";
+fab.innerHTML='<div class="k-fab-menu" id="k-fab-menu"><a href="'+smsHref(C.fabText||"Hi! I have a question:")+'">'+IC.msg+'Text us</a><a href="tel:'+esc(TEL)+'">'+IC.tel+"Call "+esc(PRETTY)+'</a></div><div class="k-fab-tip">Questions? Text us.</div><button class="k-fab-main" type="button" aria-expanded="false" aria-controls="k-fab-menu" aria-label="Text or call us">'+IC.msg+"</button>";
+document.body.appendChild(fab);
+var fb=$(".k-fab-main",fab);
+fb.addEventListener("click",function(){var o=fab.classList.toggle("open");fb.setAttribute("aria-expanded",o?"true":"false")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&fab.classList.contains("open")){fab.classList.remove("open");fb.setAttribute("aria-expanded","false");fb.focus()}});
+function onScroll(){fab.classList.toggle("show",window.scrollY>420)}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ---------- scroll reveal ---------- */
+if(!RM&&"IntersectionObserver" in window){
+ var secs=$$("main > section").slice(1),tg=[];
+ secs.forEach(function(s){$$(".wrap > *, .k-rvs",s).forEach(function(el,i){if(el.closest(".k-sum"))return;tg.push([el,i])})});
+ var vh=window.innerHeight;
+ var rio=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("k-in");rio.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});
+ tg.forEach(function(p){var el=p[0];if(el.getBoundingClientRect().top<vh)return;el.classList.add("k-rv");el.style.transitionDelay=(p[1]%4)*70+"ms";rio.observe(el)});
+}
+window.kReady=true;
+})();
+</script>
 </body>
 </html>
