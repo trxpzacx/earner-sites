@@ -230,6 +230,10 @@ footer a:hover{color:#fff}
 
 .nav a{min-height:40px;display:inline-flex;align-items:center}
 .nav a.link{padding:6px 8px}
+/* QA r23 (tools-618a5): tap targets 40px+ for mail/tel text links, nav links, small buttons */
+a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:40px;line-height:20px;padding:10px 0;box-sizing:border-box;vertical-align:middle}
+.nav a,nav a{min-width:44px;justify-content:center}
+.btn-sm{min-height:40px}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Northwind Snow &amp; Lawn">
