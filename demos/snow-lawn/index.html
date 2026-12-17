@@ -381,6 +381,11 @@ nav{min-width:0;height:auto;min-height:64px}
 .logo{min-width:0;white-space:normal!important;overflow-wrap:anywhere;line-height:1.15}
 @media(max-width:760px){.logo{font-size:17px!important;letter-spacing:.04em!important}nav .links{display:none!important}h1,h2{overflow-wrap:anywhere}}
 img{max-width:100%}
+
+/* QA r1 (tools-618a5): touch targets >=40px, FAQ summary + map link tap size */
+nav a,header a,footer a,a[href*="openstreetmap"],details summary{min-height:40px;display:inline-flex;align-items:center;box-sizing:border-box}
+details summary{display:flex;width:100%}
+footer a{padding:8px 4px}
 </style>
 </head>
 <body>
